@@ -1,0 +1,1105 @@
+# Computer Engineering & Software Glossary
+
+A working dictionary for writing expert-level prompts in computer engineering, computer science and software. Definitions are written for this project in plain language; they are not copied from any published dictionary. Where a term has a formal standard definition, the best place to check it is listed under [Sources](#sources).
+
+- **Scope:** digital logic, VLSI and EDA, computer architecture, memory and storage, interconnects, embedded and real-time systems, operating systems, networking, distributed systems and cloud, software engineering, programming languages and compilers, algorithms, databases, security, AI/ML, generative AI, parallel computing and HPC, quantum computing.
+- **Last updated:** 2026-12-17
+
+## Contents
+
+1. [Using this glossary in prompts](#using-this-glossary-in-prompts)
+2. [Digital logic and circuit design](#1-digital-logic-and-circuit-design)
+3. [VLSI, semiconductors and EDA](#2-vlsi-semiconductors-and-eda)
+4. [Computer architecture and microarchitecture](#3-computer-architecture-and-microarchitecture)
+5. [Memory and storage](#4-memory-and-storage)
+6. [Buses, interconnects and I/O](#5-buses-interconnects-and-io)
+7. [Embedded and real-time systems](#6-embedded-and-real-time-systems)
+8. [Operating systems](#7-operating-systems)
+9. [Networking](#8-networking)
+10. [Distributed systems and cloud](#9-distributed-systems-and-cloud)
+11. [Software engineering and process](#10-software-engineering-and-process)
+12. [Programming languages and compilers](#11-programming-languages-and-compilers)
+13. [Data structures, algorithms and complexity](#12-data-structures-algorithms-and-complexity)
+14. [Databases and data engineering](#13-databases-and-data-engineering)
+15. [Security and cryptography](#14-security-and-cryptography)
+16. [Machine learning and deep learning](#15-machine-learning-and-deep-learning)
+17. [Large language models and generative AI](#16-large-language-models-and-generative-ai)
+18. [Parallel computing, GPUs and HPC](#17-parallel-computing-gpus-and-hpc)
+19. [Quantum computing](#18-quantum-computing)
+20. [Units, prefixes and notation](#19-units-prefixes-and-notation)
+21. [Commonly confused terms](#20-commonly-confused-terms)
+22. [Sources](#sources)
+
+## Using this glossary in prompts
+
+- **Name the layer.** Say whether the task sits at the transistor, RTL, ISA, OS, application or distributed-system level. "Latency" means nanoseconds to a CPU designer and milliseconds to a web engineer.
+- **Name the standard and version.** "PCIe 6.0 x16", "C++23", "IEEE 754 binary32", "TLS 1.3", "POSIX threads" remove guesswork.
+- **Give quantities with units.** Clock in GHz, bandwidth in GB/s or Gb/s (bytes vs bits matter), latency in ns/us/ms, memory in GiB vs GB.
+- **State constraints the way engineers do:** power budget (W), area (mm²), timing closure target, worst-case execution time, SLO (e.g. p99 < 200 ms), Big-O bounds, memory footprint.
+- **Ask for the expected artifact:** Verilog/SystemVerilog module with testbench, timing diagram, block diagram, ADR, threat model, sequence diagram, test plan, complexity analysis.
+
+---
+
+## 1. Digital logic and circuit design
+
+- **Bit**: a single binary digit, 0 or 1; the smallest unit of information.
+- **Boolean algebra**: the algebra of true/false values with AND, OR and NOT, used to describe and simplify logic circuits.
+- **Logic gate**: a circuit that computes a Boolean function of its inputs (AND, OR, NOT, NAND, NOR, XOR, XNOR).
+- **Universal gate**: a gate type (NAND or NOR) from which any Boolean function can be built.
+- **Truth table**: a table listing the output of a logic function for every input combination.
+- **Karnaugh map (K-map)**: a grid form of a truth table used to find minimal sum-of-products or product-of-sums expressions by grouping adjacent 1s or 0s.
+- **Quine–McCluskey method**: a tabular, algorithmic alternative to K-maps for minimizing functions with many variables.
+- **Sum of products (SOP) / product of sums (POS)**: canonical two-level forms of a Boolean expression.
+- **Minterm / maxterm**: a product term true for exactly one input combination / a sum term false for exactly one.
+- **Don't-care condition**: an input combination whose output does not matter and can be chosen to simplify logic.
+- **Combinational logic**: logic whose outputs depend only on current inputs (no memory).
+- **Sequential logic**: logic whose outputs depend on current inputs and stored state.
+- **Multiplexer (MUX) / demultiplexer (DEMUX)**: selects one of several inputs onto an output / routes one input to one of several outputs.
+- **Encoder / decoder**: converts one-hot signals to a binary code / a binary code to one-hot signals.
+- **Priority encoder**: outputs the index of the highest-priority active input.
+- **Half adder / full adder**: adds two bits / adds two bits plus a carry-in.
+- **Ripple-carry adder**: chained full adders where each carry waits on the previous stage; simple but slow for wide words.
+- **Carry-lookahead adder (CLA)**: computes carries in parallel using generate and propagate signals.
+- **Carry-save adder**: adds three numbers into separate sum and carry vectors; used inside multipliers.
+- **Booth encoding**: reduces the number of partial products in signed multiplication.
+- **Wallace / Dadda tree**: tree structures that sum partial products quickly in hardware multipliers.
+- **Barrel shifter**: shifts or rotates a word by any amount in one cycle.
+- **ALU (arithmetic logic unit)**: the block that performs integer arithmetic and bitwise operations.
+- **Two's complement**: the standard signed-integer encoding; negate by inverting and adding one.
+- **Overflow / carry flag**: a signed result out of range / an unsigned carry out of the top bit.
+- **Fixed-point**: fractions with an implied binary point at a fixed position (e.g. Q15 format).
+- **Floating-point (IEEE 754)**: sign, exponent and significand representation; binary16 (half), binary32 (single), binary64 (double). Includes NaN, infinities, subnormals and rounding modes.
+- **bfloat16 / FP8 / FP4 / MX formats**: reduced-precision formats used in ML hardware; bfloat16 keeps FP32's exponent range with fewer mantissa bits; microscaling (MX) formats share a scale factor across a block of values.
+- **Gray code**: a sequence where consecutive values differ in one bit; used for CDC pointers and rotary encoders.
+- **BCD (binary-coded decimal)**: each decimal digit stored in four bits.
+- **Latch**: a level-sensitive storage element, transparent while enabled.
+- **Flip-flop**: an edge-triggered storage element (D, JK, T, SR); the D flip-flop is the workhorse of synchronous design.
+- **Register**: a group of flip-flops holding a multi-bit value.
+- **Shift register**: a register whose bits move one place per clock; used for serial/parallel conversion.
+- **LFSR (linear-feedback shift register)**: a shift register with XOR feedback producing pseudo-random sequences; used in BIST, scramblers and CRCs.
+- **Counter**: a sequential circuit stepping through states (binary, ring, Johnson, up/down).
+- **Finite-state machine (FSM)**: sequential logic described as states and transitions.
+- **Moore / Mealy machine**: an FSM whose outputs depend only on state / on state and inputs.
+- **State encoding**: assigning bit patterns to FSM states (binary, one-hot, Gray).
+- **Clock / clock edge**: the periodic sequencing signal / its rising (posedge) or falling (negedge) transition.
+- **Duty cycle**: the fraction of a period the clock is high.
+- **Setup time / hold time**: how long data must be stable before / after the active clock edge.
+- **Propagation delay / contamination delay**: the maximum / minimum time from an input change to an output change.
+- **Critical path**: the slowest register-to-register path; it sets maximum clock frequency (Fmax).
+- **Clock skew / jitter**: difference in clock arrival between flops / cycle-to-cycle variation in edge timing.
+- **Fan-in / fan-out**: number of inputs to a gate / number of inputs driven by one output.
+- **Glitch / hazard**: a brief unwanted pulse from unequal path delays.
+- **Metastability**: an unresolved flip-flop state caused by a setup/hold violation, typical when sampling asynchronous signals.
+- **Synchronizer**: two or more flip-flops in series that make metastability failures very unlikely (measured as MTBF).
+- **Clock domain crossing (CDC)**: passing signals between different clocks; needs synchronizers, handshakes or asynchronous FIFOs.
+- **Asynchronous FIFO**: a queue with independent read and write clocks, usually with Gray-coded pointers.
+- **Synchronous / asynchronous reset**: reset applied on a clock edge / immediately; "assert async, deassert sync" is common.
+- **Tri-state buffer**: an output that can drive 0, 1 or high impedance (Z).
+- **Open-drain / open-collector**: an output that can only pull low; needs a pull-up; used in I²C.
+- **Pull-up / pull-down resistor**: sets a default level on an otherwise floating line.
+- **Debouncing**: filtering the bouncing transitions of a mechanical switch.
+- **Schmitt trigger**: an input with hysteresis that cleans slow or noisy edges.
+- **Logic family / I/O standard**: shared electrical conventions (TTL, CMOS, LVCMOS33, LVDS, ECL).
+- **Noise margin**: how much noise a logic level tolerates before being misread.
+- **HDL**: hardware description language (Verilog, SystemVerilog, VHDL; newer: Chisel, SpinalHDL, Amaranth).
+- **RTL (register-transfer level)**: describing hardware as registers and the logic between them; the usual synthesizable level.
+- **Behavioral / structural / dataflow modeling**: HDL styles describing what a circuit does / how parts are wired / data flow as expressions.
+- **Blocking vs non-blocking assignment**: Verilog `=` updates immediately, `<=` at the end of the time step; use `<=` in clocked blocks.
+- **Testbench**: non-synthesizable code that drives stimulus into a design and checks outputs.
+- **Waveform (VCD/FST)**: a recorded trace of signal values over time.
+- **Inferred latch**: an unintended latch created when combinational code misses an assignment on some path.
+- **FPGA (field-programmable gate array)**: a chip of configurable logic, routing and hard blocks programmed after manufacture.
+- **LUT (look-up table)**: the small memory in an FPGA logic cell that implements any function of its 4 to 6 inputs.
+- **CLB / slice / ALM**: vendor names for an FPGA logic cell.
+- **Block RAM (BRAM) / UltraRAM**: dedicated on-chip FPGA memories.
+- **DSP slice**: a hardened multiply-accumulate block in an FPGA.
+- **Bitstream**: the configuration file loaded into an FPGA.
+- **Partial reconfiguration**: reprogramming part of an FPGA while the rest keeps running.
+- **CPLD**: a smaller, non-volatile programmable logic device.
+- **IP core**: a reusable pre-designed block, soft (HDL) or hard (fixed silicon).
+- **HLS (high-level synthesis)**: generating RTL from C/C++ or similar code.
+
+## 2. VLSI, semiconductors and EDA
+
+- **VLSI (very-large-scale integration)**: integrating millions to billions of transistors on one chip.
+- **CMOS**: complementary metal-oxide-semiconductor logic using paired nMOS and pMOS transistors.
+- **MOSFET**: the field-effect transistor of digital ICs; terminals are gate, source, drain and body.
+- **Threshold voltage (Vth)**: the gate voltage at which a transistor begins to conduct strongly.
+- **FinFET**: a 3D transistor whose channel is a vertical fin wrapped by the gate on three sides.
+- **GAAFET / nanosheet / RibbonFET**: gate-all-around transistors, the successor to FinFET at leading nodes.
+- **Backside power delivery (BSPDN)**: routing power through the back of the wafer to free front-side metal for signals.
+- **Process node**: a manufacturing generation label (5 nm, 3 nm, 2 nm, "18A"); now a naming convention more than a literal dimension.
+- **Foundry / fabless / IDM**: manufactures chips for others / designs without fabs / designs and manufactures.
+- **PDK (process design kit)**: the foundry's device models, rules and libraries for a process.
+- **Standard cell**: a pre-characterized gate layout from a cell library.
+- **Liberty (.lib)**: file format for cell timing, power and area.
+- **LEF / DEF**: physical abstract of cells / placed-and-routed design database.
+- **GDSII / OASIS**: final layout formats sent to the foundry.
+- **Tape-out**: handing the finished design to manufacturing.
+- **Wafer / die / yield**: the silicon disc / one chip cut from it / fraction of working dies.
+- **Binning**: sorting tested dies into speed or power grades.
+- **Mask / reticle**: the lithography pattern for one layer.
+- **EUV lithography**: 13.5 nm extreme-ultraviolet patterning at leading nodes; High-NA EUV improves resolution further.
+- **DRC (design rule check)**: verifying layout geometry against foundry rules.
+- **LVS (layout versus schematic)**: verifying the layout matches the netlist.
+- **Parasitic extraction (RC extraction)**: computing wire resistance and capacitance for accurate timing.
+- **EDA (electronic design automation)**: software for designing and verifying chips and boards.
+- **Logic synthesis**: converting RTL into a gate-level netlist under timing, area and power constraints.
+- **Netlist**: components and the connections between them.
+- **SDC (Synopsys Design Constraints)**: the de facto timing-constraint format (clocks, I/O delays, false and multicycle paths).
+- **Static timing analysis (STA)**: checking every timing path against constraints without simulation.
+- **Slack, WNS, TNS**: timing margin; worst negative slack; total negative slack.
+- **Timing closure**: iterating until all paths meet timing.
+- **False path / multicycle path**: a path that need not meet timing / one allowed several cycles.
+- **PVT corners**: process, voltage and temperature combinations used for signoff.
+- **OCV / AOCV / POCV**: on-chip variation models that add margin for local variation.
+- **Floorplanning**: placing large blocks, I/Os and the power structure before detailed placement.
+- **Place and route (P&R)**: positioning cells and routing their wires.
+- **Clock tree synthesis (CTS)**: building a balanced clock network to control skew.
+- **IR drop**: supply voltage loss across the power grid under load.
+- **Electromigration (EM)**: wire degradation from high current density.
+- **Crosstalk**: unwanted coupling between neighboring wires.
+- **Signoff**: final timing, power, physical and reliability checks before tape-out.
+- **Dynamic power / static (leakage) power**: switching power (about α·C·V²·f) / power drawn while idle.
+- **Clock gating / power gating**: stopping clocks to idle logic / cutting supply to idle blocks.
+- **DVFS (dynamic voltage and frequency scaling)**: adjusting voltage and clock at runtime.
+- **Multi-Vt design**: mixing high- and low-threshold cells to trade speed for leakage.
+- **UPF (IEEE 1801)**: language for power domains and low-power intent.
+- **Level shifter / isolation cell / retention flop**: cross voltage domains / clamp outputs of off domains / keep state while off.
+- **PPA**: power, performance and area, the three headline design metrics.
+- **DFT (design for test)**: structures added so manufactured chips can be tested.
+- **Scan chain**: flops linked into shift registers to load and observe test patterns.
+- **ATPG**: automatic test pattern generation.
+- **Stuck-at fault**: a net modeled as permanently 0 or 1.
+- **BIST / MBIST**: built-in self-test / for memories.
+- **JTAG (IEEE 1149.1)**: boundary-scan test and debug interface.
+- **Functional verification**: showing the design meets its spec, mostly by simulation.
+- **UVM (Universal Verification Methodology)**: SystemVerilog class library and method for reusable testbenches.
+- **Constrained-random verification**: random legal stimulus to hit corner cases.
+- **Functional / code coverage**: which features were exercised / which lines, branches and toggles.
+- **SVA (SystemVerilog Assertions)**: temporal properties checked in simulation or formally.
+- **Formal verification**: mathematically proving properties for all inputs (model checking, equivalence checking).
+- **LEC (logic equivalence checking)**: proving RTL and netlist are functionally identical.
+- **Emulation / FPGA prototyping**: running the design on special hardware for far faster testing.
+- **SoC (system on chip)**: one chip combining CPUs, memory controllers, accelerators and peripherals.
+- **ASIC**: application-specific integrated circuit.
+- **Chiplet**: a smaller die designed to be combined with others in one package.
+- **UCIe (Universal Chiplet Interconnect Express)**: open die-to-die interconnect standard for chiplets.
+- **Advanced packaging (2.5D / 3D)**: interposers (e.g. CoWoS), silicon bridges (e.g. EMIB) and die stacking (hybrid bonding).
+- **TSV (through-silicon via)**: a vertical connection through a die, used in 3D stacks and HBM.
+- **PCB**: printed circuit board; terms include stack-up, trace, via, controlled impedance, DFM.
+- **Signal integrity (SI) / power integrity (PI)**: clean high-speed signals / stable supplies.
+- **SerDes**: serializer/deserializer, the high-speed transceiver behind PCIe and Ethernet.
+- **NRZ / PAM4**: two-level / four-level signaling in serial links.
+- **Eye diagram**: overlaid bit transitions used to judge link quality.
+- **PLL / DLL**: phase-locked / delay-locked loops that generate or align clocks.
+
+## 3. Computer architecture and microarchitecture
+
+- **ISA (instruction set architecture)**: the contract between hardware and software: instructions, registers, data types, addressing modes, memory model and privilege levels.
+- **Microarchitecture**: how a specific processor implements an ISA (pipeline, caches, predictors).
+- **RISC / CISC**: few simple fixed-length load/store instructions / many complex variable-length instructions (x86).
+- **x86-64, Arm (AArch64), RISC-V**: the dominant desktop/server ISA, the dominant mobile/embedded ISA (growing in servers), and the open, royalty-free modular ISA.
+- **RISC-V extensions**: lettered modules on a base set (RV32I/RV64I + M, A, F, D, C, V); profiles such as RVA23 group them for software compatibility.
+- **Von Neumann / Harvard architecture**: shared memory for code and data / separate instruction and data memories (common in microcontrollers and in split L1 caches).
+- **Register file**: the fast array of architectural registers inside the core.
+- **Program counter (PC)**: holds the address of the next instruction.
+- **Addressing mode**: how an instruction names its operand (immediate, register, direct, indirect, base+offset, PC-relative).
+- **Endianness**: byte order in memory; little-endian stores the least significant byte first.
+- **Word / alignment**: the natural data size of a machine / placing data at addresses that are multiples of its size.
+- **Fetch–decode–execute cycle**: the basic loop of instruction processing.
+- **Datapath / control unit**: the hardware that moves and computes data / the logic that steers it.
+- **Microcode**: internal low-level instructions that implement complex ISA instructions.
+- **Pipelining**: overlapping instruction stages (classic five: IF, ID, EX, MEM, WB) to raise throughput.
+- **Pipeline hazard**: a condition stopping the next instruction from proceeding: structural, data (RAW, WAR, WAW) or control.
+- **Forwarding (bypassing)**: sending a result directly to a dependent instruction before it is written back.
+- **Stall (bubble)**: an inserted idle cycle to resolve a hazard.
+- **Branch prediction**: guessing branch outcomes to keep the pipeline fed (bimodal, gshare, TAGE, perceptron predictors).
+- **BTB (branch target buffer) / RAS (return address stack)**: caches of branch targets / predicted return addresses.
+- **Misprediction penalty**: cycles lost flushing wrong-path work.
+- **Speculative execution**: executing past unresolved branches and discarding wrong-path results.
+- **Superscalar**: issuing more than one instruction per cycle.
+- **Out-of-order execution (OoO)**: executing instructions as operands become ready rather than in program order.
+- **Register renaming**: mapping architectural to physical registers to remove WAR/WAW false dependencies.
+- **Reorder buffer (ROB)**: tracks in-flight instructions so they retire (commit) in program order.
+- **Reservation station / issue queue**: holds instructions waiting for operands (Tomasulo's algorithm).
+- **Load/store queue**: tracks memory operations for ordering and store-to-load forwarding.
+- **Precise exception**: an exception that leaves state as if all earlier instructions completed and no later ones did.
+- **VLIW**: very long instruction word; the compiler schedules parallel operations explicitly.
+- **SIMD / vector**: one instruction operating on many data elements (SSE, AVX-512, Arm NEON and SVE, RISC-V V).
+- **SMT (simultaneous multithreading, Hyper-Threading)**: one core running several hardware threads at once.
+- **Multicore / manycore**: several / many cores on one chip.
+- **Heterogeneous computing / big.LITTLE**: mixing core types or accelerators (performance and efficiency cores, GPU, NPU).
+- **Accelerator / DSA**: domain-specific hardware (GPU, TPU, NPU, crypto engine, video codec).
+- **CPI / IPC**: cycles per instruction / instructions per cycle.
+- **Iron law of performance**: time = instructions × CPI × clock period.
+- **Amdahl's law**: speedup is limited by the fraction of work that cannot be improved or parallelized.
+- **Gustafson's law**: with larger problems, the parallel portion grows, so scaled speedup can keep increasing.
+- **Roofline model**: a chart bounding performance by peak compute and memory bandwidth against arithmetic intensity (FLOPs per byte).
+- **Benchmark (SPEC CPU, Geekbench, MLPerf, CoreMark)**: standard workloads for comparing systems.
+- **Dennard scaling / Moore's law**: power density staying constant as transistors shrink (ended mid-2000s) / transistor counts roughly doubling every two years (slowing).
+- **Dark silicon**: chip area that cannot all be powered at once because of thermal limits.
+- **TDP**: thermal design power, the sustained heat a cooler must remove.
+- **Cache**: small fast memory holding recently or likely used data.
+- **Cache line (block)**: the unit transferred between cache levels, typically 64 bytes.
+- **L1 / L2 / L3 / LLC**: cache levels from fastest/smallest to the last-level cache.
+- **Hit / miss / hit rate**: data found / not found in the cache / fraction found.
+- **Three Cs of misses**: compulsory (cold), capacity and conflict misses (plus coherence misses in multiprocessors).
+- **AMAT**: average memory access time = hit time + miss rate × miss penalty.
+- **Direct-mapped / set-associative / fully associative**: each block maps to one place / to one set of N ways / anywhere.
+- **Tag, index, offset**: address fields used to look up a cache.
+- **Replacement policy**: which line to evict (LRU, pseudo-LRU, random, RRIP).
+- **Write-through / write-back**: writes go to memory immediately / only on eviction, using a dirty bit.
+- **Write-allocate / no-write-allocate**: whether a write miss brings the line into cache.
+- **Inclusive / exclusive / NINE caches**: whether outer levels must, must not, or need not hold inner-level lines.
+- **Prefetching**: fetching data before it is requested (hardware stride/stream prefetchers or software hints).
+- **Cache coherence**: keeping copies of the same address consistent across cores.
+- **MESI / MOESI / MESIF**: coherence protocols named after line states (Modified, Owned, Exclusive, Shared, Invalid, Forward).
+- **Snooping / directory-based coherence**: broadcast to all caches / track sharers in a directory.
+- **False sharing**: cores writing different variables in the same cache line, causing needless coherence traffic.
+- **Memory consistency model**: rules for the order in which memory operations appear to other cores (sequential consistency, TSO on x86, relaxed/weak on Arm and RISC-V).
+- **Memory barrier (fence)**: an instruction enforcing ordering between memory operations.
+- **Atomic operation**: an indivisible read-modify-write (compare-and-swap, fetch-and-add, LL/SC).
+- **NUMA**: non-uniform memory access, where memory attached to another socket is slower.
+- **Virtual memory**: giving each process its own address space, translated to physical memory.
+- **Page / frame**: fixed-size block of virtual / physical memory (commonly 4 KiB; huge pages 2 MiB or 1 GiB).
+- **Page table / page walk**: the mapping structure / the hardware traversal of it on a TLB miss.
+- **TLB (translation lookaside buffer)**: cache of recent virtual-to-physical translations.
+- **MMU / IOMMU**: memory management unit for CPUs / for devices doing DMA.
+- **Privilege levels / rings**: hardware protection modes (x86 ring 0 to 3; Arm EL0 to EL3; RISC-V U/S/M modes).
+- **Interrupt / exception / trap**: asynchronous external event / synchronous error or fault / deliberate transfer into the kernel.
+- **Hardware virtualization**: CPU support for hypervisors (Intel VT-x, AMD-V, Arm EL2) plus nested page tables (EPT/NPT).
+- **Side-channel attacks (Spectre, Meltdown)**: leaking data through microarchitectural effects such as cache timing after speculative execution.
+- **Performance counters (PMU)**: hardware event counters (cycles, cache misses, branch misses) used by profilers.
+
+## 4. Memory and storage
+
+- **Memory hierarchy**: registers → caches → main memory → storage, trading speed for capacity and cost.
+- **SRAM**: static RAM, fast and stable without refresh; used for caches (6-transistor cell).
+- **DRAM**: dynamic RAM storing bits as capacitor charge; dense but needs refresh.
+- **DDR SDRAM (DDR4, DDR5)**: double-data-rate synchronous DRAM for main memory; speed given in MT/s.
+- **LPDDR (LPDDR5X, LPDDR6)**: low-power DRAM for mobile and some laptops and AI systems.
+- **GDDR (GDDR6, GDDR7)**: high-bandwidth graphics DRAM.
+- **HBM (HBM3E, HBM4)**: high-bandwidth memory of stacked DRAM dies on a wide interface beside the processor; HBM4 (JEDEC JESD270-4, 2025) uses a 2048-bit interface.
+- **DIMM / SO-DIMM / CAMM**: memory module form factors.
+- **RDIMM / LRDIMM / MRDIMM**: registered, load-reduced and multiplexed-rank server modules.
+- **Rank / bank / row / column**: the hierarchy inside DRAM; opening a row (activate) precedes column reads.
+- **CAS latency (CL), tRCD, tRP, tRAS**: key DRAM timing parameters in clock cycles.
+- **Refresh**: periodically rewriting DRAM cells before they leak.
+- **Row hammer**: disturbance errors from repeatedly activating a DRAM row, flipping bits in neighbors.
+- **Memory controller**: logic that schedules DRAM commands and manages timing and refresh.
+- **Memory channel**: an independent path between controller and DIMMs; more channels mean more bandwidth.
+- **ECC memory**: memory with extra bits to detect and correct errors (SECDED; chipkill).
+- **Memory bandwidth vs latency**: bytes per second delivered vs time to the first byte.
+- **CXL memory expansion / pooling**: attaching extra or shared memory over Compute Express Link.
+- **Non-volatile memory (NVM)**: retains data without power.
+- **ROM / PROM / EPROM / EEPROM**: read-only and progressively more re-writable non-volatile memories.
+- **Flash memory (NOR / NAND)**: NOR allows fast random reads and execute-in-place; NAND is denser and used for storage.
+- **SLC / MLC / TLC / QLC / PLC**: 1 to 5 bits per NAND cell, trading endurance and speed for density.
+- **3D NAND**: NAND with cells stacked in many vertical layers.
+- **Program/erase (P/E) cycles, endurance, TBW, DWPD**: write-wear limits of flash.
+- **FTL (flash translation layer)**: SSD firmware mapping logical blocks to flash pages, doing wear leveling and garbage collection.
+- **Wear leveling / garbage collection / write amplification**: spreading writes / reclaiming blocks / extra physical writes per logical write.
+- **TRIM / UNMAP**: telling the SSD which blocks are no longer in use.
+- **Over-provisioning**: hidden spare flash capacity improving performance and endurance.
+- **SSD / HDD**: solid-state drive / spinning hard disk (platters, heads, seek time, rotational latency).
+- **SMR / CMR**: shingled vs conventional magnetic recording in HDDs.
+- **NVMe**: the storage protocol for SSDs over PCIe, with many deep queues.
+- **SATA / SAS**: older storage interfaces for consumer and enterprise drives.
+- **NVMe-oF**: NVMe over fabrics (RDMA, TCP, Fibre Channel).
+- **ZNS (zoned namespaces)**: SSDs exposing sequential-write zones to cut write amplification.
+- **IOPS / throughput / queue depth**: I/O operations per second / MB/s / outstanding requests.
+- **Block size / sector**: the unit of storage I/O (512 B or 4 KiB sectors).
+- **RAID 0 / 1 / 5 / 6 / 10**: striping / mirroring / single parity / double parity / striped mirrors.
+- **Erasure coding**: splitting data into k data and m parity fragments; recovers from up to m losses with less overhead than replication.
+- **Storage types: block, file, object**: raw volumes (SAN, EBS) / hierarchical filesystems (NAS, NFS, SMB) / key-addressed blobs with metadata (S3).
+- **Persistent memory**: byte-addressable non-volatile memory on the memory bus (e.g. former Intel Optane).
+- **Emerging memories (MRAM, ReRAM, PCM, FeRAM)**: non-volatile technologies based on magnetism, resistance, phase change or ferroelectricity.
+- **Processing-in-memory (PIM)**: computing inside or next to memory arrays to cut data movement.
+
+## 5. Buses, interconnects and I/O
+
+- **Bus**: a shared set of wires carrying address, data and control between components.
+- **Parallel vs serial interface**: many bits at once on many wires vs one bit at a time at high speed (serial wins at high rates because of skew).
+- **Bandwidth / throughput / latency**: maximum data rate / achieved rate / delay of one transfer.
+- **Full-duplex / half-duplex / simplex**: both directions at once / one at a time / one direction only.
+- **Lane / link width**: one differential transmit-receive pair / number of lanes (x1, x4, x16).
+- **GT/s (gigatransfers per second)**: raw signaling rate per lane before encoding overhead.
+- **Encoding (8b/10b, 128b/130b, FLIT)**: line coding schemes; FLIT mode packs fixed-size units with forward error correction (PCIe 6.0+).
+- **PCI Express (PCIe)**: the main high-speed expansion interface. Per-lane rates: 3.0 = 8 GT/s, 4.0 = 16, 5.0 = 32, 6.0 = 64 (PAM4), 7.0 = 128 GT/s.
+- **Root complex / endpoint / switch**: the CPU-side PCIe host / a device / a fan-out component.
+- **TLP / DLLP**: PCIe transaction-layer packets / data-link-layer packets.
+- **BAR (base address register)**: tells the host the memory region a PCIe device exposes.
+- **SR-IOV**: lets one PCIe device present multiple virtual functions to virtual machines.
+- **CXL (Compute Express Link)**: a cache-coherent protocol on the PCIe physical layer with three sub-protocols, CXL.io, CXL.cache and CXL.mem; device types 1, 2 and 3. CXL 4.0 (Nov 2025) runs at 128 GT/s.
+- **NVLink / NVSwitch, Infinity Fabric, UALink**: GPU and CPU scale-up interconnects (NVIDIA, AMD, open consortium).
+- **DMA (direct memory access)**: devices moving data to and from memory without CPU copying.
+- **Memory-mapped I/O (MMIO) / port-mapped I/O**: accessing device registers as memory addresses / through special I/O instructions.
+- **Interrupt / MSI / MSI-X**: device signal to the CPU / message-signaled interrupts written as memory transactions.
+- **Polling**: the CPU repeatedly checking a device's status instead of waiting for an interrupt.
+- **AMBA (AXI, AHB, APB, CHI)**: Arm's on-chip bus family: AXI for high-performance, AHB for mid-range, APB for simple peripherals, CHI for coherent meshes.
+- **AXI channels**: read address, read data, write address, write data, write response; each uses valid/ready handshakes.
+- **AXI-Stream**: a lightweight AXI variant for streaming data without addresses.
+- **Wishbone / TileLink**: open on-chip bus standards common in open-source and RISC-V designs.
+- **NoC (network on chip)**: a packet-switched on-chip network (mesh, ring, crossbar) connecting many blocks.
+- **Valid/ready handshake / backpressure**: data moves only when sender is valid and receiver is ready; a receiver can stall the sender.
+- **UART**: asynchronous serial with start/stop bits and a baud rate (e.g. 115200 8N1).
+- **RS-232 / RS-485**: UART electrical standards; RS-485 is differential, multi-drop and long-distance.
+- **SPI**: synchronous full-duplex serial bus with SCLK, MOSI, MISO (or newer names SDO/SDI) and chip-select lines; four clock modes (CPOL/CPHA).
+- **I²C**: two-wire (SDA, SCL) open-drain bus with 7- or 10-bit addressing; I3C is its faster successor.
+- **CAN / CAN FD / CAN XL**: robust differential multi-master bus used in vehicles and industry, with priority-based arbitration.
+- **LIN**: low-cost single-wire automotive bus.
+- **Automotive Ethernet (100BASE-T1, 1000BASE-T1, 10BASE-T1S)**: single-pair Ethernet for vehicles.
+- **USB (2.0, 3.x, USB4)**: universal serial bus; USB4 v2 reaches 80 Gb/s; USB Type-C is the connector; USB PD negotiates power.
+- **Thunderbolt**: Intel/Apple high-speed interface, now aligned with USB4.
+- **SDIO / eMMC / UFS**: SD-card-style I/O / embedded MMC flash / Universal Flash Storage for mobile.
+- **MIPI CSI-2 / DSI**: camera / display serial interfaces for mobile and embedded.
+- **HDMI / DisplayPort**: display interfaces.
+- **GPIO**: general-purpose I/O pins configured in software as inputs or outputs.
+- **ADC / DAC**: analog-to-digital / digital-to-analog converters; specs include resolution (bits), sample rate, ENOB, INL/DNL.
+- **PWM (pulse-width modulation)**: varying duty cycle to control motors, LEDs and power converters.
+- **Quadrature encoder interface**: decoding A/B phase signals into position and direction.
+
+## 6. Embedded and real-time systems
+
+- **Embedded system**: a computer built into a larger device for a dedicated function, usually with tight cost, power and timing limits.
+- **Microcontroller (MCU) / microprocessor (MPU)**: a single chip with CPU, flash, RAM and peripherals / a CPU needing external memory, typically running Linux.
+- **Arm Cortex-M / Cortex-R / Cortex-A**: Arm profiles for microcontrollers / real-time / application processors.
+- **Bare metal**: firmware running directly on hardware with no operating system.
+- **Firmware**: software stored in non-volatile memory that controls a device.
+- **Bootloader**: code that runs at reset, initializes hardware and loads the main firmware or OS (U-Boot, MCUboot).
+- **Startup code / reset vector / vector table**: code before `main()` / the address executed at reset / the table of interrupt handler addresses.
+- **Linker script / memory map**: tells the linker where code and data go in flash and RAM / the layout of addresses on the device.
+- **.text / .data / .bss / stack / heap**: code / initialized globals / zeroed globals / function frames / dynamic allocations.
+- **ISR (interrupt service routine)**: a handler run when an interrupt fires; should be short.
+- **NVIC**: the nested vectored interrupt controller in Cortex-M cores, supporting priorities and preemption.
+- **Interrupt latency**: time from the interrupt event to the first ISR instruction.
+- **Volatile**: a C qualifier telling the compiler a variable may change outside normal flow (hardware registers, ISR-shared data).
+- **Critical section**: code that must not be interrupted, often protected by disabling interrupts.
+- **Watchdog timer (WDT)**: a timer that resets the system if software stops "kicking" it.
+- **Brown-out detection (BOD)**: resets the device when supply voltage drops too low.
+- **Low-power modes**: sleep, stop, standby or deep sleep states that turn off clocks and domains.
+- **Timer / capture-compare**: hardware counters used for delays, PWM and measuring input timing.
+- **HAL (hardware abstraction layer)**: a software layer hiding chip-specific register details.
+- **BSP (board support package)**: the drivers and config for a specific board.
+- **CMSIS**: Arm's standard software interface for Cortex-M devices.
+- **Device tree**: a data structure describing hardware for Linux and Zephyr so the kernel need not hard-code it.
+- **Embedded Linux / Yocto / Buildroot**: Linux on embedded hardware / build systems for custom distributions.
+- **Cross-compilation / toolchain**: building on one machine for another architecture / compiler, assembler, linker and libraries (e.g. arm-none-eabi-gcc).
+- **Debug probe (J-Link, ST-LINK, CMSIS-DAP) / SWD**: hardware connecting a debugger to the chip / Arm's two-wire debug port.
+- **Semihosting / ITM / RTT**: ways to print debug output from a target to the host.
+- **Real-time system**: a system whose correctness depends on meeting timing deadlines.
+- **Hard / firm / soft real-time**: missing a deadline is a failure / makes the result useless / degrades quality.
+- **RTOS**: a real-time operating system offering deterministic scheduling (FreeRTOS, Zephyr, ThreadX, VxWorks, QNX).
+- **Task / thread**: an independently scheduled unit of execution with its own stack.
+- **Preemptive priority scheduling**: the highest-priority ready task always runs.
+- **Rate-monotonic scheduling (RMS)**: fixed priorities assigned by period; shorter period, higher priority.
+- **Earliest deadline first (EDF)**: dynamic priority by nearest deadline.
+- **WCET (worst-case execution time)**: the longest time a piece of code can take; basis of schedulability analysis.
+- **Jitter**: variation in the timing of a periodic event.
+- **Determinism**: producing the same timing and result every time.
+- **Priority inversion**: a high-priority task waits on a low-priority one holding a lock while a medium task runs; fixed with priority inheritance or priority ceiling.
+- **Semaphore / mutex / queue / event flags**: standard RTOS synchronization and communication primitives.
+- **Tick / tickless idle**: the periodic scheduler interrupt / suppressing it during idle to save power.
+- **Superloop**: a simple bare-metal `while(1)` loop polling tasks in sequence.
+- **Functional safety**: designing so failures do not cause harm. Standards: IEC 61508 (general), ISO 26262 (automotive, ASIL A to D), DO-178C (avionics software), IEC 62304 (medical).
+- **MISRA C / CERT C / AUTOSAR**: coding rules for safety-critical C / secure C / automotive software architecture.
+- **Lockstep cores**: two cores running the same code with outputs compared to detect faults.
+- **OTA (over-the-air) update**: updating firmware remotely, often with A/B partitions and rollback.
+- **Secure boot / root of trust**: verifying each boot stage's signature starting from immutable hardware.
+- **IoT (Internet of Things)**: networked embedded devices; protocols include MQTT, CoAP, BLE, Zigbee, Thread, Matter, LoRaWAN.
+- **Sensor fusion**: combining sensors (e.g. IMU with GPS) using filters such as Kalman or complementary filters.
+- **PID controller**: proportional-integral-derivative feedback control loop.
+- **TinyML**: running small ML models on microcontrollers.
+
+## 7. Operating systems
+
+- **Operating system (OS)**: software managing hardware resources and providing services to programs.
+- **Kernel**: the privileged core of the OS.
+- **Monolithic kernel / microkernel / hybrid kernel**: most services in kernel space (Linux) / minimal kernel with services as user processes (seL4, QNX) / a mix (Windows NT, XNU).
+- **Unikernel**: an application compiled with only the OS parts it needs into one image.
+- **User space / kernel space**: unprivileged / privileged execution and memory.
+- **System call (syscall)**: the controlled entry point for a program to request a kernel service.
+- **Process**: a running program with its own address space and resources.
+- **Thread**: a unit of execution within a process that shares its address space.
+- **PCB (process control block)**: the kernel's record of a process.
+- **Context switch**: saving one task's state and restoring another's.
+- **Fork / exec / wait**: create a process copy / replace its program / wait for a child (Unix model).
+- **Copy-on-write (COW)**: sharing pages until one side writes, then copying.
+- **Scheduler**: picks which thread runs next. Policies: FCFS, SJF, round-robin, priority, multilevel feedback queue, CFS and its successor EEVDF in Linux.
+- **Time slice (quantum)**: how long a thread runs before preemption.
+- **Preemptive vs cooperative multitasking**: the OS can interrupt tasks / tasks must yield.
+- **Starvation**: a task never getting resources.
+- **Race condition**: a bug where results depend on the timing of concurrent operations.
+- **Critical section / mutual exclusion**: code touching shared data / ensuring only one thread is in it.
+- **Mutex, semaphore, spinlock, read-write lock, condition variable, monitor**: synchronization primitives.
+- **Deadlock**: threads each waiting on another forever. Coffman conditions: mutual exclusion, hold and wait, no preemption, circular wait.
+- **Livelock**: threads keep reacting to each other without progress.
+- **Banker's algorithm**: a deadlock-avoidance method checking for safe states.
+- **Lock-free / wait-free**: concurrent algorithms guaranteeing system-wide / per-thread progress without locks.
+- **IPC (inter-process communication)**: pipes, message queues, shared memory, sockets, signals.
+- **Signal**: an asynchronous notification to a process (SIGINT, SIGKILL, SIGSEGV).
+- **Virtual address space**: a process's private view of memory.
+- **Paging / swapping**: moving pages between RAM and disk.
+- **Page fault (minor / major)**: access to an unmapped page / one needing a disk read.
+- **Thrashing**: constant paging that stalls progress.
+- **Page replacement (LRU, clock, FIFO, optimal)**: choosing which page to evict.
+- **Demand paging**: loading pages only when first accessed.
+- **Memory-mapped file (mmap)**: mapping a file into the address space.
+- **Segmentation fault**: illegal memory access.
+- **Fragmentation (internal / external)**: wasted space inside allocated blocks / between free blocks.
+- **Memory allocator (malloc, slab, buddy)**: managing dynamic memory.
+- **OOM killer**: Linux mechanism that kills processes when memory runs out.
+- **File system**: organizes data on storage into files and directories (ext4, XFS, Btrfs, ZFS, NTFS, APFS).
+- **Inode**: a Unix file system structure storing a file's metadata and block locations.
+- **Journaling / copy-on-write file system**: logging metadata changes for crash recovery / never overwriting in place (ZFS, Btrfs).
+- **VFS (virtual file system)**: the kernel abstraction over different file systems.
+- **File descriptor**: a small integer handle to an open file, socket or pipe.
+- **Buffered vs direct I/O**: through the page cache / bypassing it.
+- **Page cache**: kernel RAM cache of file contents.
+- **Blocking / non-blocking / asynchronous I/O**: waits / returns immediately / completes later with notification.
+- **select / poll / epoll / kqueue / io_uring / IOCP**: I/O multiplexing and async interfaces on Linux, BSD/macOS and Windows.
+- **Device driver**: kernel code that controls a hardware device.
+- **Kernel module**: driver or feature loaded into a running kernel.
+- **eBPF**: running verified sandboxed programs in the Linux kernel for tracing, networking and security.
+- **Boot process**: firmware (UEFI/BIOS) → bootloader (GRUB, systemd-boot) → kernel → init (systemd).
+- **Init system / daemon / service**: the first user process / background process / managed long-running program.
+- **Shell**: command interpreter (bash, zsh, PowerShell).
+- **POSIX**: IEEE standard API for Unix-like systems.
+- **Permissions (rwx, UID/GID, ACL, capabilities)**: Unix access control mechanisms.
+- **SELinux / AppArmor**: mandatory access control frameworks in Linux.
+- **Namespaces / cgroups**: Linux isolation of resources (PID, network, mount) / limiting and accounting resource use; the basis of containers.
+- **Hypervisor (type 1 / type 2)**: runs VMs on bare metal (ESXi, KVM, Xen, Hyper-V) / on a host OS (VirtualBox).
+- **Virtual machine (VM)**: an emulated full computer running its own OS.
+- **Paravirtualization / virtio**: guest aware it is virtualized / standard paravirtual device interface.
+- **Container**: an isolated process group sharing the host kernel (Docker, Podman, containerd).
+- **Real-time Linux (PREEMPT_RT)**: patches (merged into mainline in 6.12) making Linux fully preemptible for low latency.
+
+## 8. Networking
+
+- **OSI model**: seven layers: physical, data link, network, transport, session, presentation, application.
+- **TCP/IP model**: four layers: link, internet, transport, application.
+- **Protocol / PDU**: rules for communication / the unit at each layer (frame, packet, segment, datagram).
+- **Encapsulation**: wrapping data with each layer's header.
+- **Ethernet (IEEE 802.3)**: dominant wired LAN technology; speeds from 10 Mb/s to 800 Gb/s and 1.6 Tb/s.
+- **MAC address**: 48-bit hardware address of a network interface.
+- **Frame / MTU / jumbo frame**: link-layer unit / largest payload (1500 bytes typical) / up to about 9000 bytes.
+- **Switch / router / hub**: forwards frames by MAC / packets by IP between networks / repeats to all ports (obsolete).
+- **VLAN (802.1Q)**: logical LAN segmentation on shared switches.
+- **STP (spanning tree protocol)**: prevents layer-2 loops.
+- **ARP / NDP**: map IP addresses to MAC addresses in IPv4 / IPv6.
+- **IP (IPv4 / IPv6)**: network-layer addressing and routing with 32-bit / 128-bit addresses.
+- **Subnet / CIDR / netmask**: address block / prefix notation such as 10.0.0.0/24 / the mask defining it.
+- **Private address ranges**: 10/8, 172.16/12, 192.168/16 (RFC 1918).
+- **NAT / PAT**: translating private to public addresses / with port multiplexing.
+- **DHCP**: automatic IP configuration.
+- **DNS**: maps names to addresses; record types A, AAAA, CNAME, MX, TXT, NS, SRV; resolvers and authoritative servers; TTL.
+- **ICMP**: control and error messages (ping, traceroute).
+- **Routing table / default gateway**: forwarding decisions / where unknown destinations go.
+- **Static vs dynamic routing**: manual routes / routes learned by protocols.
+- **OSPF / IS-IS / BGP / RIP**: link-state interior protocols / the internet's inter-domain path-vector protocol / a legacy distance-vector protocol.
+- **Autonomous system (AS)**: a network under one routing policy, identified by an ASN.
+- **Anycast / multicast / broadcast / unicast**: to the nearest of many / to a group / to all / to one.
+- **TCP**: reliable, ordered, connection-oriented transport with flow and congestion control.
+- **Three-way handshake**: SYN, SYN-ACK, ACK to open a TCP connection.
+- **Sequence number / ACK / retransmission**: TCP's reliability mechanism.
+- **Flow control / sliding window**: the receiver limits how much the sender may send.
+- **Congestion control (Reno, CUBIC, BBR)**: senders adjusting rate to avoid overloading the network.
+- **UDP**: connectionless, unreliable, low-overhead transport.
+- **QUIC**: encrypted, multiplexed transport over UDP; the basis of HTTP/3.
+- **Port / socket**: 16-bit endpoint number / an OS handle for an endpoint (IP, port, protocol).
+- **Well-known ports**: 22 SSH, 53 DNS, 80 HTTP, 443 HTTPS, 25 SMTP.
+- **HTTP/1.1, HTTP/2, HTTP/3**: web protocol versions; HTTP/2 multiplexes streams over TCP; HTTP/3 uses QUIC.
+- **HTTP methods / status codes**: GET, POST, PUT, PATCH, DELETE / 2xx success, 3xx redirect, 4xx client error, 5xx server error.
+- **TLS (1.2, 1.3)**: transport-layer encryption and authentication; HTTPS is HTTP over TLS.
+- **WebSocket**: full-duplex communication over a single upgraded HTTP connection.
+- **REST / gRPC / GraphQL**: resource-oriented HTTP APIs / RPC over HTTP/2 with Protocol Buffers / client-specified query language.
+- **Latency, bandwidth, throughput, jitter, packet loss**: key network performance metrics.
+- **RTT (round-trip time)**: time for a packet to reach a destination and the reply to return.
+- **Bandwidth-delay product**: bandwidth × RTT; data "in flight" needed to fill the pipe.
+- **Head-of-line blocking**: one stalled item delaying those behind it.
+- **QoS (quality of service)**: prioritizing traffic classes (DSCP marking, queuing).
+- **Firewall / ACL**: filtering traffic by rules (stateless or stateful).
+- **VPN (IPsec, WireGuard, OpenVPN)**: encrypted tunnels over untrusted networks.
+- **Load balancer (L4 / L7)**: distributes traffic by transport info / by application content.
+- **Reverse proxy / forward proxy**: sits in front of servers / in front of clients.
+- **CDN (content delivery network)**: edge caches serving content close to users.
+- **Wi-Fi (IEEE 802.11)**: wireless LAN; Wi-Fi 6/6E (802.11ax), Wi-Fi 7 (802.11be, 320 MHz channels, multi-link operation).
+- **SSID / BSSID / channel / band**: network name / AP's MAC / frequency slot / 2.4, 5 or 6 GHz.
+- **CSMA/CD / CSMA/CA**: collision detection (old wired Ethernet) / collision avoidance (Wi-Fi).
+- **Bluetooth / BLE**: short-range wireless / its low-energy variant (GATT, advertising).
+- **Cellular (4G LTE, 5G NR)**: mobile networks; 5G terms include sub-6 GHz, mmWave, network slicing, URLLC.
+- **SDN (software-defined networking)**: separating control plane from data plane under central software control.
+- **Control plane / data plane / management plane**: decides routes / forwards packets / configures devices.
+- **NFV**: network functions (firewalls, routers) as software on standard servers.
+- **SmartNIC / DPU**: network cards with processors offloading networking, storage and security.
+- **RDMA / RoCE / InfiniBand**: remote direct memory access with kernel bypass / over Ethernet / dedicated HPC fabric.
+- **Ultra Ethernet**: an Ethernet-based transport standard aimed at AI and HPC clusters.
+- **Spine-leaf topology / Clos network**: two-tier data-center fabric where every leaf connects to every spine.
+- **Packet capture (pcap, Wireshark, tcpdump)**: recording and inspecting traffic.
+- **IETF / RFC**: the internet standards body / its numbered specification documents.
+
+## 9. Distributed systems and cloud
+
+- **Distributed system**: independent computers cooperating over a network to appear as one system.
+- **Node / cluster**: one machine / a group working together.
+- **Scalability (vertical / horizontal)**: bigger machines (scale up) / more machines (scale out).
+- **Availability / reliability / durability**: fraction of time usable (e.g. 99.99%, "four nines") / probability of correct operation / probability data is not lost.
+- **SLA / SLO / SLI**: contractual promise / internal target / the measured indicator (e.g. p99 latency).
+- **Error budget**: the allowed unreliability under an SLO, spent on releases and risk.
+- **Percentile latency (p50, p95, p99)**: latency below which that share of requests fall; tail latency matters at scale.
+- **Fault tolerance / redundancy**: continuing despite failures / duplicate components for that purpose.
+- **Single point of failure (SPOF)**: a component whose failure stops the whole system.
+- **Failover / active-active / active-passive**: switching to a standby / all replicas serve / one serves while one waits.
+- **Replication (leader-follower, multi-leader, leaderless)**: keeping copies of data on several nodes.
+- **Sharding (partitioning)**: splitting data across nodes by key (hash or range).
+- **Consistent hashing**: a hashing scheme that moves few keys when nodes join or leave.
+- **CAP theorem**: during a network partition, a system must choose between consistency and availability.
+- **PACELC**: extends CAP: else (no partition), trade latency against consistency.
+- **Consistency models**: linearizable (strongest), sequential, causal, read-your-writes, eventual.
+- **ACID / BASE**: atomic, consistent, isolated, durable transactions / basically available, soft state, eventually consistent.
+- **Consensus**: nodes agreeing on a value despite failures (Paxos, Raft, Zab).
+- **Leader election / quorum**: choosing a coordinator / a majority needed for a decision (e.g. 3 of 5).
+- **Split brain**: two partitions both believing they are the leader.
+- **Byzantine fault**: a node behaving arbitrarily or maliciously; tolerating it needs BFT protocols.
+- **Two-phase commit (2PC) / saga**: atomic commit across nodes / a sequence of local transactions with compensating actions.
+- **Idempotency**: repeating an operation has the same effect as doing it once; key for safe retries.
+- **Exactly-once / at-least-once / at-most-once delivery**: message delivery guarantees.
+- **Logical clock / Lamport timestamp / vector clock**: ordering events without synchronized physical clocks.
+- **CRDT**: conflict-free replicated data type that merges concurrent updates automatically.
+- **Gossip protocol**: nodes spreading information by periodic random exchange.
+- **Heartbeat / timeout / lease**: liveness signal / failure assumption after silence / time-limited ownership.
+- **Backpressure / rate limiting / load shedding**: slowing producers / capping request rates (token bucket, leaky bucket) / dropping excess load.
+- **Retry with exponential backoff and jitter**: spacing out retries to avoid thundering herds.
+- **Circuit breaker**: stops calling a failing dependency for a while.
+- **Bulkhead**: isolating resources so one failure does not sink everything.
+- **Message queue / pub-sub / event streaming**: point-to-point queues (RabbitMQ, SQS) / topic broadcast / durable ordered logs (Kafka, Pulsar).
+- **Event sourcing / CQRS**: storing state as a log of events / separating write and read models.
+- **Monolith / microservices / service-oriented architecture**: one deployable unit / many small independent services / larger shared services.
+- **API gateway / service mesh / sidecar**: single entry point / infrastructure for service-to-service traffic (Istio, Linkerd) / helper container beside a service.
+- **Service discovery**: finding the network location of services dynamically.
+- **Cache strategies (cache-aside, write-through, write-behind) / cache invalidation / TTL**: patterns for application caches (Redis, Memcached).
+- **Cloud service models: IaaS, PaaS, SaaS, FaaS**: renting infrastructure / platforms / finished software / functions.
+- **Public / private / hybrid / multi-cloud**: cloud deployment models.
+- **Region / availability zone (AZ) / edge location**: geographic area / isolated data center group within it / small site near users.
+- **Serverless**: running code without managing servers, billed per use (AWS Lambda, Cloud Functions).
+- **Cold start**: delay when a serverless function or container starts from nothing.
+- **Autoscaling**: adding or removing capacity automatically based on load.
+- **Elasticity**: the ability to scale quickly up and down with demand.
+- **Kubernetes (K8s)**: container orchestration. Terms: pod, node, deployment, service, ingress, namespace, ConfigMap, Secret, StatefulSet, DaemonSet, Helm chart, operator, control plane.
+- **Infrastructure as code (IaC)**: defining infrastructure in versioned files (Terraform/OpenTofu, CloudFormation, Pulumi).
+- **Immutable infrastructure**: replacing servers instead of modifying them.
+- **Observability**: understanding system state from outputs: metrics, logs and traces (the "three pillars"), plus profiles.
+- **Distributed tracing / span / trace ID**: following one request across services (OpenTelemetry).
+- **Golden signals / RED / USE**: latency, traffic, errors, saturation / rate, errors, duration / utilization, saturation, errors.
+- **Chaos engineering**: deliberately injecting failures to test resilience.
+- **SRE (site reliability engineering)**: applying software engineering to operations.
+- **Blast radius**: how much is affected when something fails.
+- **Multi-tenancy**: one system serving many isolated customers.
+- **FinOps**: managing and optimizing cloud spending.
+
+## 10. Software engineering and process
+
+- **SDLC (software development life cycle)**: requirements, design, implementation, testing, deployment, maintenance.
+- **Waterfall / iterative / agile**: sequential phases / repeated cycles / short iterations with continuous feedback.
+- **Scrum**: agile framework with sprints, product backlog, sprint planning, daily standup, review, retrospective; roles product owner, Scrum master, developers.
+- **Kanban**: visualizing work on a board with work-in-progress (WIP) limits.
+- **User story / epic / acceptance criteria**: a requirement in user terms ("As a…, I want…, so that…") / a large story / conditions for done.
+- **Definition of done (DoD)**: shared checklist a work item must meet.
+- **Story points / velocity**: relative effort estimates / points completed per sprint.
+- **Functional vs non-functional requirements**: what the system does / qualities such as performance, security, usability, maintainability.
+- **SRS (software requirements specification)**: a document capturing requirements.
+- **Traceability**: linking requirements to design, code and tests.
+- **Software architecture**: the high-level structure of a system and the reasoning behind it.
+- **ADR (architecture decision record)**: a short document recording a design decision, its context and consequences.
+- **C4 model**: context, container, component and code diagrams for describing architecture.
+- **UML**: Unified Modeling Language: class, sequence, activity, state, use-case, component and deployment diagrams.
+- **Layered / hexagonal (ports and adapters) / clean architecture**: architectural styles that separate concerns and isolate the domain.
+- **MVC / MVVM**: model-view-controller / model-view-viewmodel UI patterns.
+- **Domain-driven design (DDD)**: modeling software around the business domain; bounded context, aggregate, entity, value object, ubiquitous language.
+- **Design patterns (GoF)**: reusable solutions. Creational (factory, builder, singleton), structural (adapter, decorator, facade, proxy), behavioral (observer, strategy, command, iterator, state).
+- **Anti-pattern**: a common but counterproductive solution (god object, spaghetti code, big ball of mud).
+- **SOLID**: single responsibility, open/closed, Liskov substitution, interface segregation, dependency inversion.
+- **DRY / KISS / YAGNI**: don't repeat yourself / keep it simple / you aren't gonna need it.
+- **Coupling / cohesion**: interdependence between modules (want low) / relatedness within one (want high).
+- **Separation of concerns / encapsulation / abstraction**: dividing responsibilities / hiding internals / exposing only essentials.
+- **Dependency injection / inversion of control**: supplying a component's dependencies from outside.
+- **API / interface / contract**: a defined way for components to interact and what each side promises.
+- **Semantic versioning (SemVer)**: MAJOR.MINOR.PATCH, where MAJOR changes break compatibility.
+- **Backward / forward compatibility**: new versions work with old clients / old versions tolerate new data.
+- **Deprecation**: marking a feature for future removal.
+- **Technical debt**: the future cost of shortcuts taken now.
+- **Refactoring**: restructuring code without changing behavior.
+- **Code smell**: a surface sign of a deeper design problem.
+- **Cyclomatic complexity**: number of independent paths through code.
+- **Code review / pull request (PR) / merge request**: peer inspection of changes before merging.
+- **Version control (Git)**: tracking changes. Terms: repository, commit, branch, merge, rebase, tag, remote, fork, cherry-pick, conflict, HEAD.
+- **Branching strategies**: trunk-based development, Git Flow, GitHub Flow.
+- **Monorepo / polyrepo**: one repository for many projects / one per project.
+- **Build system**: compiles and packages software (Make, CMake, Bazel, Gradle, Maven, Cargo, npm).
+- **Dependency management / lockfile**: declaring third-party libraries / pinning exact resolved versions.
+- **CI / CD**: continuous integration (automatically build and test every change) / continuous delivery or deployment (always releasable / automatically released).
+- **Pipeline**: an automated sequence of build, test and deploy stages (GitHub Actions, GitLab CI, Jenkins).
+- **DevOps / DevSecOps / platform engineering**: unifying development and operations / adding security / building internal developer platforms.
+- **DORA metrics**: deployment frequency, lead time for changes, change failure rate, time to restore service.
+- **Deployment strategies**: blue-green, canary, rolling, feature flags, dark launch.
+- **Rollback / roll forward**: reverting a release / fixing forward with a new release.
+- **Software testing levels**: unit, integration, system, acceptance, end-to-end (E2E).
+- **Testing pyramid**: many fast unit tests, fewer integration tests, few E2E tests.
+- **Regression test / smoke test / sanity test**: checks nothing broke / quick basic check / narrow check after a fix.
+- **Black-box / white-box testing**: tests based on spec / on internal structure.
+- **TDD / BDD**: write tests first (red, green, refactor) / behavior specs in Given-When-Then form.
+- **Mock / stub / fake / spy**: test doubles replacing real dependencies.
+- **Test coverage (line, branch, MC/DC)**: how much code tests exercise; MC/DC is required for high-criticality avionics.
+- **Property-based testing / fuzzing / mutation testing**: generated inputs checking invariants / random malformed inputs to find crashes / altering code to check tests catch it.
+- **Static analysis / linting / dynamic analysis**: inspecting code without running it / style and bug checks / analysis while running (sanitizers, profilers).
+- **Performance / load / stress / soak testing**: speed / expected load / beyond capacity / long duration.
+- **Flaky test**: a test that passes and fails without code changes.
+- **Bug / defect / incident / postmortem**: a fault / a deviation from requirements / a production disruption / a blameless review afterward.
+- **Root cause analysis (RCA) / five whys**: finding the underlying cause of a failure.
+- **Logging levels**: TRACE, DEBUG, INFO, WARN, ERROR, FATAL.
+- **Documentation types**: README, API reference, tutorials, how-to guides, explanations, runbooks, changelog.
+- **Open-source licenses**: permissive (MIT, Apache-2.0, BSD) vs copyleft (GPL, LGPL, AGPL, MPL).
+- **SBOM (software bill of materials)**: inventory of a software's components (SPDX, CycloneDX).
+- **Software quality attributes (ISO/IEC 25010)**: functional suitability, performance efficiency, compatibility, usability, reliability, security, maintainability, portability.
+- **CMMI / ISO 9001 / ISO/IEC/IEEE 12207**: process maturity / quality management / software life cycle process standards.
+
+## 11. Programming languages and compilers
+
+- **High-level vs low-level language**: abstracted from hardware (Python, Java) / close to it (assembly, C).
+- **Machine code / assembly language**: binary instructions / human-readable mnemonics for them.
+- **Compiled / interpreted / JIT-compiled**: translated ahead of time / executed by an interpreter / compiled at runtime (JVM HotSpot, V8, .NET RyuJIT).
+- **AOT (ahead-of-time) compilation**: compiling before execution, also used for normally JIT'd languages.
+- **Bytecode / virtual machine**: portable intermediate instructions / the runtime that executes them (JVM, CLR, WebAssembly runtime).
+- **WebAssembly (Wasm) / WASI**: portable binary instruction format for browsers and beyond / its system interface.
+- **Paradigms**: imperative, procedural, object-oriented, functional, logic, declarative, event-driven, reactive.
+- **OOP concepts**: class, object, inheritance, polymorphism, encapsulation, abstraction, interface, composition over inheritance.
+- **Functional concepts**: pure function, immutability, first-class and higher-order functions, closures, map/filter/reduce, recursion, currying, monads.
+- **Type system**: rules assigning types to values.
+- **Static vs dynamic typing**: types checked at compile time / at runtime.
+- **Strong vs weak typing**: strictness of implicit conversions.
+- **Type inference**: compiler deduces types automatically.
+- **Generics / templates / parametric polymorphism**: code written once for many types.
+- **Algebraic data types / pattern matching**: sum and product types / destructuring by shape.
+- **Nullable types / Option / Maybe**: explicit representation of possibly missing values.
+- **Memory management**: manual (malloc/free), garbage collection, reference counting, ownership/borrowing (Rust).
+- **Garbage collection (GC)**: automatic reclamation; mark-and-sweep, copying, generational, concurrent; "stop-the-world" pauses.
+- **RAII**: resource acquisition is initialization; resources released by destructors when scope ends (C++).
+- **Ownership / borrowing / lifetimes**: Rust's compile-time memory safety without GC.
+- **Memory safety**: freedom from buffer overflows, use-after-free, double free and similar bugs; memory-safe languages include Rust, Go, Java, C#, Swift.
+- **Undefined behavior (UB)**: code whose result the language standard does not define (C/C++), letting compilers assume it never happens.
+- **Stack vs heap allocation**: automatic, fast, scoped / dynamic, flexible, slower.
+- **Pointer / reference / smart pointer**: address of data / an alias / an owning pointer with automatic cleanup (unique_ptr, shared_ptr).
+- **Call stack / stack frame / calling convention / ABI**: active function records / one record / how arguments and returns are passed / binary interface between compiled modules.
+- **Recursion / tail call optimization**: a function calling itself / reusing the frame for a final call.
+- **Scope / closure / lexical vs dynamic scoping**: where names are visible / a function bundled with its environment.
+- **Concurrency vs parallelism**: managing many tasks at once / executing at the same time.
+- **async/await, futures, promises, coroutines, green threads, actors, channels**: concurrency models in modern languages.
+- **Event loop**: a single thread dispatching callbacks for I/O events (Node.js, asyncio).
+- **Data race**: unsynchronized concurrent access where at least one is a write.
+- **Exception handling / error codes / Result types**: ways to signal and propagate errors.
+- **Compiler pipeline**: lexing → parsing → semantic analysis → IR generation → optimization → code generation → linking.
+- **Lexer (tokenizer) / parser / AST**: breaks source into tokens / builds structure using a grammar / abstract syntax tree.
+- **Context-free grammar / BNF / EBNF**: formal grammar notations.
+- **LL / LR / LALR / recursive descent / PEG**: parsing techniques.
+- **Symbol table**: records identifiers and their attributes.
+- **IR (intermediate representation)**: compiler-internal code form (LLVM IR, GCC GIMPLE, MLIR).
+- **SSA (static single assignment)**: IR form where each variable is assigned once; simplifies optimization.
+- **Control-flow graph / basic block**: graph of straight-line code blocks and jumps.
+- **Optimizations**: constant folding and propagation, dead code elimination, common subexpression elimination, inlining, loop unrolling, loop-invariant code motion, vectorization, register allocation, instruction scheduling, tail-call elimination.
+- **Optimization levels (-O0 to -O3, -Os)**: compiler effort and goals.
+- **LTO / PGO**: link-time optimization / profile-guided optimization.
+- **Register allocation (graph coloring, linear scan)**: assigning variables to registers.
+- **Linker / loader**: combines object files and resolves symbols / places a program in memory to run.
+- **Static vs dynamic linking**: library code copied into the binary / loaded at runtime (.so, .dll, .dylib).
+- **Object file formats**: ELF (Linux), PE/COFF (Windows), Mach-O (macOS).
+- **Preprocessor / macro**: text transformation before compilation (C `#define`).
+- **Metaprogramming / reflection**: code that generates or inspects code.
+- **DSL (domain-specific language)**: a language for one problem area (SQL, regex, HDLs).
+- **Regular expression**: a pattern language for matching text.
+- **Formal languages / Chomsky hierarchy**: regular, context-free, context-sensitive, recursively enumerable languages.
+- **Finite automaton (DFA/NFA) / pushdown automaton / Turing machine**: recognizers for those language classes.
+- **Formal methods**: mathematical specification and verification of software (TLA+, Coq/Rocq, Lean, Isabelle, model checkers).
+
+## 12. Data structures, algorithms and complexity
+
+- **Algorithm**: a finite, well-defined procedure for solving a problem.
+- **Asymptotic notation**: Big-O (upper bound), Big-Ω (lower bound), Big-Θ (tight bound).
+- **Common complexities**: O(1), O(log n), O(n), O(n log n), O(n²), O(2ⁿ), O(n!).
+- **Time vs space complexity**: running time vs memory as input grows.
+- **Best / average / worst case / amortized analysis**: performance in each scenario / averaged over a sequence of operations.
+- **Array / dynamic array**: contiguous fixed-size storage / resizable (vector, ArrayList).
+- **Linked list (singly, doubly, circular)**: nodes linked by pointers.
+- **Stack (LIFO) / queue (FIFO) / deque / priority queue**: core abstract data types.
+- **Hash table**: key-value storage with average O(1) access; collisions resolved by chaining or open addressing; load factor.
+- **Hash function**: maps keys to fixed-size values; should spread keys uniformly.
+- **Tree / binary tree / BST**: hierarchical structure / at most two children / ordered left < node < right.
+- **Balanced trees (AVL, red-black, B-tree, B+ tree)**: keep height O(log n); B and B+ trees suit disks and databases.
+- **Heap (min / max)**: tree where each parent is ≤ / ≥ its children; backs priority queues.
+- **Trie (prefix tree)**: tree keyed by characters for prefix search.
+- **Segment tree / Fenwick tree (BIT)**: structures for range queries and updates.
+- **Graph**: vertices and edges; directed or undirected, weighted or unweighted, cyclic or acyclic (DAG).
+- **Adjacency list / matrix**: graph representations.
+- **Union-find (disjoint set)**: tracks connected components with near-constant operations.
+- **Bloom filter**: probabilistic set membership with false positives but no false negatives.
+- **Skip list / LSM tree**: probabilistic ordered list / log-structured merge tree for write-heavy storage.
+- **Sorting algorithms**: bubble, insertion, selection (O(n²)); merge, heap, quick (O(n log n)); counting, radix, bucket (linear for special inputs).
+- **Stable sort / in-place**: preserves order of equal keys / uses O(1) extra space.
+- **Binary search**: O(log n) search in sorted data.
+- **BFS / DFS**: breadth-first / depth-first graph traversal.
+- **Topological sort**: linear ordering of a DAG respecting edges.
+- **Shortest path**: Dijkstra (non-negative weights), Bellman-Ford (negative weights), Floyd-Warshall (all pairs), A* (heuristic).
+- **Minimum spanning tree**: Kruskal, Prim.
+- **Max flow / min cut**: Ford-Fulkerson, Edmonds-Karp, Dinic.
+- **Divide and conquer**: split, solve recursively, combine.
+- **Greedy algorithm**: makes the locally best choice at each step.
+- **Dynamic programming**: solving overlapping subproblems once (memoization top-down or tabulation bottom-up).
+- **Backtracking / branch and bound**: systematic search with pruning.
+- **Two pointers / sliding window**: linear-time techniques on sequences.
+- **Randomized algorithm (Las Vegas / Monte Carlo)**: always correct with random time / fixed time with bounded error probability.
+- **Approximation algorithm / heuristic**: provably near-optimal / practical without guarantees.
+- **P / NP / NP-complete / NP-hard**: solvable in polynomial time / verifiable in polynomial time / hardest problems in NP / at least that hard.
+- **Reduction**: transforming one problem into another to compare hardness.
+- **Decidability / halting problem**: whether any algorithm can solve a problem / the classic undecidable problem.
+- **Turing completeness**: able to simulate any Turing machine.
+- **Information theory**: entropy, channel capacity, compression limits (Shannon).
+- **Compression (lossless / lossy)**: Huffman, LZ77, DEFLATE, zstd / JPEG, MP3, video codecs.
+- **Error detection and correction**: parity, checksum, CRC, Hamming codes, Reed-Solomon, LDPC.
+
+## 13. Databases and data engineering
+
+- **DBMS / RDBMS**: database management system / relational one (PostgreSQL, MySQL, SQL Server, Oracle, SQLite).
+- **Relational model**: data as tables (relations) of rows (tuples) and columns (attributes).
+- **Primary key / foreign key / candidate key / composite key**: unique row identifier / reference to another table / possible keys / multi-column keys.
+- **Schema**: the structure of a database.
+- **SQL**: query language. DDL (CREATE, ALTER, DROP), DML (SELECT, INSERT, UPDATE, DELETE), DCL (GRANT, REVOKE), TCL (COMMIT, ROLLBACK).
+- **Join (inner, left, right, full outer, cross, self)**: combining rows from tables.
+- **Aggregate / GROUP BY / window function**: summarizing rows / grouping / calculations across related rows without collapsing them.
+- **Subquery / CTE**: nested query / named temporary result (WITH clause).
+- **View / materialized view**: stored query / stored query result.
+- **Stored procedure / trigger**: server-side routine / code run automatically on data changes.
+- **Normalization (1NF, 2NF, 3NF, BCNF)**: organizing tables to reduce redundancy.
+- **Denormalization**: adding redundancy to speed reads.
+- **Index (B-tree, hash, bitmap, GIN, covering)**: structures that speed lookups at the cost of writes and space.
+- **Query plan / optimizer / EXPLAIN**: how the database will execute a query / the component choosing it / the command to view it.
+- **Transaction / ACID**: unit of work that is atomic, consistent, isolated and durable.
+- **Isolation levels**: read uncommitted, read committed, repeatable read, serializable; anomalies include dirty reads, non-repeatable reads, phantoms, write skew.
+- **MVCC**: multi-version concurrency control; readers see snapshots without blocking writers.
+- **Locking (row, table, optimistic, pessimistic)**: concurrency control approaches.
+- **WAL (write-ahead log)**: logging changes before applying them for durability and recovery.
+- **Replication / read replica**: copying data to other servers / a copy serving reads.
+- **Connection pool**: reusing database connections.
+- **ORM**: object-relational mapper (Hibernate, SQLAlchemy, Prisma).
+- **N+1 query problem**: issuing one query per item instead of one batched query.
+- **NoSQL types**: key-value (Redis, DynamoDB), document (MongoDB), wide-column (Cassandra, HBase), graph (Neo4j), time-series (InfluxDB, TimescaleDB).
+- **NewSQL / distributed SQL**: SQL with horizontal scale (CockroachDB, Spanner, TiDB, YugabyteDB).
+- **Vector database / vector index**: stores embeddings for similarity search (pgvector, Milvus, Pinecone); index types HNSW, IVF, product quantization.
+- **OLTP / OLAP / HTAP**: transaction processing / analytical processing / both.
+- **Row store / column store**: storage by row (OLTP) / by column (analytics, compression).
+- **Data warehouse / data lake / lakehouse**: structured analytics store / raw data in any format / lake with warehouse features (Delta Lake, Apache Iceberg, Hudi).
+- **Star schema / snowflake schema / fact and dimension tables**: analytical data modeling.
+- **ETL / ELT**: extract, transform, load / load first, transform inside the warehouse.
+- **Batch vs stream processing**: periodic large jobs (Spark, MapReduce) / continuous events (Flink, Kafka Streams).
+- **CDC (change data capture)**: streaming database changes to other systems (Debezium).
+- **File formats**: CSV, JSON, Avro, Parquet, ORC, Arrow.
+- **Data pipeline / orchestration**: series of processing steps / scheduling them (Airflow, Dagster).
+- **Data governance / lineage / catalog**: policies / tracking origins / inventory of datasets.
+- **Data quality dimensions**: accuracy, completeness, consistency, timeliness, validity, uniqueness.
+
+## 14. Security and cryptography
+
+- **CIA triad**: confidentiality, integrity, availability.
+- **Authentication / authorization / accounting (AAA)**: who you are / what you may do / what you did.
+- **MFA / 2FA**: multiple factors (something you know, have, are).
+- **Passkeys / FIDO2 / WebAuthn**: phishing-resistant public-key login.
+- **Least privilege / defense in depth / zero trust**: minimum necessary access / layered controls / never trust by network location, always verify.
+- **Access control models**: DAC, MAC, RBAC, ABAC.
+- **OAuth 2.0 / OpenID Connect / SAML / JWT**: delegated authorization / identity layer on OAuth / XML-based SSO / signed JSON tokens.
+- **SSO**: single sign-on across applications.
+- **Threat / vulnerability / exploit / risk**: potential harm / weakness / code using a weakness / likelihood times impact.
+- **Attack surface / threat model / STRIDE**: exposed entry points / structured analysis of threats / spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege.
+- **CVE / CVSS / CWE**: identifiers for public vulnerabilities / severity scoring / categories of weakness.
+- **Zero-day**: a vulnerability unknown to the vendor or without a patch.
+- **OWASP Top 10**: list of the most critical web application risks (broken access control, injection, cryptographic failures, misconfiguration, etc.).
+- **Injection (SQL, command, LDAP)**: untrusted input interpreted as code; prevented with parameterized queries and validation.
+- **XSS / CSRF / SSRF**: cross-site scripting / cross-site request forgery / server-side request forgery.
+- **Buffer overflow / use-after-free / integer overflow / format string**: classic memory-safety bugs.
+- **Mitigations: ASLR, DEP/NX, stack canaries, CFI, shadow stacks, PAC, MTE, CHERI**: making memory bugs harder to exploit.
+- **Privilege escalation / lateral movement / persistence**: gaining higher rights / moving between systems / staying in.
+- **Malware types**: virus, worm, trojan, ransomware, rootkit, spyware, botnet.
+- **Phishing / social engineering**: deceiving people into revealing secrets or acting.
+- **DoS / DDoS**: overwhelming a service / from many sources.
+- **MITM (man-in-the-middle)**: intercepting communications between two parties.
+- **Supply-chain attack**: compromising software via dependencies or build systems; defenses include SBOM, signing (Sigstore) and SLSA.
+- **Penetration testing / red team / blue team / purple team**: authorized attack simulation / offensive / defensive / combined.
+- **SAST / DAST / SCA / IAST**: static / dynamic / dependency / interactive application security testing.
+- **IDS / IPS / SIEM / SOAR / EDR / XDR**: detection, prevention, log correlation, automated response, endpoint and extended detection.
+- **Security frameworks**: NIST CSF 2.0, NIST SP 800-53, ISO/IEC 27001, CIS Controls, MITRE ATT&CK.
+- **Cryptography basics**: plaintext, ciphertext, key, cipher, encryption, decryption.
+- **Symmetric encryption (AES, ChaCha20)**: same key encrypts and decrypts.
+- **Block cipher modes (ECB, CBC, CTR, GCM)**: how blocks are chained; GCM is authenticated; avoid ECB.
+- **AEAD**: authenticated encryption with associated data (AES-GCM, ChaCha20-Poly1305).
+- **Asymmetric (public-key) encryption (RSA, ECC)**: key pair; public encrypts or verifies, private decrypts or signs.
+- **Key exchange (Diffie-Hellman, ECDH)**: two parties deriving a shared secret over an open channel.
+- **Digital signature (RSA, ECDSA, Ed25519)**: proof of origin and integrity.
+- **Hash function (SHA-256, SHA-3, BLAKE3)**: one-way fixed-length digest; MD5 and SHA-1 are broken for collision resistance.
+- **MAC / HMAC**: message authentication code / one built from a hash.
+- **Password hashing (bcrypt, scrypt, Argon2) / salt / pepper**: slow hashes for passwords / per-password random value / secret added server-side.
+- **KDF**: key derivation function (HKDF, PBKDF2).
+- **Nonce / IV**: number used once / initialization vector.
+- **Entropy / CSPRNG**: randomness / cryptographically secure random number generator.
+- **PKI / certificate / CA / X.509**: public-key infrastructure / signed binding of key to identity / certificate authority / certificate format.
+- **Forward secrecy**: past sessions stay safe if long-term keys leak.
+- **Post-quantum cryptography (PQC)**: algorithms resistant to quantum attack; NIST standards FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA).
+- **Homomorphic encryption / zero-knowledge proof / secure multiparty computation**: computing on encrypted data / proving without revealing / joint computation without sharing inputs.
+- **HSM / TPM / secure enclave / TEE**: tamper-resistant key hardware / trusted platform module / isolated execution areas (Intel SGX/TDX, AMD SEV-SNP, Arm TrustZone/CCA).
+- **Confidential computing**: protecting data in use with hardware TEEs.
+- **Data at rest / in transit / in use**: states of data that each need protection.
+- **Secrets management**: storing keys and credentials securely (Vault, cloud KMS).
+- **Incident response phases (NIST)**: preparation; detection and analysis; containment, eradication and recovery; post-incident activity.
+
+## 15. Machine learning and deep learning
+
+- **Artificial intelligence (AI) / machine learning (ML) / deep learning (DL)**: machines doing tasks needing intelligence / learning from data rather than explicit rules / ML with multi-layer neural networks.
+- **Supervised / unsupervised / semi-supervised / self-supervised learning**: labeled data / no labels / some labels / labels derived from the data itself.
+- **Reinforcement learning (RL)**: an agent learns by acting in an environment to maximize reward; terms: state, action, policy, reward, value function, Q-learning, policy gradient, exploration vs exploitation.
+- **Classification / regression / clustering / dimensionality reduction**: predict categories / predict numbers / group similar items / compress features (PCA, t-SNE, UMAP).
+- **Feature / label / example**: an input variable / target output / one data record.
+- **Feature engineering / feature scaling (normalization, standardization) / one-hot encoding**: crafting inputs / putting them on comparable ranges / encoding categories.
+- **Training / validation / test set**: fit the model / tune it / estimate final performance.
+- **Cross-validation (k-fold)**: rotating validation splits for a more reliable estimate.
+- **Data leakage**: test information sneaking into training, inflating scores.
+- **Model / parameters / hyperparameters**: the learned function / learned weights / settings chosen before training (learning rate, depth, batch size).
+- **Loss function**: measures prediction error (MSE, MAE, cross-entropy, hinge).
+- **Objective / cost function**: the quantity optimized, often loss plus regularization.
+- **Gradient descent / SGD / mini-batch**: iteratively adjusting parameters downhill on the loss / using random samples / using small batches.
+- **Learning rate / schedule / warmup**: step size / how it changes over training / gradual ramp at the start.
+- **Optimizers (momentum, RMSProp, Adam, AdamW)**: variants of gradient descent.
+- **Epoch / iteration (step) / batch size**: one pass over the data / one update / examples per update.
+- **Backpropagation**: computing gradients through a network with the chain rule.
+- **Automatic differentiation**: computing exact derivatives of programs (PyTorch autograd, JAX).
+- **Overfitting / underfitting**: memorizing training data / failing to capture the pattern.
+- **Bias-variance trade-off**: balancing systematic error against sensitivity to training data.
+- **Regularization (L1, L2/weight decay, dropout, early stopping, data augmentation)**: techniques that reduce overfitting.
+- **Generalization**: performing well on unseen data.
+- **Linear / logistic regression**: linear prediction of numbers / probabilities.
+- **Decision tree / random forest / gradient boosting (XGBoost, LightGBM, CatBoost)**: tree models and their ensembles; still strong on tabular data.
+- **SVM (support vector machine) / kernel trick**: max-margin classifier / implicit high-dimensional mapping.
+- **k-NN / k-means / DBSCAN**: nearest neighbors / centroid clustering / density clustering.
+- **Naive Bayes / Bayesian inference**: probabilistic classifier / updating beliefs with evidence.
+- **Ensemble methods (bagging, boosting, stacking)**: combining models.
+- **Evaluation metrics**: accuracy, precision, recall, F1, ROC curve and AUC, PR-AUC, confusion matrix, log loss; for regression RMSE, MAE, R².
+- **Class imbalance**: rare classes; handled with resampling, class weights or better metrics.
+- **Neural network / neuron / layer / weight / bias**: networks of weighted sums with nonlinearities.
+- **Activation function (ReLU, GELU, SiLU/Swish, sigmoid, tanh, softmax)**: the nonlinearity after each layer.
+- **MLP (multilayer perceptron) / fully connected layer**: basic feedforward network.
+- **CNN (convolutional neural network)**: uses convolution, kernels/filters, stride, padding and pooling for images and signals.
+- **RNN / LSTM / GRU**: recurrent networks for sequences, largely replaced by transformers.
+- **Transformer**: architecture built on self-attention; basis of modern language and vision models.
+- **Attention / self-attention / multi-head attention**: weighting inputs by relevance using queries, keys and values.
+- **Positional encoding (sinusoidal, learned, RoPE, ALiBi)**: giving transformers word-order information.
+- **Encoder / decoder / encoder-decoder**: understanding (BERT) / generating (GPT) / both (T5).
+- **Embedding**: a learned dense vector representing a token, image or item.
+- **Normalization layers (batch norm, layer norm, RMSNorm)**: stabilize training.
+- **Residual (skip) connection**: adds a layer's input to its output, easing deep training.
+- **Vanishing / exploding gradients**: gradients shrinking or growing through many layers.
+- **Weight initialization (Xavier/Glorot, He)**: starting weights sized for stable training.
+- **Transfer learning / pre-training / fine-tuning**: reusing a model trained on a big task / the initial training / adapting it to a new task.
+- **Autoencoder / VAE**: compress and reconstruct / probabilistic version for generation.
+- **GAN (generative adversarial network)**: generator and discriminator trained against each other.
+- **Diffusion model**: generates data by learning to reverse a gradual noising process.
+- **GNN (graph neural network)**: learns on graph-structured data.
+- **Computer vision tasks**: image classification, object detection (YOLO, DETR), segmentation (semantic, instance), pose estimation.
+- **NLP tasks**: tokenization, named-entity recognition, sentiment analysis, translation, summarization, question answering.
+- **Frameworks**: PyTorch, JAX, TensorFlow/Keras, scikit-learn, Hugging Face Transformers.
+- **Tensor**: an n-dimensional array, the core data type of DL frameworks.
+- **Inference / training**: using a model to predict / fitting it.
+- **Quantization (INT8, INT4, FP8) / pruning / distillation**: shrinking models by lower precision / removing weights / training a small model to mimic a large one.
+- **ONNX**: an open format for exchanging models between frameworks.
+- **MLOps**: practices for deploying and maintaining ML (experiment tracking, model registry, feature store, monitoring, retraining).
+- **Data drift / concept drift**: input distribution changes / relationship between inputs and target changes.
+- **Explainability (XAI) / SHAP / LIME / saliency maps**: methods to explain model predictions.
+- **Fairness / bias in ML**: systematic unfair outcomes across groups and how they are measured.
+- **AI accelerators**: GPU, TPU, NPU and other hardware optimized for tensor math.
+
+## 16. Large language models and generative AI
+
+- **LLM (large language model)**: a transformer trained on large text corpora to predict tokens.
+- **Foundation model**: a large pretrained model adapted to many tasks.
+- **Token / tokenizer (BPE, WordPiece, SentencePiece)**: the unit of text a model processes / the method that splits text into them.
+- **Context window**: the maximum tokens a model can attend to at once.
+- **Autoregressive generation / next-token prediction**: producing output one token at a time, each conditioned on the previous.
+- **Logits / softmax / temperature / top-k / top-p (nucleus) sampling**: raw scores / probabilities / randomness control / sampling restrictions.
+- **Greedy decoding / beam search**: always the top token / keeping several candidate sequences.
+- **Pre-training / supervised fine-tuning (SFT) / instruction tuning**: base training / training on example answers / training to follow instructions.
+- **RLHF / RLAIF / DPO**: aligning models with human or AI preference feedback / direct preference optimization without a separate reward model.
+- **Reward model**: a model scoring outputs for preference learning.
+- **Alignment**: making model behavior match intended goals and values.
+- **PEFT / LoRA / QLoRA / adapters**: parameter-efficient fine-tuning that trains small add-on weights.
+- **Mixture of experts (MoE)**: a model routing each token to a subset of expert subnetworks.
+- **Dense vs sparse model**: all parameters active / only some per token.
+- **Scaling laws**: predictable improvements as model size, data and compute grow.
+- **Emergent abilities**: capabilities appearing at larger scales.
+- **Prompt / system prompt / user prompt**: input text / standing instructions / the request.
+- **Prompt engineering**: designing inputs to get better outputs.
+- **Zero-shot / one-shot / few-shot prompting**: no / one / several worked examples in the prompt.
+- **Chain-of-thought (CoT)**: prompting or training the model to reason step by step.
+- **Reasoning model / extended thinking / test-time compute**: models that spend more inference computation reasoning before answering.
+- **In-context learning**: learning a task from examples in the prompt without weight updates.
+- **Prompt template / variables / delimiters**: reusable prompt with placeholders / sections marked by tags such as XML.
+- **Structured output / JSON mode**: constraining output to a schema.
+- **Hallucination (confabulation)**: confident but false or unsupported output.
+- **Grounding / citations**: tying answers to provided sources.
+- **RAG (retrieval-augmented generation)**: retrieving relevant documents and adding them to the prompt.
+- **Chunking / embedding model / semantic search / reranker**: RAG building blocks: splitting documents, vectorizing them, finding similar ones, reordering results.
+- **Hybrid search (BM25 + vectors)**: combining keyword and semantic retrieval.
+- **Tool use / function calling**: the model requesting external functions or APIs.
+- **AI agent / agentic workflow**: a model that plans and acts over many steps with tools.
+- **MCP (Model Context Protocol)**: an open protocol for connecting models to tools, data and prompts via servers.
+- **Multi-agent system / orchestrator-worker pattern**: several agents dividing a task under a coordinator.
+- **Memory (short-term / long-term)**: conversation context / persistent stored facts.
+- **Guardrails / safety filters / content moderation**: checks constraining model inputs and outputs.
+- **Prompt injection / jailbreak**: malicious instructions hidden in input data / attempts to bypass safety rules.
+- **Evals (evaluations) / benchmarks**: systematic tests of model quality (MMLU, GPQA, SWE-bench, HumanEval).
+- **LLM-as-a-judge**: using a model to grade outputs.
+- **Perplexity**: how well a language model predicts text; lower is better.
+- **KV cache**: stored attention keys and values from earlier tokens to speed generation.
+- **Prompt caching**: reusing processed prompt prefixes across requests to cut cost and latency.
+- **Speculative decoding**: a small draft model proposes tokens that the large model verifies in parallel.
+- **FlashAttention / paged attention**: memory-efficient attention kernels / KV-cache memory management (vLLM).
+- **Throughput (tokens/s) / TTFT / TPOT**: generation speed / time to first token / time per output token.
+- **Batching (continuous / in-flight)**: grouping requests to use accelerators efficiently.
+- **Multimodal model / VLM**: handles text plus images, audio or video / vision-language model.
+- **Text-to-image / text-to-video / text-to-speech**: generative tasks across modalities.
+- **Latent space**: the compressed internal representation a model works in.
+- **Synthetic data**: model-generated training data.
+- **Open-weight vs closed model**: downloadable weights / accessed only through an API.
+- **Model card / system card**: documentation of a model's intended use, data, evaluations and limitations.
+- **Responsible AI / AI governance**: practices and policies for safe, fair, accountable AI (NIST AI RMF, ISO/IEC 42001, EU AI Act).
+
+## 17. Parallel computing, GPUs and HPC
+
+- **Flynn's taxonomy**: SISD, SIMD, MISD, MIMD.
+- **Data parallelism / task parallelism / pipeline parallelism**: same operation on many data / different tasks concurrently / stages working on different items.
+- **Shared memory vs distributed memory**: threads share an address space (OpenMP) / processes exchange messages (MPI).
+- **MPI**: message passing interface; point-to-point and collective operations (broadcast, scatter, gather, reduce, all-reduce).
+- **OpenMP**: compiler directives for shared-memory parallelism.
+- **Strong vs weak scaling**: fixed total problem with more processors / problem grows with processors.
+- **Speedup / efficiency**: serial time ÷ parallel time / speedup ÷ processor count.
+- **Load balancing / work stealing**: distributing work evenly / idle workers taking tasks from busy ones.
+- **Synchronization / barrier**: coordinating threads / a point all must reach before continuing.
+- **Embarrassingly parallel**: work needing no communication between tasks.
+- **GPU (graphics processing unit)**: massively parallel processor for graphics and general compute (GPGPU).
+- **CUDA / ROCm (HIP) / SYCL / OpenCL / Metal / Vulkan compute / Triton**: GPU programming platforms and languages.
+- **Kernel (GPU)**: a function launched across many GPU threads.
+- **Thread / warp (wavefront) / block (workgroup) / grid**: GPU execution hierarchy; NVIDIA warps are 32 threads, AMD wavefronts 32 or 64.
+- **SM (streaming multiprocessor) / CU (compute unit)**: the GPU's core building block.
+- **SIMT**: single instruction, multiple threads, the GPU execution model.
+- **Warp divergence**: threads in a warp taking different branches, serializing execution.
+- **Occupancy**: active warps relative to the hardware maximum.
+- **Global / shared / constant / local memory, registers**: GPU memory spaces from large and slow to small and fast.
+- **Memory coalescing**: neighboring threads accessing neighboring addresses so loads combine.
+- **Bank conflict**: shared-memory accesses colliding in the same bank.
+- **Tensor cores / matrix cores**: units for fast mixed-precision matrix multiply-accumulate.
+- **GEMM**: general matrix multiply, the core operation of deep learning and HPC.
+- **Kernel fusion**: combining operations into one kernel to cut memory traffic.
+- **Arithmetic intensity**: FLOPs per byte moved; decides compute-bound vs memory-bound.
+- **FLOPS / TOPS**: floating-point / tensor (often integer) operations per second.
+- **Distributed training**: data parallel (DDP, FSDP, ZeRO), tensor parallel, pipeline parallel, expert parallel, sequence parallel.
+- **All-reduce / NCCL / RCCL**: collective summing gradients across devices / NVIDIA and AMD collective libraries.
+- **Mixed-precision training**: computing in FP16/BF16/FP8 with higher-precision accumulation.
+- **Gradient checkpointing**: recomputing activations to save memory.
+- **HPC (high-performance computing) / supercomputer**: large-scale parallel computing; ranked by the TOP500 (LINPACK/HPL) and Green500.
+- **Exascale**: systems reaching 10¹⁸ FLOP/s (e.g. Frontier, Aurora, El Capitan).
+- **Job scheduler (Slurm, PBS)**: allocates cluster nodes to jobs.
+- **Parallel file system (Lustre, GPFS/Spectrum Scale)**: high-throughput shared storage.
+- **Burst buffer**: fast storage tier absorbing I/O spikes.
+- **Liquid cooling / PUE**: direct-to-chip or immersion cooling / power usage effectiveness of a data center.
+
+## 18. Quantum computing
+
+- **Qubit**: quantum bit that can be in a superposition of 0 and 1.
+- **Superposition / entanglement / interference**: combined states / correlated qubits / amplitudes reinforcing or canceling.
+- **Quantum gate / circuit**: operation on qubits (Hadamard, Pauli X/Y/Z, CNOT, T) / a sequence of them.
+- **Measurement**: collapsing a qubit to a classical 0 or 1.
+- **Decoherence / coherence time (T1, T2)**: loss of quantum state to the environment / how long it lasts.
+- **Fidelity / gate error rate**: accuracy of quantum operations.
+- **Physical vs logical qubit**: hardware qubit / error-corrected qubit built from many physical qubits.
+- **Quantum error correction (surface code)**: protecting logical qubits from errors.
+- **NISQ**: noisy intermediate-scale quantum, the current era of imperfect devices.
+- **Qubit modalities**: superconducting, trapped ion, neutral atom, photonic, spin/silicon, topological.
+- **Shor's algorithm / Grover's algorithm**: factoring (threat to RSA and ECC) / quadratic speedup for search.
+- **VQE / QAOA**: hybrid quantum-classical algorithms for chemistry and optimization.
+- **Quantum advantage**: a quantum computer outperforming classical methods on a task.
+- **Frameworks**: Qiskit, Cirq, PennyLane, OpenQASM.
+
+## 19. Units, prefixes and notation
+
+- **Bit (b) vs byte (B)**: 8 bits = 1 byte; network speeds use bits (Gb/s), storage and memory use bytes (GB).
+- **Decimal (SI) vs binary (IEC) prefixes**: kB/MB/GB/TB = 10³/10⁶/10⁹/10¹²; KiB/MiB/GiB/TiB = 2¹⁰/2²⁰/2³⁰/2⁴⁰ bytes.
+- **Hz / MHz / GHz**: cycles per second; clock frequencies.
+- **Time scales**: ns (10⁻⁹ s, a few CPU cycles), µs (10⁻⁶ s), ms (10⁻³ s).
+- **Rough latency numbers**: L1 hit ~1 ns; DRAM ~100 ns; NVMe read ~10–100 µs; same-datacenter round trip ~0.5 ms; cross-continent round trip ~50–150 ms.
+- **FLOPS / MIPS / TOPS**: floating-point ops / million instructions / tera operations per second.
+- **MT/s and GT/s**: millions / billions of transfers per second.
+- **Watt (W), joule (J), pJ/bit, perf/W**: power, energy, interface energy efficiency, performance per watt.
+- **Hex (0x), binary (0b), octal (0o)**: number notations.
+- **MSB / LSB**: most / least significant bit or byte.
+- **Nines of availability**: 99.9% ≈ 8.8 h downtime per year; 99.99% ≈ 53 min; 99.999% ≈ 5.3 min.
+
+## 20. Commonly confused terms
+
+- **Latency vs throughput**: time for one operation vs operations per unit time.
+- **Bandwidth vs throughput**: theoretical maximum vs achieved rate.
+- **Concurrency vs parallelism**: dealing with many things at once vs doing many things at once.
+- **Process vs thread**: separate address spaces vs shared one.
+- **Latch vs flip-flop**: level-sensitive vs edge-triggered.
+- **Verification vs validation**: "built it right?" (meets spec) vs "built the right thing?" (meets user need).
+- **Error vs fault vs failure**: human mistake vs defect in the system vs observable wrong behavior.
+- **Authentication vs authorization**: identity vs permission.
+- **Encryption vs hashing vs encoding**: reversible with a key vs one-way vs reversible format change (Base64) with no secrecy.
+- **Cache vs buffer**: keeps data for reuse vs holds data in transit.
+- **Emulation vs simulation**: mimics behavior to run real software vs models behavior for study.
+- **Firmware vs software vs hardware**: code fixed in a device vs general programs vs physical components.
+- **API vs ABI**: source-level interface vs binary-level interface.
+- **Library vs framework**: you call it vs it calls you (inversion of control).
+- **Static vs dynamic** (typing, linking, analysis, power, RAM): "at build/design time or not changing" vs "at runtime or changing".
+- **Model parameters vs hyperparameters**: learned vs chosen.
+- **Fine-tuning vs RAG**: changing the model's weights vs supplying knowledge at query time.
+- **Accuracy vs precision (measurement)**: closeness to the true value vs repeatability. In ML, precision means the fraction of positive predictions that are correct.
+- **Memory vs storage**: volatile working memory (RAM) vs persistent storage (SSD/HDD).
+- **Virtual machine vs container**: full guest OS on a hypervisor vs isolated processes sharing the host kernel.
+
+---
+
+## Sources
+
+Authoritative references for checking or extending these terms. Definitions above are original summaries; consult these for formal wording.
+
+### Standards vocabularies and official glossaries
+
+- [SEVOCAB: Software and Systems Engineering Vocabulary (IEEE Computer Society, based on ISO/IEC/IEEE 24765)](https://pascal.computer.org/sev_display/help.jsp): the formal vocabulary for systems and software engineering, searchable online.
+- [ISO/IEC/IEEE 24765 project page (ISO JTC1/SC7)](https://committee.iso.org/sites/jtc1sc7/home/projects/flagship-standards/isoiecieee-247652017.html): the standard behind SEVOCAB; it replaced IEEE 610.12.
+- [NIST CSRC Glossary](https://csrc.nist.gov/glossary): security and cryptography terms drawn from NIST publications, with citations.
+- [Google Machine Learning Glossary](https://developers.google.com/machine-learning/glossary/): broad, regularly updated ML and generative-AI terms.
+- [Model Context Protocol specification](https://modelcontextprotocol.io/specification/2025-11-25): official definitions of MCP hosts, clients, servers, tools and resources.
+- [IETF RFC index (rfc-editor.org)](https://www.rfc-editor.org/): the defining documents for internet protocols (TCP, IP, HTTP, TLS, QUIC).
+- [JEDEC](https://www.jedec.org/): memory standards (DDR5, LPDDR, HBM, flash); see the [HBM4 JESD270-4 release](https://www.businesswire.com/news/home/20250416843598/en).
+- [PCI-SIG](https://pcisig.com/) and [Compute Express Link Consortium](https://www.computeexpresslink.org/about-cxl): PCIe and CXL specifications; see the [CXL 4.0 release](https://www.businesswire.com/news/home/20251118275848/en/CXL-Consortium-Releases-the-Compute-Express-Link-4.0-Specification-Increasing-Speed-and-Bandwidth).
+- [RISC-V International specifications](https://riscv.org/specifications/) and [Arm Developer documentation](https://developer.arm.com/documentation): ISA references.
+- [OWASP Top 10](https://owasp.org/www-project-top-ten/), [MITRE CWE](https://cwe.mitre.org/) and [MITRE ATT&CK](https://attack.mitre.org/): vulnerability and attack taxonomies.
+
+### Textbooks and open learning resources (well-known references; check edition)
+
+- Patterson & Hennessy, *Computer Organization and Design* (RISC-V and Arm editions), and Hennessy & Patterson, *Computer Architecture: A Quantitative Approach*.
+- Harris & Harris, *Digital Design and Computer Architecture*.
+- Weste & Harris, *CMOS VLSI Design*.
+- Arpaci-Dusseau, [*Operating Systems: Three Easy Pieces*](https://pages.cs.wisc.edu/~remzi/OSTEP/) (free online).
+- Kurose & Ross, *Computer Networking: A Top-Down Approach*.
+- Kleppmann, *Designing Data-Intensive Applications*.
+- Cormen, Leiserson, Rivest & Stein, *Introduction to Algorithms* (CLRS).
+- Aho, Lam, Sethi & Ullman, *Compilers: Principles, Techniques, and Tools*.
+- Goodfellow, Bengio & Courville, [*Deep Learning*](https://www.deeplearningbook.org/) (free online).
+- [SWEBOK Guide (IEEE Computer Society)](https://www.computer.org/education/bodies-of-knowledge/software-engineering): software engineering body of knowledge.
+- [Google SRE books](https://sre.google/books/) (free online): reliability engineering terms (SLO, error budget, toil).
+- [Linux kernel documentation](https://docs.kernel.org/) and [POSIX (The Open Group Base Specifications)](https://pubs.opengroup.org/onlinepubs/9799919799/).
