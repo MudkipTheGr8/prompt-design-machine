@@ -6,5 +6,6 @@ This repository is the **Prompt Design Machine**. Any AI agent working here (Cod
 - Routing: [`INDEX.md`](INDEX.md) (which glossary section covers which topic)
 - Structure and style: [`guides/prompt-best-practices.md`](guides/prompt-best-practices.md)
 - Calibration: [`examples/`](examples/)
+- Blender, 3D and animation: [`integrations/blender-mcp.md`](integrations/blender-mcp.md) (prompts run through MCP for Blender)
 
 Maintenance: register new glossaries and examples in `INDEX.md`, then run `python3 scripts/build_dist.py` and commit `dist/`.

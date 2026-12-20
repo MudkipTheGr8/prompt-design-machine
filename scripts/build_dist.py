@@ -18,7 +18,7 @@ SKILL_NAME = "prompt-design-machine"
 
 # Order matters for the bundle: instructions first, reference material after.
 CORE_FILES = ["MACHINE.md", "INDEX.md", "guides/prompt-best-practices.md", "templates/prompt-template.md"]
-CONTENT_DIRS = ["examples", "glossaries", "prompts"]
+CONTENT_DIRS = ["integrations", "examples", "glossaries", "prompts"]
 
 
 def collect():

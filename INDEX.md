@@ -13,6 +13,7 @@ Use this file to find the right glossary section fast. Match the user's words (l
 | rocks, minerals, outcrops, faults, folds, maps, stratigraphy, groundwater, mining, ore, oil and gas | [geology.md](glossaries/geoscience/geology.md) | geophysics for subsurface imaging |
 | seismic, gravity, magnetics, resistivity, IP, EM, GPR, MT, borehole logs, inversion, "what's underground" | [geophysics.md](glossaries/geoscience/geophysics.md) | geology for interpretation, geotechnical for engineering use |
 | soil, boreholes, SPT, CPT, slope stability, landslides, permafrost, GPS/GNSS, survey control, datums, remote sensing, GIS | [geotechnical-and-geodesy.md](glossaries/geoscience/geotechnical-and-geodesy.md) | civil-engineering sections 9 to 12, 21 |
+| Blender, 3D model, 3D scene, render, animation, animate, keyframes, rigging, low poly, turntable, product render, motion, loop | [integrations/blender-mcp.md](integrations/blender-mcp.md) (**always**) and [3d-animation-blender.md](glossaries/3d-animation-blender.md) | game-design §7, §8 for game assets; prompt-best-practices §5 (agents) |
 | writing, improving or testing a prompt; agents; RAG; evals; image or video generation | [prompt-engineering.md](glossaries/prompt-engineering.md) | [prompt-best-practices.md](guides/prompt-best-practices.md) |
 | anything else | [prompt-best-practices.md](guides/prompt-best-practices.md) and your own knowledge | Flag that no glossary covers the field |
 
@@ -137,6 +138,17 @@ Some topics live in two places. Read both when the task sits on the boundary.
 | [Slopes, foundations & geohazards](glossaries/geoscience/geotechnical-and-geodesy.md#slopes-foundations--geohazards) · [Permafrost & cold regions](glossaries/geoscience/geotechnical-and-geodesy.md#permafrost--cold-regions) | Landslides, factor of safety, frost, thaw settlement |
 | [Geodesy & datums](glossaries/geoscience/geotechnical-and-geodesy.md#geodesy--datums) · [GNSS surveying](glossaries/geoscience/geotechnical-and-geodesy.md#gnss-surveying) · [Remote sensing & GIS](glossaries/geoscience/geotechnical-and-geodesy.md#remote-sensing--gis) | NAD83(CSRS), CGVD2013, RTK, PPP, LiDAR, InSAR |
 
+### 3D modelling, animation and Blender: [glossaries/3d-animation-blender.md](glossaries/3d-animation-blender.md)
+
+Any request to create or change something in Blender, or a 3D scene or animation, must also follow [integrations/blender-mcp.md](integrations/blender-mcp.md): the prompt runs through MCP for Blender.
+
+| Section | Use for |
+|---|---|
+| [1. Scene, units and organisation](glossaries/3d-animation-blender.md#1-scene-units-and-organisation) · [2. Modelling and topology](glossaries/3d-animation-blender.md#2-modelling-and-topology) · [3. Modifiers and Geometry Nodes](glossaries/3d-animation-blender.md#3-modifiers-and-geometry-nodes) | Scale, collections, quads, low poly, hard surface, procedural modelling |
+| [4. UVs, materials and shading](glossaries/3d-animation-blender.md#4-uvs-materials-and-shading) · [5. Lighting and world](glossaries/3d-animation-blender.md#5-lighting-and-world) · [6. Cameras and composition](glossaries/3d-animation-blender.md#6-cameras-and-composition) | Principled BSDF, PBR, HDRIs, three-point lighting, focal length, turntables |
+| [7. Animation fundamentals](glossaries/3d-animation-blender.md#7-animation-fundamentals) · [8. Rigging and character animation](glossaries/3d-animation-blender.md#8-rigging-and-character-animation) · [9. Simulation and effects](glossaries/3d-animation-blender.md#9-simulation-and-effects) | Keyframes, Graph Editor, loops, NLA, armatures, IK, Rigify, physics |
+| [10. Rendering and output](glossaries/3d-animation-blender.md#10-rendering-and-output) · [11. Python scripting (bpy)](glossaries/3d-animation-blender.md#11-python-scripting-bpy) · [12. Pipeline and file formats](glossaries/3d-animation-blender.md#12-pipeline-and-file-formats) | EEVEE vs Cycles, AgX, image sequences, bpy, glTF, FBX |
+
 ### Prompt engineering: [glossaries/prompt-engineering.md](glossaries/prompt-engineering.md)
 
 | Section | Use for |
@@ -155,3 +167,4 @@ Some topics live in two places. Read both when the task sits on the boundary.
 | [examples/game-design-combat-feel.md](examples/game-design-combat-feel.md) | Vague "make it feel better" turned into a game-feel audit with engine specifics |
 | [examples/web-performance-audit.md](examples/web-performance-audit.md) | "My site is slow" turned into a Core Web Vitals audit agent prompt |
 | [examples/computer-engineering-fpga-button.md](examples/computer-engineering-fpga-button.md) | Beginner FPGA request turned into a SystemVerilog design-and-verify prompt |
+| [examples/blender-campfire-loop.md](examples/blender-campfire-loop.md) | "Make a looping animation in Blender" turned into an MCP for Blender agent prompt |
