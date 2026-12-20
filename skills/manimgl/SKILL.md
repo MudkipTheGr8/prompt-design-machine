@@ -137,6 +137,7 @@ Create `custom_config.yml` in the folder you run from (3Blue1Brown's own is in g
 | `ModuleNotFoundError: manim` | The code is Manim CE, not ManimGL. Rewrite with `from manimlib import *` and ManimGL names (`ShowCreation`, `Tex` for maths, `self.frame`). |
 | `ModuleNotFoundError` for `av`, `wgpu` or `validators` | Run `pip install -r requirements.txt` inside the cloned repository. |
 | `LaTeX Error: File 'dsfont.sty' not found` (or `tipa.sty`, `calligra.sty`) | The default TeX preamble needs extra packages. Install them (MiKTeX installs on demand; on Linux add `texlive-fonts-extra`, `texlive-science`, `texlive-latex-extra`, `tipa`) or set `tex: template: "basic"` in `custom_config.yml`. |
+| `SVG has no content to measure` on the first `Tex` or `TexText` (seen with MiKTeX on Windows) | A font package is missing; install `cm-super` (MiKTeX Console, or `mpm --install=cm-super`), then run with `--clear-cache`. |
 | `Request adapter failed` / `No suitable graphics adapter found` | No usable GPU driver. Update graphics drivers; on a headless Linux server install Mesa's Vulkan drivers and run under `xvfb-run`. |
 | `ffmpeg` not found | Install FFmpeg and make sure it is on `PATH`. |
 | A Tex substring will not colour or index | Pass it in `isolate=[...]`, or use `\over` instead of `\frac`. |
