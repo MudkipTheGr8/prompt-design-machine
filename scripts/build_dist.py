@@ -18,11 +18,13 @@ SKILL_NAME = "prompt-design-machine"
 
 # Order matters for the bundle: instructions first, reference material after.
 CORE_FILES = ["MACHINE.md", "INDEX.md", "guides/prompt-best-practices.md", "templates/prompt-template.md"]
-CONTENT_DIRS = ["examples", "glossaries", "prompts"]
+CONTENT_DIRS = ["integrations", "examples", "glossaries", "prompts"]
 
 
 def collect():
     files = [ROOT / f for f in CORE_FILES]
+    # Any other guide (e.g. guides/design-quality.md) follows the core files.
+    files += [g for g in sorted((ROOT / "guides").glob("*.md")) if g not in files]
     for d in CONTENT_DIRS:
         files += sorted((ROOT / d).rglob("*.md"))
     return files

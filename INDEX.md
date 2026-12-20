@@ -8,6 +8,7 @@ Use this file to find the right glossary section fast. Match the user's words (l
 |---|---|---|
 | a game, level, player, combat, "feel", balance, Unity, Unreal, Godot, multiplayer, monetization | [game-design.md](glossaries/game-design.md) | computer-engineering (networking, graphics, performance) |
 | a website, page, app UI, UX, layout, accessibility, SEO, "slow site", React, CSS, forms | [web-design.md](glossaries/web-design.md) | computer-engineering (security, databases, cloud) |
+| designing, redesigning, reviewing or polishing a UI: landing page, dashboard, component, design system, "looks generic", "make it pop", "too busy", fonts, spacing, colour, onboarding, empty states, iOS or Android screens | [integrations/impeccable.md](integrations/impeccable.md) (**always**) and [design-quality.md](guides/design-quality.md) | web-design §3 to §7; prompt-best-practices §5 (agents) |
 | code, software, hardware, chips, FPGA, embedded, OS, networks, cloud, databases, security, AI/ML, GPUs | [computer-engineering.md](glossaries/computer-engineering.md) | web-design for front-end work |
 | a building, bridge, beam, concrete, steel, road, pipe, stormwater, drainage, foundation, construction, contract | [civil-engineering.md](glossaries/civil-engineering.md) | geotechnical-and-geodesy for ground conditions |
 | rocks, minerals, outcrops, faults, folds, maps, stratigraphy, groundwater, mining, ore, oil and gas | [geology.md](glossaries/geoscience/geology.md) | geophysics for subsurface imaging |
@@ -76,6 +77,17 @@ Some topics live in two places. Read both when the task sits on the boundary.
 | [15. Hosting, networking, and deployment](glossaries/web-design.md#15-hosting-networking-and-deployment) · [16. Security and privacy](glossaries/web-design.md#16-security-and-privacy) | CDN, DNS, HTTPS, CSP, OWASP, cookies |
 | [17. Content, forms, and internationalization](glossaries/web-design.md#17-content-forms-and-internationalization) | Forms, validation, i18n |
 | [18. Using these terms in prompts](glossaries/web-design.md#18-using-these-terms-in-prompts) | Ready-made tips for web prompts |
+
+### Frontend design quality and Impeccable: [guides/design-quality.md](guides/design-quality.md)
+
+Any request to design, build, redesign, review or improve a user interface must also follow [integrations/impeccable.md](integrations/impeccable.md): the prompt names Impeccable commands when the receiving agent can run them, and pastes the design-quality checks when it cannot.
+
+| Section | Use for |
+|---|---|
+| [1. Write a design brief](guides/design-quality.md#1-write-a-design-brief-not-an-adjective) · [2. Match ambition to the surface](guides/design-quality.md#2-match-ambition-to-the-surface) | Audience, primary action, Persuade / Operate / Read / Experience modes, refinement vs redesign |
+| [3. Generic-AI tells](guides/design-quality.md#3-generic-ai-tells-to-rule-out) · [4. Craft floor](guides/design-quality.md#4-the-craft-floor-checks-before-calling-it-done) | Defaults to forbid, contrast, spacing, type, states, copy checks |
+| [5. How to review a design](guides/design-quality.md#5-how-to-review-a-design) · [6. Lines to paste](guides/design-quality.md#6-lines-to-paste-into-prompts) | Nielsen heuristic scores, cognitive load, P0 to P3 severity, ready-made prompt lines |
+| [Impeccable §3. Commands](integrations/impeccable.md#3-the-command-vocabulary) · [§4. Writing the prompt](integrations/impeccable.md#4-how-to-write-a-prompt-that-uses-it) | Which command fits the user's words (`critique`, `bolder`, `polish`…), command chains, verification |
 
 ### Computer engineering and software: [glossaries/computer-engineering.md](glossaries/computer-engineering.md)
 
@@ -151,6 +163,7 @@ Some topics live in two places. Read both when the task sits on the boundary.
 | Example | Shows |
 |---|---|
 | [examples/geophysics-landfill-survey.md](examples/geophysics-landfill-survey.md) | Lay request turned into a multi-method near-surface survey design prompt |
+| [examples/web-landing-page-impeccable.md](examples/web-landing-page-impeccable.md) | "My site looks like every AI site" turned into an Impeccable agent prompt with a design brief and scored before-and-after critique |
 | [examples/civil-stormwater-detention.md](examples/civil-stormwater-detention.md) | High-risk engineering prompt with variables for jurisdiction-specific criteria |
 | [examples/game-design-combat-feel.md](examples/game-design-combat-feel.md) | Vague "make it feel better" turned into a game-feel audit with engine specifics |
 | [examples/web-performance-audit.md](examples/web-performance-audit.md) | "My site is slow" turned into a Core Web Vitals audit agent prompt |
