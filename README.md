@@ -33,10 +33,10 @@ When a request is about Blender, a 3D scene or an animation, the machine writes 
 
 ## Math animation (Manim)
 
-When a request is for a math, science or technical explainer animation (equations, graphs, proofs, diagrams, "3Blue1Brown style"), the machine writes the prompt for [Manim Community Edition](https://docs.manim.community). Two pieces:
+When a request is for a math, science or technical explainer animation (equations, graphs, proofs, diagrams, "3Blue1Brown style"), the machine writes the prompt for [ManimGL](https://github.com/3b1b/manim), the Manim 3Blue1Brown uses. Two pieces:
 
-- **The Manim skill** ([`skills/manim/SKILL.md`](skills/manim/SKILL.md), zipped at [`dist/manim-skill.zip`](dist/manim-skill.zip)) teaches a Claude agent the ManimCE 0.22 API, command line and a write, render, look, fix loop. Upload the zip in the Skills area of Claude's settings, or unzip it into `~/.claude/skills/`.
-- **The Manim library** renders the video on your computer: `uv init manimations`, `cd manimations`, `uv add manim` (after installing [uv](https://docs.astral.sh/uv/)), plus MiKTeX, MacTeX or TeX Live for LaTeX. Check with `uv run manim checkhealth`.
+- **The ManimGL skill** ([`skills/manimgl/SKILL.md`](skills/manimgl/SKILL.md), zipped at [`dist/manimgl-skill.zip`](dist/manimgl-skill.zip)) teaches a Claude agent the ManimGL API, command line, interactive development and a write, render, look, fix loop. Upload the zip in the Skills area of Claude's settings, or unzip it into `~/.claude/skills/`.
+- **The ManimGL library** renders the video on your computer: `git clone https://github.com/3b1b/manim.git`, `cd manim`, `pip install -e .`, `pip install -r requirements.txt`, plus FFmpeg and MiKTeX, MacTeX or TeX Live for LaTeX. Check with `manimgl example_scenes.py OpeningManimExample`.
 
 Full steps and the rules the prompts follow: [`integrations/manim.md`](integrations/manim.md).
 
@@ -51,7 +51,7 @@ CLAUDE.md, AGENTS.md  pointers for Claude Code and other agents
 .mcp.json           MCP for Blender server entry for Claude Code
 guides/             prompt-writing best practices
 integrations/       tools the receiving AI drives (MCP for Blender, Manim)
-skills/             companion Claude skills (manim)
+skills/             companion Claude skills (manimgl)
 glossaries/         discipline vocabularies (geoscience/ has its own folder)
 examples/           worked examples: rough request in, finished prompt out
 templates/          format for saving a finished prompt

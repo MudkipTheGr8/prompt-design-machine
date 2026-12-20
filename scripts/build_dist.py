@@ -4,7 +4,7 @@
 Outputs (in dist/):
   prompt-design-machine-skill.zip  Claude skill: upload in Claude settings, or unzip into ~/.claude/skills/
   prompt-design-machine-bundle.md  Single file for any AI (ChatGPT, Gemini, Claude Projects, etc.)
-  <name>-skill.zip                 One zip per companion skill in skills/ (e.g. manim-skill.zip)
+  <name>-skill.zip                 One zip per companion skill in skills/ (e.g. manimgl-skill.zip)
 
 Run from anywhere:  python3 scripts/build_dist.py
 The build is deterministic, so CI can check that dist/ is up to date.
@@ -22,7 +22,7 @@ CORE_FILES = ["MACHINE.md", "INDEX.md", "guides/prompt-best-practices.md", "temp
 CONTENT_DIRS = ["integrations", "examples", "glossaries", "prompts"]
 # Companion skills: each gets its own zip, and its SKILL.md is added to the bundle
 # so non-Claude AIs get the same knowledge.
-SKILLS = ["manim"]
+SKILLS = ["manimgl"]
 
 
 def collect():

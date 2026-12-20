@@ -152,14 +152,14 @@ Any request to create or change something in Blender, or a 3D scene or animation
 
 ### Manim and math animation: [glossaries/manim-math-animation.md](glossaries/manim-math-animation.md)
 
-Any request for a math, science or technical explainer animation must also follow [integrations/manim.md](integrations/manim.md): the prompt is written for Manim Community Edition, and the receiving AI can load the [Manim skill](skills/manim/SKILL.md).
+Any request for a math, science or technical explainer animation must also follow [integrations/manim.md](integrations/manim.md): the prompt is written for ManimGL (3Blue1Brown's Manim), and the receiving AI can load the [ManimGL skill](skills/manimgl/SKILL.md).
 
 | Section | Use for |
 |---|---|
-| [1. Libraries and versions](glossaries/manim-math-animation.md#1-libraries-and-versions) · [2. Scenes and rendering](glossaries/manim-math-animation.md#2-scenes-and-rendering) | ManimCE vs ManimGL, install, quality flags, output formats |
-| [3. Mobjects and layout](glossaries/manim-math-animation.md#3-mobjects-and-layout) · [4. Text, LaTeX and code](glossaries/manim-math-animation.md#4-text-latex-and-code) | Shapes, groups, placement, colours, MathTex, Typst, code blocks |
-| [5. Animations and timing](glossaries/manim-math-animation.md#5-animations-and-timing) · [6. Graphs, plots and coordinate systems](glossaries/manim-math-animation.md#6-graphs-plots-and-coordinate-systems) | Transforms, easing, ValueTracker, updaters, Axes, plots, Riemann sums, graph theory |
-| [7. Camera and 3D](glossaries/manim-math-animation.md#7-camera-and-3d) · [8. Explainer craft and pedagogy](glossaries/manim-math-animation.md#8-explainer-craft-and-pedagogy) | Zooms, 3D surfaces, storyboards, colour coding, pacing |
+| [1. Libraries and setup](glossaries/manim-math-animation.md#1-libraries-and-setup) · [2. Scenes, rendering and interactive development](glossaries/manim-math-animation.md#2-scenes-rendering-and-interactive-development) | ManimGL vs Community Edition, install, config, quality flags, `self.embed()` |
+| [3. Mobjects and layout](glossaries/manim-math-animation.md#3-mobjects-and-layout) · [4. Tex, text and numbers](glossaries/manim-math-animation.md#4-tex-text-and-numbers) | Shapes, groups, placement, colours, Tex, t2c, substring indexing, live numbers |
+| [5. Animations and timing](glossaries/manim-math-animation.md#5-animations-and-timing) · [6. Graphs, plots and coordinate systems](glossaries/manim-math-animation.md#6-graphs-plots-and-coordinate-systems) | Transforms, TransformMatchingStrings, easing, ValueTracker, updaters, Axes, plots, Riemann sums, plane transformations |
+| [7. Camera and 3D](glossaries/manim-math-animation.md#7-camera-and-3d) · [8. Explainer craft and pedagogy](glossaries/manim-math-animation.md#8-explainer-craft-and-pedagogy) | self.frame zooms, reorient, 3D surfaces, storyboards, colour coding, pacing |
 
 ### Prompt engineering: [glossaries/prompt-engineering.md](glossaries/prompt-engineering.md)
 
@@ -180,4 +180,4 @@ Any request for a math, science or technical explainer animation must also follo
 | [examples/web-performance-audit.md](examples/web-performance-audit.md) | "My site is slow" turned into a Core Web Vitals audit agent prompt |
 | [examples/computer-engineering-fpga-button.md](examples/computer-engineering-fpga-button.md) | Beginner FPGA request turned into a SystemVerilog design-and-verify prompt |
 | [examples/blender-campfire-loop.md](examples/blender-campfire-loop.md) | "Make a looping animation in Blender" turned into an MCP for Blender agent prompt |
-| [examples/manim-pythagoras-explainer.md](examples/manim-pythagoras-explainer.md) | "Make a 3Blue1Brown-style video" turned into a Manim agent prompt with storyboard and render checks |
+| [examples/manim-pythagoras-explainer.md](examples/manim-pythagoras-explainer.md) | "Make a 3Blue1Brown-style video" turned into a ManimGL agent prompt with storyboard and render checks |

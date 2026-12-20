@@ -19,6 +19,6 @@ Read [MACHINE.md](MACHINE.md) in this skill's folder before you start, and follo
 
 For anything in Blender, a 3D scene or an animation, read [integrations/blender-mcp.md](integrations/blender-mcp.md) at step 3 and write the prompt as an agent prompt that runs through MCP for Blender.
 
-For a math, science or technical explainer animation (equations, graphs, proofs, diagrams, "3Blue1Brown style"), read [integrations/manim.md](integrations/manim.md) at step 3 and write the prompt for Manim Community Edition. If the separate `manim` skill is installed, the receiving agent can use it for the exact API.
+For a math, science or technical explainer animation (equations, graphs, proofs, diagrams, "3Blue1Brown style"), read [integrations/manim.md](integrations/manim.md) at step 3 and write the prompt for ManimGL, 3Blue1Brown's Manim. If the separate `manimgl` skill is installed, the receiving agent can use it for the exact API.
 
 Worked examples are in `examples/`. Read one the first time you run, to calibrate the level of detail.
