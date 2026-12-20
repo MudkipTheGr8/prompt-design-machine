@@ -14,9 +14,11 @@ The AI reads [`MACHINE.md`](MACHINE.md) and follows a seven-stage workflow:
 4. **Elevate** vague wording into precise terms, standards, units, methods and the checks an expert would add.
 5. **Choose the architecture**: single prompt, system prompt, chain, agent, image or video, tuned to Claude, GPT or Gemini.
 6. **Draft** with the skeleton in [`guides/prompt-best-practices.md`](guides/prompt-best-practices.md).
-7. **Critique and revise** against a nine-point rubric, then return the prompt with its variables, assumptions and the reasoning behind it.
+7. **Critique and revise** against a ten-point rubric (including a pass that strips filler from the prompt), then return the prompt with its variables, assumptions and the reasoning behind it.
 
-See [`examples/`](examples/) for five worked runs, from "my site is slow" to "find where the old dump ends".
+For coding and UI work, each stage can also draw on 49 installed agent skills (grilling, verification, strict code review, de-slop, motion and interface craft). [`integrations/agent-skills.md`](integrations/agent-skills.md) maps each one to its stage.
+
+See [`examples/`](examples/) for six worked runs, from "my site is slow" to "find where the old dump ends".
 
 ## Using it
 
@@ -27,7 +29,7 @@ See [`examples/`](examples/) for five worked runs, from "my site is slow" to "fi
 | **ChatGPT, Gemini, or any other AI** | Upload [`dist/prompt-design-machine-bundle.md`](dist/prompt-design-machine-bundle.md) (the whole machine in one file) to a chat, Project, Custom GPT or Gem, and add the instruction: *"Follow MACHINE.md in the attached file for every request."* |
 | **Coding agents (Codex, Cursor, Copilot, etc.)** | Open this repository; `AGENTS.md` points them at the machine. |
 
-The bundle is about 460 KB (roughly 115,000 tokens). Models with large context windows can read it whole; others will search it, which works because `INDEX.md` tells them where to look.
+The bundle is about 490 KB (roughly 125,000 tokens). Models with large context windows can read it whole; others will search it, which works because `INDEX.md` tells them where to look.
 
 ## Layout
 
@@ -41,6 +43,8 @@ examples/           worked examples: rough request in, finished prompt out
 templates/          format for saving a finished prompt
 prompts/            library of saved prompts, by discipline
 skill/SKILL.md      Claude skill entry point (packaged into dist/)
+integrations/agent-skills.md  which installed agent skill belongs to which stage
+.claude/skills/     third-party agent skills, installed with `npx skills` (pinned in skills-lock.json)
 scripts/build_dist.py  builds dist/ (skill zip and single-file bundle)
 dist/               ready-to-upload copies; rebuilt by the script
 ```

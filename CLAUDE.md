@@ -8,3 +8,4 @@ When editing the repository itself:
 - Keep glossary definitions in our own words; cite sources at the end of each file.
 - Register any new glossary or example in `INDEX.md`.
 - Rebuild the distributable copies with `python3 scripts/build_dist.py` and commit the `dist/` changes.
+- Third-party agent skills live in `.claude/skills/` (pinned in `skills-lock.json`, licences in `THIRD_PARTY_NOTICES.md`). Do not edit them; add or update with `npx skills add` / `npx skills update`, and keep [`integrations/agent-skills.md`](integrations/agent-skills.md) in step.

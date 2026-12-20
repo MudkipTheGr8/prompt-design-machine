@@ -13,6 +13,7 @@ Use this file to find the right glossary section fast. Match the user's words (l
 | rocks, minerals, outcrops, faults, folds, maps, stratigraphy, groundwater, mining, ore, oil and gas | [geology.md](glossaries/geoscience/geology.md) | geophysics for subsurface imaging |
 | seismic, gravity, magnetics, resistivity, IP, EM, GPR, MT, borehole logs, inversion, "what's underground" | [geophysics.md](glossaries/geoscience/geophysics.md) | geology for interpretation, geotechnical for engineering use |
 | soil, boreholes, SPT, CPT, slope stability, landslides, permafrost, GPS/GNSS, survey control, datums, remote sensing, GIS | [geotechnical-and-geodesy.md](glossaries/geoscience/geotechnical-and-geodesy.md) | civil-engineering sections 9 to 12, 21 |
+| a prompt for a coding agent; refactor, clean up, "AI slop", code review, architecture, tests, "prove it works", linter migration, Oxlint; web or app UI animation, transitions, gestures, polish, "make it feel better", worst-case data, layout shift, every screen size; "grill me", stress-test my plan | [integrations/agent-skills.md](integrations/agent-skills.md) (stage map) | computer-engineering §10; web-design §3 to §7, §12, §13 |
 | writing, improving or testing a prompt; agents; RAG; evals; image or video generation | [prompt-engineering.md](glossaries/prompt-engineering.md) | [prompt-best-practices.md](guides/prompt-best-practices.md) |
 | anything else | [prompt-best-practices.md](guides/prompt-best-practices.md) and your own knowledge | Flag that no glossary covers the field |
 
@@ -146,6 +147,18 @@ Some topics live in two places. Read both when the task sits on the boundary.
 | [7. Output control and decoding](glossaries/prompt-engineering.md#7-output-control-and-decoding) · [8. Quality, testing and safety](glossaries/prompt-engineering.md#8-quality-testing-and-safety) | Structured outputs, evals, prompt injection |
 | [9. Image generation](glossaries/prompt-engineering.md#9-image-generation) · [10. Video generation](glossaries/prompt-engineering.md#10-video-generation) | Image and video model prompts |
 
+### Agent skills by stage: [integrations/agent-skills.md](integrations/agent-skills.md)
+
+The installed skills live in [`.claude/skills/`](.claude/skills/). Open a skill's own `SKILL.md` only when you need its exact values.
+
+| Section | Use for |
+|---|---|
+| [1. The stage map](integrations/agent-skills.md#1-the-stage-map) | Which skill belongs to which of the seven stages |
+| [2. How the machine uses skills itself](integrations/agent-skills.md#2-how-the-machine-uses-skills-itself) | Grilling mode (Stage 2), borrowed vocabulary (Stage 4), the prompt-slop and prompt-judo pass (Stage 7) |
+| [3. Engineering skills](integrations/agent-skills.md#3-the-engineering-skills) | `grill-me`, `improve-codebase-architecture`, `create-verification-skill`, `thermo-nuclear-code-quality-review`, `deslop`, `migrate-oxlint-config` and their helpers |
+| [4. UI craft skills](integrations/agent-skills.md#4-the-ui-craft-skills) | Emil Kowalski's motion skills and Jakub Krehel's interface skills, with trigger words |
+| [5. Writing a prompt that uses skills](integrations/agent-skills.md#5-writing-a-prompt-that-uses-skills) · [6. Installing](integrations/agent-skills.md#6-installing) | Lines to paste, common chains, install commands for "Tips for running it" |
+
 ## 4. Worked examples
 
 | Example | Shows |
@@ -155,3 +168,4 @@ Some topics live in two places. Read both when the task sits on the boundary.
 | [examples/game-design-combat-feel.md](examples/game-design-combat-feel.md) | Vague "make it feel better" turned into a game-feel audit with engine specifics |
 | [examples/web-performance-audit.md](examples/web-performance-audit.md) | "My site is slow" turned into a Core Web Vitals audit agent prompt |
 | [examples/computer-engineering-fpga-button.md](examples/computer-engineering-fpga-button.md) | Beginner FPGA request turned into a SystemVerilog design-and-verify prompt |
+| [examples/coding-agent-skill-chain.md](examples/coding-agent-skill-chain.md) | "An AI wrote messy code and a janky dropdown" turned into a Claude Code prompt that chains verification, strict review, de-slop and motion skills |

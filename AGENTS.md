@@ -8,3 +8,5 @@ This repository is the **Prompt Design Machine**. Any AI agent working here (Cod
 - Calibration: [`examples/`](examples/)
 
 Maintenance: register new glossaries and examples in `INDEX.md`, then run `python3 scripts/build_dist.py` and commit `dist/`.
+
+Agent skills: 49 third-party skills (grilling, verification, strict code review, de-slop, motion and UI craft) are installed for Claude Code in `.claude/skills/`. To install them for your agent, run `npx skills install -a <agent>` (for example `cursor` or `codex`). [`integrations/agent-skills.md`](integrations/agent-skills.md) says which stage of the machine uses each one.

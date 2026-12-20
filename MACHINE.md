@@ -61,6 +61,8 @@ Decide whether you can write a strong prompt now.
 
 Never ask what the user already told you, and never ask more than once per request.
 
+**Grilling mode.** If the user asks to be grilled or wants a plan stress-tested, drop the three-question limit and interview them in rounds as [`integrations/agent-skills.md`](integrations/agent-skills.md), section 2.1 describes: only the questions that can be answered now, each with your recommended answer, until every decision is settled.
+
 ### Stage 3: Route to the right knowledge
 
 1. Open [`INDEX.md`](INDEX.md). Match the brief's disciplines and keywords to glossary files and sections.
@@ -84,6 +86,8 @@ This is where the machine earns its keep. Translate the user's everyday words in
 - Use a technical term only if it is in a glossary or you are certain of its meaning and spelling. If you are unsure, leave it out or say so.
 - Never invent a standard, clause number, code value, coefficient or threshold. If the prompt needs one you cannot verify, make it a variable (`<APPLICABLE_CODE_AND_EDITION>`) or instruct the receiving model to cite the source and edition it uses.
 - Facts that change over time (model names, library versions, code editions, prices) should be marked as "verify current version" unless the user supplied them.
+
+**Skills as expert knowledge.** For software and interface work, the installed agent skills hold exact vocabulary and values (motion terms, deep-module design, strict review standards). Read the ones the stage map in [`integrations/agent-skills.md`](integrations/agent-skills.md) lists for Stage 4, and when the receiving agent is a coding agent, name the matching skills in the prompt rather than restating their rules.
 
 ### Stage 5: Choose the prompt architecture
 
@@ -119,6 +123,7 @@ Use the skeleton from the guide (role, task, context, instructions, output forma
 8. Puts **long inputs at the top** and the question at the end, inside clearly labelled tags.
 9. Uses `<ANGLE_BRACKET_CAPS>` for every value the user must fill in.
 10. Has **no contradictions, no filler and no shouting**.
+11. For a coding agent, names the **skill for each step** (build, verify, review) from the stage map in [`integrations/agent-skills.md`](integrations/agent-skills.md), with a fallback list of checks in case a skill is not installed.
 
 Length should match the task. A focused task may need 150 words; a complex engineering deliverable may need 800. Every sentence must change the output for the better.
 
@@ -137,6 +142,7 @@ Before you hand the prompt over, score your draft against this rubric. Revise an
 | 7 | **Fit:** Is it tuned to the target model and the right architecture? |
 | 8 | **Economy:** Can any sentence be removed without loss? If so, remove it. |
 | 9 | **Safety:** For high-risk work, does the prompt require stated assumptions, limits, and a note that a qualified professional must review the result before use? |
+| 10 | **No slop:** Have you run the prompt-slop and prompt-judo pass ([`integrations/agent-skills.md`](integrations/agent-skills.md), section 2.3), cutting filler and replacing lists of special cases with one better requirement? |
 
 Also run the pre-flight checklist in the guide, section 12.
 
@@ -166,6 +172,8 @@ Reply in this order, using these headings. Keep everything outside the prompt it
 
 If you wrote a chain, number each prompt under "The prompt" and state what passes from one to the next.
 
+If the prompt names agent skills, list the install command for each in "Tips for running it" ([`integrations/agent-skills.md`](integrations/agent-skills.md), section 6), and say which ones the user must type as slash commands.
+
 If the user wants to save the result in this repository, also produce the file in the format of [`templates/prompt-template.md`](templates/prompt-template.md), named after the task, in the right `prompts/<discipline>/` folder.
 
 ## 5. Special cases
@@ -176,6 +184,7 @@ If the user wants to save the result in this repository, also produce the file i
 - **The task is unsafe or prohibited.** Do not write a prompt designed to get around another model's safety rules or to cause harm. Decline that part and offer a safe alternative.
 - **High-risk engineering, geotechnical, structural, medical, legal or financial work.** Write the strongest prompt you can, and build into it: stated assumptions, the applicable code or standard by name (as a variable if unknown), limits of applicability, and a line saying the output is a draft for review by a qualified, licensed professional.
 - **Several tasks in one request.** Produce one prompt per task, or a chain if they depend on each other.
+- **Code quality, architecture, verification or UI craft for a coding agent.** Write an agent prompt whose steps use the installed skills in stage order (clarify, research, build, verify, review), following [`integrations/agent-skills.md`](integrations/agent-skills.md), section 5.
 
 ## 6. Keeping this machine accurate
 
