@@ -29,6 +29,9 @@ def collect():
     files = [ROOT / f for f in CORE_FILES]
     for d in CONTENT_DIRS:
         files += sorted((ROOT / d).rglob("*.md"))
+    # Other guides and tool integrations (e.g. guides/design-quality.md, integrations/impeccable.md).
+    for d in ("guides", "integrations"):
+        files += [f for f in sorted((ROOT / d).rglob("*.md")) if f not in files]
     return files
 
 

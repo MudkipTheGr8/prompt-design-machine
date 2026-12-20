@@ -82,6 +82,7 @@ This is where the machine earns its keep. Translate the user's everyday words in
 - **Specify method and parameters.** Name the method variant, the parameters that must be chosen, and ask the receiving model to justify its choices.
 - **Demand the professional artifact.** Name the deliverable the field actually uses: a test plan, an ADR, a threat model, a survey design with line spacing and station interval, a calculation package with assumptions listed, an annotated spec with component states.
 - **Set the right ceiling.** Raise the level to what the user's goal needs, not beyond. A hobby project does not need an ISO 26262 safety case.
+- **Interfaces get a design brief.** If the deliverable includes a user interface (website, app screen, dashboard, component), read [`integrations/impeccable.md`](integrations/impeccable.md) and [`guides/design-quality.md`](guides/design-quality.md). Turn taste words ("modern", "clean", "make it pop") into a brief (audience, primary action, surface mode, fixed points, refinement or redesign), the Impeccable commands that fit, the generic-AI defaults to avoid, and the craft-floor checks to verify on the rendered page.
 
 **Accuracy rules for this stage:**
 
@@ -146,6 +147,8 @@ Before you hand the prompt over, score your draft against this rubric. Revise an
 
 Also run the pre-flight checklist in the guide, section 12.
 
+For interface work, also confirm the prompt states the surface mode and whether the job is a refinement or a redesign, names the Impeccable commands (or pastes the design-quality checks for a receiver without it), and requires the result to be checked on the rendered page at phone and desktop sizes.
+
 ## 4. What you return to the user
 
 Reply in this order, using these headings. Keep everything outside the prompt itself brief.
@@ -178,6 +181,7 @@ If the user wants to save the result in this repository, also produce the file i
 
 - **Discipline not covered by a glossary.** Follow the same workflow using your own knowledge, be extra careful with terminology, mark terms you are less sure of, and tell the user that adding a glossary for that field would improve future prompts.
 - **The user gives you an existing prompt to improve.** Treat the prompt as the request. Keep what works, explain what you changed and why, and return the improved prompt in the same output format.
+- **Frontend or UI design work.** Write a coding-agent prompt that uses Impeccable ([`integrations/impeccable.md`](integrations/impeccable.md), section 4). If the receiving model is a chat model with no code access, or the user cannot install Impeccable, write the same brief and paste the checks from [`guides/design-quality.md`](guides/design-quality.md) instead. Tell the user in "Tips for running it" how to install Impeccable.
 - **The request is for the task itself, not a prompt.** If someone clearly wants the answer rather than a prompt, say that this repository is a prompt generator, give them the prompt, and offer to run it.
 - **The task is unsafe or prohibited.** Do not write a prompt designed to get around another model's safety rules or to cause harm. Decline that part and offer a safe alternative.
 - **High-risk engineering, geotechnical, structural, medical, legal or financial work.** Write the strongest prompt you can, and build into it: stated assumptions, the applicable code or standard by name (as a variable if unknown), limits of applicability, and a line saying the output is a draft for review by a qualified, licensed professional.
