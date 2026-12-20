@@ -13,7 +13,8 @@ Use this file to find the right glossary section fast. Match the user's words (l
 | rocks, minerals, outcrops, faults, folds, maps, stratigraphy, groundwater, mining, ore, oil and gas | [geology.md](glossaries/geoscience/geology.md) | geophysics for subsurface imaging |
 | seismic, gravity, magnetics, resistivity, IP, EM, GPR, MT, borehole logs, inversion, "what's underground" | [geophysics.md](glossaries/geoscience/geophysics.md) | geology for interpretation, geotechnical for engineering use |
 | soil, boreholes, SPT, CPT, slope stability, landslides, permafrost, GPS/GNSS, survey control, datums, remote sensing, GIS | [geotechnical-and-geodesy.md](glossaries/geoscience/geotechnical-and-geodesy.md) | civil-engineering sections 9 to 12, 21 |
-| Blender, 3D model, 3D scene, render, animation, animate, keyframes, rigging, low poly, turntable, product render, motion, loop | [integrations/blender-mcp.md](integrations/blender-mcp.md) (**always**) and [3d-animation-blender.md](glossaries/3d-animation-blender.md) | game-design §7, §8 for game assets; prompt-best-practices §5 (agents) |
+| Blender, 3D model, 3D scene, render, animation, animate, keyframes, rigging, low poly, turntable, product render, motion, loop | [integrations/blender-mcp.md](integrations/blender-mcp.md) (**always**) and [3d-animation-blender.md](glossaries/3d-animation-blender.md) | game-design §7, §8 for game assets; prompt-best-practices §5 (agents). Math, diagram or explainer animation goes to Manim instead (see [manim.md](integrations/manim.md) §1) |
+| Manim, math animation, explainer video, animate an equation, graph or proof, visual proof, "3Blue1Brown style", algorithm visualisation, 2D motion graphics from shapes and text | [integrations/manim.md](integrations/manim.md) (**always**) and [manim-math-animation.md](glossaries/manim-math-animation.md) | the field being explained (e.g. computer-engineering for algorithms); prompt-best-practices §5 (agents) |
 | writing, improving or testing a prompt; agents; RAG; evals; image or video generation | [prompt-engineering.md](glossaries/prompt-engineering.md) | [prompt-best-practices.md](guides/prompt-best-practices.md) |
 | anything else | [prompt-best-practices.md](guides/prompt-best-practices.md) and your own knowledge | Flag that no glossary covers the field |
 
@@ -149,6 +150,17 @@ Any request to create or change something in Blender, or a 3D scene or animation
 | [7. Animation fundamentals](glossaries/3d-animation-blender.md#7-animation-fundamentals) · [8. Rigging and character animation](glossaries/3d-animation-blender.md#8-rigging-and-character-animation) · [9. Simulation and effects](glossaries/3d-animation-blender.md#9-simulation-and-effects) | Keyframes, Graph Editor, loops, NLA, armatures, IK, Rigify, physics |
 | [10. Rendering and output](glossaries/3d-animation-blender.md#10-rendering-and-output) · [11. Python scripting (bpy)](glossaries/3d-animation-blender.md#11-python-scripting-bpy) · [12. Pipeline and file formats](glossaries/3d-animation-blender.md#12-pipeline-and-file-formats) | EEVEE vs Cycles, AgX, image sequences, bpy, glTF, FBX |
 
+### Manim and math animation: [glossaries/manim-math-animation.md](glossaries/manim-math-animation.md)
+
+Any request for a math, science or technical explainer animation must also follow [integrations/manim.md](integrations/manim.md): the prompt is written for Manim Community Edition, and the receiving AI can load the [Manim skill](skills/manim/SKILL.md).
+
+| Section | Use for |
+|---|---|
+| [1. Libraries and versions](glossaries/manim-math-animation.md#1-libraries-and-versions) · [2. Scenes and rendering](glossaries/manim-math-animation.md#2-scenes-and-rendering) | ManimCE vs ManimGL, install, quality flags, output formats |
+| [3. Mobjects and layout](glossaries/manim-math-animation.md#3-mobjects-and-layout) · [4. Text, LaTeX and code](glossaries/manim-math-animation.md#4-text-latex-and-code) | Shapes, groups, placement, colours, MathTex, Typst, code blocks |
+| [5. Animations and timing](glossaries/manim-math-animation.md#5-animations-and-timing) · [6. Graphs, plots and coordinate systems](glossaries/manim-math-animation.md#6-graphs-plots-and-coordinate-systems) | Transforms, easing, ValueTracker, updaters, Axes, plots, Riemann sums, graph theory |
+| [7. Camera and 3D](glossaries/manim-math-animation.md#7-camera-and-3d) · [8. Explainer craft and pedagogy](glossaries/manim-math-animation.md#8-explainer-craft-and-pedagogy) | Zooms, 3D surfaces, storyboards, colour coding, pacing |
+
 ### Prompt engineering: [glossaries/prompt-engineering.md](glossaries/prompt-engineering.md)
 
 | Section | Use for |
@@ -168,3 +180,4 @@ Any request to create or change something in Blender, or a 3D scene or animation
 | [examples/web-performance-audit.md](examples/web-performance-audit.md) | "My site is slow" turned into a Core Web Vitals audit agent prompt |
 | [examples/computer-engineering-fpga-button.md](examples/computer-engineering-fpga-button.md) | Beginner FPGA request turned into a SystemVerilog design-and-verify prompt |
 | [examples/blender-campfire-loop.md](examples/blender-campfire-loop.md) | "Make a looping animation in Blender" turned into an MCP for Blender agent prompt |
+| [examples/manim-pythagoras-explainer.md](examples/manim-pythagoras-explainer.md) | "Make a 3Blue1Brown-style video" turned into a Manim agent prompt with storyboard and render checks |

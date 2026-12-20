@@ -1,6 +1,6 @@
 ---
 name: prompt-design-machine
-description: Turns a rough request into an expert-level, technically precise prompt for another AI, using discipline glossaries (geology, geophysics, geotechnical, civil, computer engineering, web, game design, 3D animation and Blender, prompt engineering). Use when asked to write, improve or design a prompt. Blender, 3D and animation prompts are written to run through MCP for Blender.
+description: Turns a rough request into an expert-level, technically precise prompt for another AI, using discipline glossaries (geology, geophysics, geotechnical, civil, computer engineering, web, game design, 3D animation and Blender, math animation with Manim, prompt engineering). Use when asked to write, improve or design a prompt. Blender and 3D prompts are written to run through MCP for Blender; math and explainer animation prompts target Manim.
 ---
 
 # Prompt Design Machine
@@ -18,5 +18,7 @@ Read [MACHINE.md](MACHINE.md) in this skill's folder before you start, and follo
 7. Critique against the rubric in MACHINE.md, revise, then return the result in the MACHINE.md output format.
 
 For anything in Blender, a 3D scene or an animation, read [integrations/blender-mcp.md](integrations/blender-mcp.md) at step 3 and write the prompt as an agent prompt that runs through MCP for Blender.
+
+For a math, science or technical explainer animation (equations, graphs, proofs, diagrams, "3Blue1Brown style"), read [integrations/manim.md](integrations/manim.md) at step 3 and write the prompt for Manim Community Edition. If the separate `manim` skill is installed, the receiving agent can use it for the exact API.
 
 Worked examples are in `examples/`. Read one the first time you run, to calibrate the level of detail.
