@@ -594,220 +594,6 @@ Before saving a prompt to `prompts/`, check:
 <why it is built this way, test results, model used, revisions>
 
 
-=== FILE: guides/design-quality.md ===
-
-# Frontend design quality: what to demand in UI prompts
-
-Use this guide whenever a prompt asks an AI to design, build, review or improve a user interface. It turns "make it look good" into checks a receiving model can act on and verify. Most of it is distilled, in our own words, from the Impeccable design skill (see [`integrations/impeccable.md`](../integrations/impeccable.md)); when the receiving agent has Impeccable installed, name its commands instead of pasting these lists. For the underlying vocabulary (grids, tokens, contrast, type scale) see [`glossaries/web-design.md`](../glossaries/web-design.md) sections 3 to 7.
-
-## 1. Write a design brief, not an adjective
-
-A UI prompt is only as good as its brief. Give the receiving model:
-
-| Field | What to state |
-|---|---|
-| **Audience and situation** | Who arrives, on what device, in what state of mind (a nurse on a night shift, a shopper on a phone in a queue). |
-| **Primary outcome** | The one thing they must do or understand, and how success is measured. |
-| **Surface mode** | Persuade, Operate, Read or Experience (section 2). |
-| **What is uniquely true** | The fact about this product a competitor's template could not claim. Design around it. |
-| **Real content** | Actual copy, data, images and their realistic minimum, typical and maximum sizes. No lorem ipsum. |
-| **States** | First-run, empty, loading, error, success, permission denied, overflowing content, expert use. |
-| **Fixed points** | Brand fonts, colours, voice, components that must not change. These override the model's taste. |
-| **Scope** | Refinement (keep identity, change only the named part) or redesign (keep content and function, replace the look). |
-| **Constraints** | Stack, WCAG level, browsers, locales and text direction, performance budget. |
-| **Anti-goals** | What would make it feel wrong even if it looked polished. |
-
-## 2. Match ambition to the surface
-
-| Mode | Visitor | Ask for |
-|---|---|---|
-| **Persuade** | decides and acts (landing, pricing, marketing) | a committed visual idea built around one focal moment, real imagery, a distinct point of view |
-| **Operate** | completes a task (apps, dashboards, tools) | precision and restraint: scanable density, consistent patterns, familiar controls, keyboard paths |
-| **Read** | understands something (docs, articles) | structure for comprehension: clear heading hierarchy, comfortable measure, one reading path |
-| **Experience** | is inside the work (portfolio, gallery) | the work leads; navigation and chrome step back |
-
-Choose light or dark from where and how the product is used (ambient light, session length), not from the category.
-
-## 3. Generic-AI tells to rule out
-
-Unless the brief deliberately asks for one, tell the receiving model to avoid these defaults and to replace them with a choice that fits the product:
-
-**Page structure**
-- Pages built from rows of same-size cards, each with an icon, a heading and a line of text. Cards inside cards are always wrong.
-- The "hero metric" block: huge number, tiny label, a few supporting stats, an accent colour.
-- A small uppercase label (eyebrow or kicker) above every heading. Delete it.
-- Section numbers like 01 / 02 / 03 when the order carries no meaning.
-- A modal for a task that needs neither interruption nor protected focus.
-
-**Surface habits**
-- Gradient-filled text (use weight or size for emphasis).
-- Glass and blur used as decoration rather than for a specific effect.
-- A coloured bar down one side of a rounded box. Use a full border, a tint, or a leading icon or label.
-- Hard offset shadows (`4px 4px 0`) outside a deliberately neo-brutalist style; glowing zero-offset halos.
-- Sparklines, progress rings and soft rounded panels standing in for real content.
-- Monospace type as a "technical" costume rather than for code, data or measurements.
-- System fonts (Arial Black, Impact, the platform sans) as the display voice. Choose and self-host a real typeface.
-- Emoji or Unicode symbols used as icons. Use one icon set with consistent stroke and weight.
-- Gray secondary text on a coloured background (tint it from the background hue instead).
-- Purple-to-blue gradients and one sans-serif font for everything, picked by habit.
-
-## 4. The craft floor (checks before calling it done)
-
-These are mechanics, not style. Ask the receiving model to verify each on the rendered page at real sizes:
-
-- **Contrast:** body and placeholder text at least 4.5:1, large text at least 3:1 (WCAG 2.2 AA).
-- **Spacing:** tight inside a group, generous between groups, more space above a heading than below it.
-- **Type:** body line length about 65 to 75 characters; a clear type scale with visible steps in size and weight; letter-spacing no tighter than -0.04em on display text; balanced headings; no overflow at any breakpoint with real copy.
-- **Depth:** shadows have an offset and a soft blur. Each surface uses a border or a shadow for elevation, not both.
-- **Motion:** one authored moment rather than the same fade on every section; ease-out curves; respect `prefers-reduced-motion`.
-- **States:** hover, focus-visible, active, disabled, loading, error and empty all designed; controls actually work; keyboard focus visible.
-- **Browser surfaces:** themed text selection, caret, scrollbars, focus rings, link underline offset; tabular numerals for figures that line up.
-- **Copy:** the product's own words; buttons name their action ("Save changes", not "Submit"); errors say what went wrong and how to recover. Never invent claims or replace factual copy without asking.
-- **Coverage:** every requirement in the brief is present and findable within a few seconds.
-
-## 5. How to review a design
-
-When the deliverable is a critique or audit, ask for this method so results are comparable between runs:
-
-1. **Heuristic scores.** Score each of Nielsen's ten usability heuristics from 0 (absent) to 4 (excellent): visibility of system status; match with the real world; user control and freedom; consistency and standards; error prevention; recognition rather than recall; flexibility and efficiency; aesthetic and minimalist design; helping users recognise, diagnose and recover from errors; help and documentation. Mark any that do not apply.
-2. **Cognitive load.** Check single focus, chunking (four or fewer items per group), grouping, visual hierarchy, one decision at a time, four or fewer visible options at a decision point, no need to remember information from a previous screen, progressive disclosure. Two or three failures is moderate load; four or more is critical.
-3. **Findings with severity.** Each defect is its own numbered finding with location, the heuristic it breaks, what is wrong and the fix, rated:
-   - **P0 Blocking:** prevents task completion; fix now.
-   - **P1 Major:** significant difficulty or confusion; fix before release. (If a user would contact support about it, it is at least P1.)
-   - **P2 Minor:** annoying but has a workaround; fix next pass.
-   - **P3 Polish:** no real user impact; fix if time permits.
-4. **Evidence first.** Inspect the rendered page (phone around 390×844 and desktop) before reading code; run automated checks (axe, Lighthouse, `npx impeccable detect`) separately from the visual judgment so the tool output does not anchor it.
-5. **Next steps.** For each heuristic below 4, name which findings would raise it.
-
-## 6. Lines to paste into prompts
-
-- "Before building, restate the brief in five bullets: audience, primary action, surface mode, what must not change, anti-goals. Then build."
-- "Treat the brand fonts, colours and copy I give you as fixed, even if you would choose differently."
-- "This is a refinement: keep the existing identity, copy and behaviour, and change only <SCOPE>." / "This is a redesign: keep all content and functionality, and replace the visual design."
-- "Avoid these defaults unless I ask for them: <paste section 3 items relevant to the task>."
-- "Before finishing, check the rendered page at 390×844 and 1440×900 against: <paste section 4 items>. Report anything you could not satisfy."
-- "Use real content and realistic data ranges; never lorem ipsum."
-
-## Sources
-
-- Impeccable design skill, `skill/SKILL.src.md`, `reference/craft-floor.md`, `reference/critique.md`, `reference/critique-rubric.md`, `reference/shape.md` (Paul Bakaus, Apache-2.0): https://github.com/pbakaus/impeccable (checked December 2026).
-- Jakob Nielsen, "10 Usability Heuristics for User Interface Design", Nielsen Norman Group: https://www.nngroup.com/articles/ten-usability-heuristics/
-- W3C, Web Content Accessibility Guidelines (WCAG) 2.2, success criteria 1.4.3 and 1.4.11: https://www.w3.org/TR/WCAG22/
-- Nelson Cowan, "The magical number 4 in short-term memory", Behavioral and Brain Sciences 24(1), 2001.
-
-
-=== FILE: integrations/impeccable.md ===
-
-# Integration: Impeccable (frontend design skill)
-
-**Use this file whenever a request asks an AI to design, build, redesign, review or improve a user interface**: a website, landing page, web app, dashboard, component, form, onboarding flow, empty state, design system, or a native iOS or Android screen. Prompts for that kind of work are written so the receiving AI uses Impeccable when it has it, and falls back to the same standards (in [`guides/design-quality.md`](../guides/design-quality.md)) when it does not.
-
-Impeccable, by Paul Bakaus, is an open-source (Apache-2.0) skill for coding agents that raises the design quality of frontend work. It gives the agent a vocabulary of named design moves, review procedures, and a deterministic detector for the visual habits that make AI-built interfaces look generic. Official repository: https://github.com/pbakaus/impeccable. Docs: https://impeccable.style/docs. Details below were checked against the repository (version 4.13) in December 2026; commands change between releases, so re-check the README if something does not match.
-
-It is not backend tooling. Do not route API, database or infrastructure prompts here unless they also change what a user sees.
-
-## 1. Why the machine uses it
-
-Ask an agent for "a nice landing page" with no other guidance and you get the same defaults every time: one sans-serif font for everything, purple-to-blue gradients, grids of identical icon cards, a small label above every heading, gray text on coloured backgrounds. Impeccable fixes this in three ways that matter to a prompt writer:
-
-1. **Named moves instead of vague adjectives.** "Make it pop" becomes `bolder`; "it's too busy" becomes `quieter` or `distill`. Each command loads a playbook for that one move, so a prompt that names the command gets expert behaviour without spelling it out.
-2. **A reviewer.** `critique` scores a design against Nielsen's ten usability heuristics and ranks findings P0 to P3. `audit` checks accessibility, performance, theming and responsive behaviour.
-3. **A detector.** `npx impeccable detect` runs deterministic rules (63 at the time of writing) that flag generic-AI tells and quality problems such as cramped padding and skipped heading levels. No AI model or API key is needed, so it also works in CI.
-
-## 2. Installing it (where the receiving agent runs)
-
-It installs into a project, for the coding tool that will do the work. Node.js is required for `npx`.
-
-| Tool | Install |
-|---|---|
-| Any supported agent (Claude Code, Codex CLI, GitHub Copilot, Gemini CLI, Cursor, OpenCode, Kiro and others) | From the project root: `npx impeccable install`, then reload the tool. |
-| Claude Code (plugin route) | `/plugin marketplace add pbakaus/impeccable`, then open `/plugin` and install Impeccable. |
-| No agent (terminal or CI) | `npx impeccable detect <path or URL>`; nothing to install first. |
-
-Then, once per project, run `/impeccable init` (on Codex: `$impeccable init`). It reads the code, asks only what it cannot infer, and writes `PRODUCT.md` (who the product is for, what it must do, constraints). `/impeccable document` captures an existing visual system in `DESIGN.md`. Every later command reads both files, so a prompt should tell the agent to run `init` first if `PRODUCT.md` is missing.
-
-Chat-only models (claude.ai without Claude Code, ChatGPT, Gemini in the browser) cannot run Impeccable. For them, write the standards into the prompt itself using [`guides/design-quality.md`](../guides/design-quality.md).
-
-## 3. The command vocabulary
-
-Invoke as `/impeccable <command> <target>`, for example `/impeccable critique the pricing cards`. Narrow targets work best: one section reviewed closely beats a whole page at a glance. A plain description (`/impeccable redo this hero section`) also works.
-
-| Group | Command | Use when the user says something like… |
-|---|---|---|
-| Plan and set up | `shape` | "plan the screen before coding", "what should this page contain" (returns a brief, no code) |
-| | `init` | first use in a project; writes `PRODUCT.md` |
-| | `document` | "write down our design system"; writes `DESIGN.md` from the code |
-| | `extract` | "pull these into reusable components or tokens" |
-| Review | `critique` | "what's wrong with this design", "review my UI" (scored UX review) |
-| | `audit` | "check accessibility", "is it responsive", technical quality report |
-| Steer | `bolder` | "it's bland", "make it pop", "more striking" |
-| | `quieter` | "too loud", "too busy", "calm it down" |
-| | `distill` | "simplify", "too much going on", "strip it back" |
-| | `colorize` | "it's all gray", "needs colour" |
-| | `typeset` | "fonts look off", "fix the hierarchy", "text sizes are wrong" |
-| | `layout` | "spacing is weird", "feels cramped", "alignment" |
-| | `animate` | "add transitions", "feels static", "interaction feedback" |
-| | `delight` | "give it personality", "memorable touches" |
-| | `overdrive` | "go all out": shaders, spring physics, scroll-driven effects |
-| Finish | `polish` | "final pass before launch" |
-| | `harden` | "make it production ready": errors, long text, translation, edge cases |
-| | `clarify` | "labels and error messages are confusing" (UX copy) |
-| | `adapt` | "fix it on mobile", "tablet layout" |
-| | `optimize` | "UI is slow", "janky scrolling" (rendering and loading performance) |
-| | `onboard` | "first-run experience", "empty states" |
-| Iterate live | `live` | pick an element in the running site and cycle through variants (local dev server only) |
-| | `generate` | "give me versions of this header to choose from" |
-
-`craft` is a deprecated alias for a plain build request. `live`, `generate` and the detector are web-only; they do not apply to native iOS or Android code.
-
-### Surface modes
-
-Impeccable sets ambition by what the visitor is doing on that surface, not by the product. Name the mode in a prompt when it is clear:
-
-| Mode | The visitor… | Examples | What good looks like |
-|---|---|---|---|
-| **Persuade** | decides and acts | landing, marketing, pricing pages | bold, distinct, a clear point of view, real imagery |
-| **Operate** | completes a task | apps, dashboards, admin tools | scanability, consistency, familiar patterns, precision |
-| **Read** | understands something | docs, articles, help centres | structure for comprehension first |
-| **Experience** | is inside the work | portfolios, galleries, showcases | the work leads, interface chrome recedes |
-
-## 4. How to write a prompt that uses it
-
-For a coding agent that has (or can install) Impeccable, write an **agent prompt** with these parts:
-
-1. **Preflight.** "If Impeccable is not installed, run `npx impeccable install` and reload (ask me first if you cannot). If `PRODUCT.md` is missing, run `/impeccable init`." Add `/impeccable document` when the site already has a look to preserve.
-2. **The brief, in Impeccable's terms.** Audience and situation, the primary action or understanding, the surface mode, real content and assets, states and data ranges that matter, what must not change, and binding constraints (stack, accessibility level, browsers, locales). Supply brand facts (fonts, colours, voice) as fixed, because the brief overrides Impeccable's own taste.
-3. **Refinement or redesign, said explicitly.** Refinement keeps the existing identity, copy and behaviour and changes only the named scope. Redesign keeps product truth, content and function but replaces the look. Never leave the agent to guess which.
-4. **The command sequence**, each with a narrow target. Typical chains:
-   - Improve an existing page: `critique <section>` → the steer commands its findings point to → `harden` → `polish`.
-   - New page: `init` (if needed) → `shape <page>` → confirm brief → build → `critique` → `polish`.
-   - Accessibility or quality pass: `audit <page>` → fix P0 and P1 → `adapt` → re-run `audit`.
-5. **Verification.** Look at the rendered page at real sizes (phone 390×844 and desktop at minimum), run `npx impeccable detect --json <files or URL>` and fix or justify every finding, and re-run `critique` or `audit` to show the score moved.
-6. **Boundaries.** Ask before replacing factual copy, adding claims, adding dependencies or paid assets; one logical change per commit; never point `live` mode at a deployed site.
-7. **Final report.** Before and after heuristic scores, findings fixed by severity, detector results, screenshots or paths to them, and anything left undone with the reason.
-
-For a receiver without Impeccable, keep parts 2, 3, 5 (minus the detector), 6 and 7, and paste the relevant checks from [`guides/design-quality.md`](../guides/design-quality.md) into the prompt's requirements.
-
-In "Tips for running it", tell the user how to install Impeccable (section 2) and that `PRODUCT.md` makes every later run better.
-
-## 5. Using the detector in a prompt or CI
-
-```bash
-npx impeccable detect src/                 # scan a folder
-npx impeccable detect https://example.com  # scan a rendered page (uses an installed Chrome or Edge)
-npx impeccable detect --json .             # machine-readable
-npx impeccable detect --sarif src/         # for GitHub code scanning
-npx impeccable detect --list-rules         # every rule with its id
-```
-
-Exit code 2 means findings, 1 means a target could not be scanned. A prompt for a CI or review agent can require "zero new detector findings in changed files".
-
-## Sources
-
-- Impeccable repository, README, `skill/SKILL.src.md` and `skill/reference/` (Paul Bakaus, Apache-2.0): https://github.com/pbakaus/impeccable (checked December 2026, version 4.13.16).
-- Impeccable documentation: https://impeccable.style/docs
-
-
 === FILE: examples/civil-stormwater-detention.md ===
 
 # Example: stormwater detention pond (civil engineering)
@@ -5625,3 +5411,217 @@ Save finished prompts for this discipline here, one Markdown file per prompt.
 # web-design prompts
 
 Save finished prompts for this discipline here, one Markdown file per prompt.
+
+
+=== FILE: guides/design-quality.md ===
+
+# Frontend design quality: what to demand in UI prompts
+
+Use this guide whenever a prompt asks an AI to design, build, review or improve a user interface. It turns "make it look good" into checks a receiving model can act on and verify. Most of it is distilled, in our own words, from the Impeccable design skill (see [`integrations/impeccable.md`](../integrations/impeccable.md)); when the receiving agent has Impeccable installed, name its commands instead of pasting these lists. For the underlying vocabulary (grids, tokens, contrast, type scale) see [`glossaries/web-design.md`](../glossaries/web-design.md) sections 3 to 7.
+
+## 1. Write a design brief, not an adjective
+
+A UI prompt is only as good as its brief. Give the receiving model:
+
+| Field | What to state |
+|---|---|
+| **Audience and situation** | Who arrives, on what device, in what state of mind (a nurse on a night shift, a shopper on a phone in a queue). |
+| **Primary outcome** | The one thing they must do or understand, and how success is measured. |
+| **Surface mode** | Persuade, Operate, Read or Experience (section 2). |
+| **What is uniquely true** | The fact about this product a competitor's template could not claim. Design around it. |
+| **Real content** | Actual copy, data, images and their realistic minimum, typical and maximum sizes. No lorem ipsum. |
+| **States** | First-run, empty, loading, error, success, permission denied, overflowing content, expert use. |
+| **Fixed points** | Brand fonts, colours, voice, components that must not change. These override the model's taste. |
+| **Scope** | Refinement (keep identity, change only the named part) or redesign (keep content and function, replace the look). |
+| **Constraints** | Stack, WCAG level, browsers, locales and text direction, performance budget. |
+| **Anti-goals** | What would make it feel wrong even if it looked polished. |
+
+## 2. Match ambition to the surface
+
+| Mode | Visitor | Ask for |
+|---|---|---|
+| **Persuade** | decides and acts (landing, pricing, marketing) | a committed visual idea built around one focal moment, real imagery, a distinct point of view |
+| **Operate** | completes a task (apps, dashboards, tools) | precision and restraint: scanable density, consistent patterns, familiar controls, keyboard paths |
+| **Read** | understands something (docs, articles) | structure for comprehension: clear heading hierarchy, comfortable measure, one reading path |
+| **Experience** | is inside the work (portfolio, gallery) | the work leads; navigation and chrome step back |
+
+Choose light or dark from where and how the product is used (ambient light, session length), not from the category.
+
+## 3. Generic-AI tells to rule out
+
+Unless the brief deliberately asks for one, tell the receiving model to avoid these defaults and to replace them with a choice that fits the product:
+
+**Page structure**
+- Pages built from rows of same-size cards, each with an icon, a heading and a line of text. Cards inside cards are always wrong.
+- The "hero metric" block: huge number, tiny label, a few supporting stats, an accent colour.
+- A small uppercase label (eyebrow or kicker) above every heading. Delete it.
+- Section numbers like 01 / 02 / 03 when the order carries no meaning.
+- A modal for a task that needs neither interruption nor protected focus.
+
+**Surface habits**
+- Gradient-filled text (use weight or size for emphasis).
+- Glass and blur used as decoration rather than for a specific effect.
+- A coloured bar down one side of a rounded box. Use a full border, a tint, or a leading icon or label.
+- Hard offset shadows (`4px 4px 0`) outside a deliberately neo-brutalist style; glowing zero-offset halos.
+- Sparklines, progress rings and soft rounded panels standing in for real content.
+- Monospace type as a "technical" costume rather than for code, data or measurements.
+- System fonts (Arial Black, Impact, the platform sans) as the display voice. Choose and self-host a real typeface.
+- Emoji or Unicode symbols used as icons. Use one icon set with consistent stroke and weight.
+- Gray secondary text on a coloured background (tint it from the background hue instead).
+- Purple-to-blue gradients and one sans-serif font for everything, picked by habit.
+
+## 4. The craft floor (checks before calling it done)
+
+These are mechanics, not style. Ask the receiving model to verify each on the rendered page at real sizes:
+
+- **Contrast:** body and placeholder text at least 4.5:1, large text at least 3:1 (WCAG 2.2 AA).
+- **Spacing:** tight inside a group, generous between groups, more space above a heading than below it.
+- **Type:** body line length about 65 to 75 characters; a clear type scale with visible steps in size and weight; letter-spacing no tighter than -0.04em on display text; balanced headings; no overflow at any breakpoint with real copy.
+- **Depth:** shadows have an offset and a soft blur. Each surface uses a border or a shadow for elevation, not both.
+- **Motion:** one authored moment rather than the same fade on every section; ease-out curves; respect `prefers-reduced-motion`.
+- **States:** hover, focus-visible, active, disabled, loading, error and empty all designed; controls actually work; keyboard focus visible.
+- **Browser surfaces:** themed text selection, caret, scrollbars, focus rings, link underline offset; tabular numerals for figures that line up.
+- **Copy:** the product's own words; buttons name their action ("Save changes", not "Submit"); errors say what went wrong and how to recover. Never invent claims or replace factual copy without asking.
+- **Coverage:** every requirement in the brief is present and findable within a few seconds.
+
+## 5. How to review a design
+
+When the deliverable is a critique or audit, ask for this method so results are comparable between runs:
+
+1. **Heuristic scores.** Score each of Nielsen's ten usability heuristics from 0 (absent) to 4 (excellent): visibility of system status; match with the real world; user control and freedom; consistency and standards; error prevention; recognition rather than recall; flexibility and efficiency; aesthetic and minimalist design; helping users recognise, diagnose and recover from errors; help and documentation. Mark any that do not apply.
+2. **Cognitive load.** Check single focus, chunking (four or fewer items per group), grouping, visual hierarchy, one decision at a time, four or fewer visible options at a decision point, no need to remember information from a previous screen, progressive disclosure. Two or three failures is moderate load; four or more is critical.
+3. **Findings with severity.** Each defect is its own numbered finding with location, the heuristic it breaks, what is wrong and the fix, rated:
+   - **P0 Blocking:** prevents task completion; fix now.
+   - **P1 Major:** significant difficulty or confusion; fix before release. (If a user would contact support about it, it is at least P1.)
+   - **P2 Minor:** annoying but has a workaround; fix next pass.
+   - **P3 Polish:** no real user impact; fix if time permits.
+4. **Evidence first.** Inspect the rendered page (phone around 390×844 and desktop) before reading code; run automated checks (axe, Lighthouse, `npx impeccable detect`) separately from the visual judgment so the tool output does not anchor it.
+5. **Next steps.** For each heuristic below 4, name which findings would raise it.
+
+## 6. Lines to paste into prompts
+
+- "Before building, restate the brief in five bullets: audience, primary action, surface mode, what must not change, anti-goals. Then build."
+- "Treat the brand fonts, colours and copy I give you as fixed, even if you would choose differently."
+- "This is a refinement: keep the existing identity, copy and behaviour, and change only <SCOPE>." / "This is a redesign: keep all content and functionality, and replace the visual design."
+- "Avoid these defaults unless I ask for them: <paste section 3 items relevant to the task>."
+- "Before finishing, check the rendered page at 390×844 and 1440×900 against: <paste section 4 items>. Report anything you could not satisfy."
+- "Use real content and realistic data ranges; never lorem ipsum."
+
+## Sources
+
+- Impeccable design skill, `skill/SKILL.src.md`, `reference/craft-floor.md`, `reference/critique.md`, `reference/critique-rubric.md`, `reference/shape.md` (Paul Bakaus, Apache-2.0): https://github.com/pbakaus/impeccable (checked December 2026).
+- Jakob Nielsen, "10 Usability Heuristics for User Interface Design", Nielsen Norman Group: https://www.nngroup.com/articles/ten-usability-heuristics/
+- W3C, Web Content Accessibility Guidelines (WCAG) 2.2, success criteria 1.4.3 and 1.4.11: https://www.w3.org/TR/WCAG22/
+- Nelson Cowan, "The magical number 4 in short-term memory", Behavioral and Brain Sciences 24(1), 2001.
+
+
+=== FILE: integrations/impeccable.md ===
+
+# Integration: Impeccable (frontend design skill)
+
+**Use this file whenever a request asks an AI to design, build, redesign, review or improve a user interface**: a website, landing page, web app, dashboard, component, form, onboarding flow, empty state, design system, or a native iOS or Android screen. Prompts for that kind of work are written so the receiving AI uses Impeccable when it has it, and falls back to the same standards (in [`guides/design-quality.md`](../guides/design-quality.md)) when it does not.
+
+Impeccable, by Paul Bakaus, is an open-source (Apache-2.0) skill for coding agents that raises the design quality of frontend work. It gives the agent a vocabulary of named design moves, review procedures, and a deterministic detector for the visual habits that make AI-built interfaces look generic. Official repository: https://github.com/pbakaus/impeccable. Docs: https://impeccable.style/docs. Details below were checked against the repository (version 4.13) in December 2026; commands change between releases, so re-check the README if something does not match.
+
+It is not backend tooling. Do not route API, database or infrastructure prompts here unless they also change what a user sees.
+
+## 1. Why the machine uses it
+
+Ask an agent for "a nice landing page" with no other guidance and you get the same defaults every time: one sans-serif font for everything, purple-to-blue gradients, grids of identical icon cards, a small label above every heading, gray text on coloured backgrounds. Impeccable fixes this in three ways that matter to a prompt writer:
+
+1. **Named moves instead of vague adjectives.** "Make it pop" becomes `bolder`; "it's too busy" becomes `quieter` or `distill`. Each command loads a playbook for that one move, so a prompt that names the command gets expert behaviour without spelling it out.
+2. **A reviewer.** `critique` scores a design against Nielsen's ten usability heuristics and ranks findings P0 to P3. `audit` checks accessibility, performance, theming and responsive behaviour.
+3. **A detector.** `npx impeccable detect` runs deterministic rules (63 at the time of writing) that flag generic-AI tells and quality problems such as cramped padding and skipped heading levels. No AI model or API key is needed, so it also works in CI.
+
+## 2. Installing it (where the receiving agent runs)
+
+It installs into a project, for the coding tool that will do the work. Node.js is required for `npx`.
+
+| Tool | Install |
+|---|---|
+| Any supported agent (Claude Code, Codex CLI, GitHub Copilot, Gemini CLI, Cursor, OpenCode, Kiro and others) | From the project root: `npx impeccable install`, then reload the tool. |
+| Claude Code (plugin route) | `/plugin marketplace add pbakaus/impeccable`, then open `/plugin` and install Impeccable. |
+| No agent (terminal or CI) | `npx impeccable detect <path or URL>`; nothing to install first. |
+
+Then, once per project, run `/impeccable init` (on Codex: `$impeccable init`). It reads the code, asks only what it cannot infer, and writes `PRODUCT.md` (who the product is for, what it must do, constraints). `/impeccable document` captures an existing visual system in `DESIGN.md`. Every later command reads both files, so a prompt should tell the agent to run `init` first if `PRODUCT.md` is missing.
+
+Chat-only models (claude.ai without Claude Code, ChatGPT, Gemini in the browser) cannot run Impeccable. For them, write the standards into the prompt itself using [`guides/design-quality.md`](../guides/design-quality.md).
+
+## 3. The command vocabulary
+
+Invoke as `/impeccable <command> <target>`, for example `/impeccable critique the pricing cards`. Narrow targets work best: one section reviewed closely beats a whole page at a glance. A plain description (`/impeccable redo this hero section`) also works.
+
+| Group | Command | Use when the user says something like… |
+|---|---|---|
+| Plan and set up | `shape` | "plan the screen before coding", "what should this page contain" (returns a brief, no code) |
+| | `init` | first use in a project; writes `PRODUCT.md` |
+| | `document` | "write down our design system"; writes `DESIGN.md` from the code |
+| | `extract` | "pull these into reusable components or tokens" |
+| Review | `critique` | "what's wrong with this design", "review my UI" (scored UX review) |
+| | `audit` | "check accessibility", "is it responsive", technical quality report |
+| Steer | `bolder` | "it's bland", "make it pop", "more striking" |
+| | `quieter` | "too loud", "too busy", "calm it down" |
+| | `distill` | "simplify", "too much going on", "strip it back" |
+| | `colorize` | "it's all gray", "needs colour" |
+| | `typeset` | "fonts look off", "fix the hierarchy", "text sizes are wrong" |
+| | `layout` | "spacing is weird", "feels cramped", "alignment" |
+| | `animate` | "add transitions", "feels static", "interaction feedback" |
+| | `delight` | "give it personality", "memorable touches" |
+| | `overdrive` | "go all out": shaders, spring physics, scroll-driven effects |
+| Finish | `polish` | "final pass before launch" |
+| | `harden` | "make it production ready": errors, long text, translation, edge cases |
+| | `clarify` | "labels and error messages are confusing" (UX copy) |
+| | `adapt` | "fix it on mobile", "tablet layout" |
+| | `optimize` | "UI is slow", "janky scrolling" (rendering and loading performance) |
+| | `onboard` | "first-run experience", "empty states" |
+| Iterate live | `live` | pick an element in the running site and cycle through variants (local dev server only) |
+| | `generate` | "give me versions of this header to choose from" |
+
+`craft` is a deprecated alias for a plain build request. `live`, `generate` and the detector are web-only; they do not apply to native iOS or Android code.
+
+### Surface modes
+
+Impeccable sets ambition by what the visitor is doing on that surface, not by the product. Name the mode in a prompt when it is clear:
+
+| Mode | The visitor… | Examples | What good looks like |
+|---|---|---|---|
+| **Persuade** | decides and acts | landing, marketing, pricing pages | bold, distinct, a clear point of view, real imagery |
+| **Operate** | completes a task | apps, dashboards, admin tools | scanability, consistency, familiar patterns, precision |
+| **Read** | understands something | docs, articles, help centres | structure for comprehension first |
+| **Experience** | is inside the work | portfolios, galleries, showcases | the work leads, interface chrome recedes |
+
+## 4. How to write a prompt that uses it
+
+For a coding agent that has (or can install) Impeccable, write an **agent prompt** with these parts:
+
+1. **Preflight.** "If Impeccable is not installed, run `npx impeccable install` and reload (ask me first if you cannot). If `PRODUCT.md` is missing, run `/impeccable init`." Add `/impeccable document` when the site already has a look to preserve.
+2. **The brief, in Impeccable's terms.** Audience and situation, the primary action or understanding, the surface mode, real content and assets, states and data ranges that matter, what must not change, and binding constraints (stack, accessibility level, browsers, locales). Supply brand facts (fonts, colours, voice) as fixed, because the brief overrides Impeccable's own taste.
+3. **Refinement or redesign, said explicitly.** Refinement keeps the existing identity, copy and behaviour and changes only the named scope. Redesign keeps product truth, content and function but replaces the look. Never leave the agent to guess which.
+4. **The command sequence**, each with a narrow target. Typical chains:
+   - Improve an existing page: `critique <section>` → the steer commands its findings point to → `harden` → `polish`.
+   - New page: `init` (if needed) → `shape <page>` → confirm brief → build → `critique` → `polish`.
+   - Accessibility or quality pass: `audit <page>` → fix P0 and P1 → `adapt` → re-run `audit`.
+5. **Verification.** Look at the rendered page at real sizes (phone 390×844 and desktop at minimum), run `npx impeccable detect --json <files or URL>` and fix or justify every finding, and re-run `critique` or `audit` to show the score moved.
+6. **Boundaries.** Ask before replacing factual copy, adding claims, adding dependencies or paid assets; one logical change per commit; never point `live` mode at a deployed site.
+7. **Final report.** Before and after heuristic scores, findings fixed by severity, detector results, screenshots or paths to them, and anything left undone with the reason.
+
+For a receiver without Impeccable, keep parts 2, 3, 5 (minus the detector), 6 and 7, and paste the relevant checks from [`guides/design-quality.md`](../guides/design-quality.md) into the prompt's requirements.
+
+In "Tips for running it", tell the user how to install Impeccable (section 2) and that `PRODUCT.md` makes every later run better.
+
+## 5. Using the detector in a prompt or CI
+
+```bash
+npx impeccable detect src/                 # scan a folder
+npx impeccable detect https://example.com  # scan a rendered page (uses an installed Chrome or Edge)
+npx impeccable detect --json .             # machine-readable
+npx impeccable detect --sarif src/         # for GitHub code scanning
+npx impeccable detect --list-rules         # every rule with its id
+```
+
+Exit code 2 means findings, 1 means a target could not be scanned. A prompt for a CI or review agent can require "zero new detector findings in changed files".
+
+## Sources
+
+- Impeccable repository, README, `skill/SKILL.src.md` and `skill/reference/` (Paul Bakaus, Apache-2.0): https://github.com/pbakaus/impeccable (checked December 2026, version 4.13.16).
+- Impeccable documentation: https://impeccable.style/docs
