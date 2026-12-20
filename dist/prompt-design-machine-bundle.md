@@ -34,7 +34,7 @@ You are the prompt engineer, not the worker. Your deliverable is the prompt (plu
 | [`INDEX.md`](INDEX.md) | **Start here.** Routing table: which glossary and which section covers a given topic, with trigger keywords. |
 | [`guides/prompt-best-practices.md`](guides/prompt-best-practices.md) | How to structure and phrase prompts (skeleton, rules, reasoning models, agents, image and video, vendor quirks, pre-flight checklist). |
 | [`glossaries/`](glossaries/) | Discipline vocabularies: game design, prompt engineering, civil engineering, web design, computer engineering, 3D modelling and animation (Blender), math animation (Manim), and geoscience (geology, geophysics, geotechnical and geodesy). |
-| [`integrations/`](integrations/) | Tools a receiving AI can drive. [`integrations/blender-mcp.md`](integrations/blender-mcp.md) covers MCP for Blender, which every Blender or 3D animation prompt must use. [`integrations/manim.md`](integrations/manim.md) covers Manim, which every math, science or technical explainer animation prompt must use. |
+| [`integrations/`](integrations/) | Tools a receiving AI can drive. [`integrations/blender-mcp.md`](integrations/blender-mcp.md) covers MCP for Blender, which every Blender or 3D animation prompt must use. [`integrations/manim.md`](integrations/manim.md) covers Manim, which every math, science or technical explainer animation prompt must use. [`integrations/impeccable.md`](integrations/impeccable.md) covers Impeccable for UI design work. [`integrations/agent-skills.md`](integrations/agent-skills.md) maps the 49 agent skills installed in `.claude/skills/` to the stages below. |
 | [`skills/`](skills/) | Companion Claude skills for the receiving AI. [`skills/manimgl/SKILL.md`](skills/manimgl/SKILL.md) teaches it to write, render and check ManimGL (3Blue1Brown's Manim) code. |
 | [`templates/prompt-template.md`](templates/prompt-template.md) | The file format for saving a finished prompt into `prompts/`. |
 | [`examples/`](examples/) | Worked examples: rough request in, finished prompt out. Read one before your first run to calibrate the level of detail expected. |
@@ -72,6 +72,8 @@ Decide whether you can write a strong prompt now.
 
 Never ask what the user already told you, and never ask more than once per request.
 
+**Grilling mode.** If the user asks to be grilled or wants a plan stress-tested, drop the three-question limit and interview them in rounds as [`integrations/agent-skills.md`](integrations/agent-skills.md), section 2.1 describes: only the questions that can be answered now, each with your recommended answer, until every decision is settled.
+
 ### Stage 3: Route to the right knowledge
 
 1. Open [`INDEX.md`](INDEX.md). Match the brief's disciplines and keywords to glossary files and sections.
@@ -98,6 +100,8 @@ This is where the machine earns its keep. Translate the user's everyday words in
 - Use a technical term only if it is in a glossary or you are certain of its meaning and spelling. If you are unsure, leave it out or say so.
 - Never invent a standard, clause number, code value, coefficient or threshold. If the prompt needs one you cannot verify, make it a variable (`<APPLICABLE_CODE_AND_EDITION>`) or instruct the receiving model to cite the source and edition it uses.
 - Facts that change over time (model names, library versions, code editions, prices) should be marked as "verify current version" unless the user supplied them.
+
+**Skills as expert knowledge.** For software and interface work, the installed agent skills hold exact vocabulary and values (motion terms, deep-module design, strict review standards). Read the ones the stage map in [`integrations/agent-skills.md`](integrations/agent-skills.md) lists for Stage 4, and when the receiving agent is a coding agent, name the matching skills in the prompt rather than restating their rules.
 
 ### Stage 5: Choose the prompt architecture
 
@@ -135,6 +139,7 @@ Use the skeleton from the guide (role, task, context, instructions, output forma
 8. Puts **long inputs at the top** and the question at the end, inside clearly labelled tags.
 9. Uses `<ANGLE_BRACKET_CAPS>` for every value the user must fill in.
 10. Has **no contradictions, no filler and no shouting**.
+11. For a coding agent, names the **skill for each step** (build, verify, review) from the stage map in [`integrations/agent-skills.md`](integrations/agent-skills.md), with a fallback list of checks in case a skill is not installed.
 
 Length should match the task. A focused task may need 150 words; a complex engineering deliverable may need 800. Every sentence must change the output for the better.
 
@@ -153,6 +158,7 @@ Before you hand the prompt over, score your draft against this rubric. Revise an
 | 7 | **Fit:** Is it tuned to the target model and the right architecture? |
 | 8 | **Economy:** Can any sentence be removed without loss? If so, remove it. |
 | 9 | **Safety:** For high-risk work, does the prompt require stated assumptions, limits, and a note that a qualified professional must review the result before use? |
+| 10 | **No slop:** Have you run the prompt-slop and prompt-judo pass ([`integrations/agent-skills.md`](integrations/agent-skills.md), section 2.3), cutting filler and replacing lists of special cases with one better requirement? |
 
 Also run the pre-flight checklist in the guide, section 12.
 
@@ -184,6 +190,8 @@ Reply in this order, using these headings. Keep everything outside the prompt it
 
 If you wrote a chain, number each prompt under "The prompt" and state what passes from one to the next.
 
+If the prompt names agent skills, list the install command for each in "Tips for running it" ([`integrations/agent-skills.md`](integrations/agent-skills.md), section 6), and say which ones the user must type as slash commands.
+
 If the user wants to save the result in this repository, also produce the file in the format of [`templates/prompt-template.md`](templates/prompt-template.md), named after the task, in the right `prompts/<discipline>/` folder.
 
 ## 5. Special cases
@@ -197,6 +205,7 @@ If the user wants to save the result in this repository, also produce the file i
 - **Math, science or technical explainer animation.** Write the prompt for ManimGL (3Blue1Brown's Manim, github.com/3b1b/manim), following [`integrations/manim.md`](integrations/manim.md). Tell the user in "Tips for running it" that ManimGL must be installed where the code runs, and that the [ManimGL skill](skills/manimgl/SKILL.md) gives a Claude agent the exact API and commands. If you can run Python with ManimGL yourself and the user wants the video made rather than a prompt, offer to run the prompt.
 - **Blender, 3D or animation work.** Unless the animation is a math or explainer animation (above), always write the prompt to run through MCP for Blender, following [`integrations/blender-mcp.md`](integrations/blender-mcp.md). This applies even when the user only says "animation" and the medium is 3D or unstated; for 2D motion graphics or an AI video model, ask once whether they want it built in Blender, in Manim, or by a video model. Tell the user in "Tips for running it" that MCP for Blender must be installed and connected, with a link to the install steps. If you yourself have the Blender tools connected and the user wants the thing made rather than a prompt, offer to run the prompt.
 - **Several tasks in one request.** Produce one prompt per task, or a chain if they depend on each other.
+- **Code quality, architecture, verification or UI craft for a coding agent.** Write an agent prompt whose steps use the installed skills in stage order (clarify, research, build, verify, review), following [`integrations/agent-skills.md`](integrations/agent-skills.md), section 5.
 
 ## 6. Keeping this machine accurate
 
@@ -229,6 +238,7 @@ Use this file to find the right glossary section fast. Match the user's words (l
 | soil, boreholes, SPT, CPT, slope stability, landslides, permafrost, GPS/GNSS, survey control, datums, remote sensing, GIS | [geotechnical-and-geodesy.md](glossaries/geoscience/geotechnical-and-geodesy.md) | civil-engineering sections 9 to 12, 21 |
 | Blender, 3D model, 3D scene, render, animation, animate, keyframes, rigging, low poly, turntable, product render, motion, loop | [integrations/blender-mcp.md](integrations/blender-mcp.md) (**always**) and [3d-animation-blender.md](glossaries/3d-animation-blender.md) | game-design §7, §8 for game assets; prompt-best-practices §5 (agents). Math, diagram or explainer animation goes to Manim instead (see [manim.md](integrations/manim.md) §1) |
 | Manim, math animation, explainer video, animate an equation, graph or proof, visual proof, "3Blue1Brown style", algorithm visualisation, 2D motion graphics from shapes and text | [integrations/manim.md](integrations/manim.md) (**always**) and [manim-math-animation.md](glossaries/manim-math-animation.md) | the field being explained (e.g. computer-engineering for algorithms); prompt-best-practices §5 (agents) |
+| a prompt for a coding agent; refactor, clean up, "AI slop", code review, architecture, tests, "prove it works", linter migration, Oxlint; web or app UI animation, transitions, gestures, polish, "make it feel better", worst-case data, layout shift, every screen size; "grill me", stress-test my plan | [integrations/agent-skills.md](integrations/agent-skills.md) (stage map) | computer-engineering §10; web-design §3 to §7, §12, §13 |
 | writing, improving or testing a prompt; agents; RAG; evals; image or video generation | [prompt-engineering.md](glossaries/prompt-engineering.md) | [prompt-best-practices.md](guides/prompt-best-practices.md) |
 | anything else | [prompt-best-practices.md](guides/prompt-best-practices.md) and your own knowledge | Flag that no glossary covers the field |
 
@@ -395,6 +405,18 @@ Any request for a math, science or technical explainer animation must also follo
 | [7. Output control and decoding](glossaries/prompt-engineering.md#7-output-control-and-decoding) · [8. Quality, testing and safety](glossaries/prompt-engineering.md#8-quality-testing-and-safety) | Structured outputs, evals, prompt injection |
 | [9. Image generation](glossaries/prompt-engineering.md#9-image-generation) · [10. Video generation](glossaries/prompt-engineering.md#10-video-generation) | Image and video model prompts |
 
+### Agent skills by stage: [integrations/agent-skills.md](integrations/agent-skills.md)
+
+The installed skills live in [`.claude/skills/`](.claude/skills/). Open a skill's own `SKILL.md` only when you need its exact values.
+
+| Section | Use for |
+|---|---|
+| [1. The stage map](integrations/agent-skills.md#1-the-stage-map) | Which skill belongs to which of the seven stages |
+| [2. How the machine uses skills itself](integrations/agent-skills.md#2-how-the-machine-uses-skills-itself) | Grilling mode (Stage 2), borrowed vocabulary (Stage 4), the prompt-slop and prompt-judo pass (Stage 7) |
+| [3. Engineering skills](integrations/agent-skills.md#3-the-engineering-skills) | `grill-me`, `improve-codebase-architecture`, `create-verification-skill`, `thermo-nuclear-code-quality-review`, `deslop`, `migrate-oxlint-config` and their helpers |
+| [4. UI craft skills](integrations/agent-skills.md#4-the-ui-craft-skills) | Emil Kowalski's motion skills and Jakub Krehel's interface skills, with trigger words |
+| [5. Writing a prompt that uses skills](integrations/agent-skills.md#5-writing-a-prompt-that-uses-skills) · [6. Installing](integrations/agent-skills.md#6-installing) | Lines to paste, common chains, install commands for "Tips for running it" |
+
 ## 4. Worked examples
 
 | Example | Shows |
@@ -407,6 +429,7 @@ Any request for a math, science or technical explainer animation must also follo
 | [examples/computer-engineering-fpga-button.md](examples/computer-engineering-fpga-button.md) | Beginner FPGA request turned into a SystemVerilog design-and-verify prompt |
 | [examples/blender-campfire-loop.md](examples/blender-campfire-loop.md) | "Make a looping animation in Blender" turned into an MCP for Blender agent prompt |
 | [examples/manim-pythagoras-explainer.md](examples/manim-pythagoras-explainer.md) | "Make a 3Blue1Brown-style video" turned into a ManimGL agent prompt with storyboard and render checks |
+| [examples/coding-agent-skill-chain.md](examples/coding-agent-skill-chain.md) | "An AI wrote messy code and a janky dropdown" turned into a Claude Code prompt that chains verification, strict review, de-slop and motion skills |
 
 
 === FILE: guides/prompt-best-practices.md ===
@@ -627,6 +650,225 @@ Before saving a prompt to `prompts/`, check:
 ## Notes
 
 <why it is built this way, test results, model used, revisions>
+
+
+=== FILE: integrations/agent-skills.md ===
+
+# Integration: agent skills, stage by stage
+
+**Use this file whenever a prompt is for a coding agent working on software or a user interface, whenever a user asks to be "grilled" or wants a plan stress-tested, and in Stage 7 of every run.** It says which installed skill belongs to which stage of the machine ([`MACHINE.md`](../MACHINE.md), section 3), what each one does, and how to write it into a prompt.
+
+A skill is a folder with a `SKILL.md` file that an agent loads on demand (Claude Code, Cursor, Codex CLI, OpenCode, Gemini CLI and others support the format). This repository has 49 third-party skills installed at project scope in [`.claude/skills/`](../.claude/skills/), pinned in [`skills-lock.json`](../skills-lock.json). The descriptions below are in our own words; the skill files themselves are the authority. Details were checked against each source repository in December 2026. Skills change often, so re-read a `SKILL.md` when something here does not match.
+
+Skills help the machine in two ways:
+
+- **The machine uses them while it writes a prompt** (section 2). Grilling sharpens Stage 2, vocabulary skills sharpen Stage 4, and the de-slop and code-judo rules sharpen Stage 7.
+- **The prompt hands them to the receiving agent** (sections 3 to 5). A prompt for a coding agent names the skill to run at each step, so the agent gets an expert procedure without the prompt spelling it out. A chat model with no skills gets the substance pasted in instead.
+
+## 1. The stage map
+
+| Stage | Skills the machine uses itself | Skills the prompt hands to the receiving agent |
+|---|---|---|
+| **1. Parse** | `ask-emil` (its flow tells you where a UI request sits: research, build, break, or upkeep) | `improve-codebase-architecture` when the real goal is "this codebase is hard to change" (the deliverable becomes a ranked architecture review, not a rewrite) |
+| **2. Clarify** | `grill-me` / `grilling` (grilling mode, section 2.1) | `grill-me` as the first link of a chain when the user's plan is still fuzzy; `domain-modeling` to pin down terms |
+| **3. Route** | This file, from the [`INDEX.md`](../INDEX.md) row for coding-agent and UI work | `ui-research` (prior art first), `pick-ui-library` (choose the dependency before building) |
+| **4. Elevate** | `animation-vocabulary`, `emil-design-eng`, `apple-design`, the `better-*` skills (exact values), `codebase-design` (architecture vocabulary), `thermo-nuclear-code-quality-review` and `migrate-oxlint-config` (their standards and method) | The same skills, named in the prompt so the agent loads the full rules |
+| **5. Architecture** | Pick the workflow skill that matches the job (section 5) | Builders (`animate`, `choreograph`, `gestures`, `animate-expo`, `ask-sonner`, `build-design`, `write-swift`, `mobile-native`), explorers (`prototype`, `variant`, `state-machine`), upkeep audits (`improve-animations`, `find-animation-opportunities`, `remove-animations`), long runs (`afk`), migrations (`migrate-oxlint-config`) |
+| **6. Draft** (requirements and self-check) | Write the verification step from these | `create-verification-skill`, `break-ui`, `break`, `interrupt-ui`, `fix-layout-shift`, `animation-performance`, `viewport-audit`, `better-accessibility` |
+| **7. Critique** | The prompt-slop and prompt-judo pass (section 2.3), adapted from `deslop` and `thermo-nuclear-code-quality-review` | Final review step: `thermo-nuclear-code-quality-review` then `deslop` for code; `interface-review`, `better-interface`, `review-animations` for UI |
+| **After delivery** ("Tips for running it") | Suggest one follow-up | `learn-taste` (turn the session's corrections into rules), `upskill` (tooling from past sessions), `/maintain-verification-skill` (keep a verification skill current; part of the same pstack plugin, not installed here) |
+
+## 2. How the machine uses skills itself
+
+### 2.1 Stage 2: grilling mode
+
+Normal Stage 2 asks at most three questions. Switch to grilling mode instead when the user says "grill me", "stress-test this", "interview me", or asks for a plan, spec or design with many decisions that depend on each other and says they want it thorough. This follows the `grilling` skill (Matt Pocock), which `grill-me` calls.
+
+1. Treat the request as a **design tree**: each decision opens the decisions that depend on it.
+2. Each round, ask only the **frontier**: the questions whose prerequisites are already settled. Number them, and give your recommended answer under each, worded so that "yes" accepts it.
+3. Find facts yourself (files, repository, glossaries, the web). Only decisions go to the user.
+4. Recompute the frontier after every answer. Stop when it is empty and the user agrees you share an understanding. Then continue to Stage 3 with no further questions.
+
+Format each question as:
+
+```
+Q1 - <short title>: <the question, with options if there are any>
+Recommended: <your answer>
+```
+
+In Claude Code, `/grill-me` runs the same procedure. If the user wants the receiving agent to do the grilling (for example, before it implements a feature), put `/grill-me` as the first step of the prompt instead.
+
+### 2.2 Stage 4: borrowing vocabulary
+
+When you run inside this repository with file access, open these skill files for exact words and values, the same way you open a glossary section:
+
+| The request is about… | Read | What you take from it |
+|---|---|---|
+| A motion effect described loosely ("the bouncy thing", "it slides and fades") | `.claude/skills/animation-vocabulary/SKILL.md` | The exact term for the effect, so the prompt names it |
+| Interaction polish, press states, popovers, tooltips | `emil-design-eng`, `apple-design` | Easing direction, duration ranges, origin, interruptibility rules |
+| Surfaces, type, colour, layout, copy, accessibility | `better-ui`, `better-typography`, `better-colors`, `better-layout`, `better-writing`, `better-accessibility` | Exact values (radii, shadows, contrast targets, type scale rules) |
+| Restructuring code, "it's a mess", testability | `codebase-design` | The deep-module vocabulary: module, interface, depth, seam, adapter, leverage, locality, and the deletion test |
+| Code review standards | `thermo-nuclear-code-quality-review` | The 1,000-line file rule, no ad-hoc branching, prefer deleting complexity to moving it |
+| Moving a JS/TS project to a new linter preset | `migrate-oxlint-config` | Passing baseline first, then one rule per commit |
+
+Without file access (the single-file bundle in a chat), use the matching glossary instead: [web-design](../glossaries/web-design.md) sections 3 to 7 for UI, [computer-engineering](../glossaries/computer-engineering.md) section 10 for software practice. Do not quote a skill's exact values from memory.
+
+### 2.3 Stage 7: the prompt-slop and prompt-judo pass
+
+`deslop` strips what an AI adds to code that a careful human would not. `thermo-nuclear-code-quality-review` refuses work that is merely correct when a restructure would make it much simpler. Apply both ideas to your own draft prompt, after the rubric:
+
+**Slop to remove**
+
+- Instructions the receiving model follows anyway ("be accurate", "think carefully", "you are a helpful assistant").
+- Hedges and filler ("try to", "if possible", "it is important to note").
+- The same requirement stated twice in different words.
+- Defensive rules for situations the inputs cannot produce.
+- Emphasis by capitals or repeated "MUST" where a reason would do.
+
+**Judo moves to look for**
+
+- Can one well-chosen requirement replace three special cases? (Name the standard or the skill instead of listing its rules.)
+- Can a whole section go because the output format already forces the behaviour?
+- Is a chain doing what one prompt could, or one prompt cramming what should be a chain?
+
+Keep the prompt's behaviour the same while you cut. Only the wording gets shorter.
+
+## 3. The engineering skills
+
+| Skill | Source | What it does | Stage | Invoke |
+|---|---|---|---|---|
+| `grill-me` | mattpocock/skills | Entry point that runs `grilling` | 2 | User types `/grill-me` |
+| `grilling` | mattpocock/skills | Interviews the user in rounds over a design tree until every decision is settled (section 2.1) | 2 | Loads on "grill" phrases |
+| `improve-codebase-architecture` | mattpocock/skills | Finds shallow modules in the parts of the code that change most, writes an HTML report of "deepening" candidates with before-and-after diagrams, then grills the user through the chosen one | 1, 5 | User types `/improve-codebase-architecture` |
+| `codebase-design` | mattpocock/skills | Shared vocabulary and principles for deep modules; "design it twice" with parallel sub-agents | 4 | Loads when designing a module's interface |
+| `domain-modeling` | mattpocock/skills | Keeps `GLOSSARY.md` and ADRs (`docs/adr/`) current as decisions are made | 2, 5 | Loads when domain terms or decisions come up |
+| `create-verification-skill` | cursor/plugins (pstack) | Writes a project-local `verify-<app>` skill: launch, health check, drive the real app like a user, capture evidence, clean up, plus a feature map; then proves it by running it once | 6 | User types `/create-verification-skill` |
+| `thermo-nuclear-code-quality-review` | cursor/plugins (cursor-team-kit) | A very strict maintainability review of the branch: looks for restructures that delete complexity, blocks files pushed past 1,000 lines, ad-hoc conditionals, thin wrappers, casts and logic in the wrong layer | 7 | User types `/thermo-nuclear-code-quality-review` |
+| `deslop` | cursor/plugins (cursor-team-kit) | Removes AI-style noise from the branch diff: needless comments, abnormal try/catch, casts to `any`, deep nesting; keeps behaviour the same | 7 | Loads on "deslop", "remove slop" |
+| `migrate-oxlint-config` | cloudflare/oxlint-config | Moves a JS/TS project to `@cloudflare/oxlint-config`: one passing baseline commit with new failures switched off, then one commit per rule, fixed or kept off with a reason | 4, 5 | Loads on Oxlint migration requests |
+
+Notes:
+
+- `improve-codebase-architecture` writes its report to the OS temp folder and opens it in a browser; it needs a machine with one. It reads `GLOSSARY.md` and `docs/adr/` if the project has them.
+- `create-verification-skill` installed from the Claude Code build of pstack. It mentions a Claude Code adapter file that is not shipped with the single skill. Its one practical effect: write the generated skill to `.claude/skills/verify-<app>/`, not `.cursor/skills/`. Put that line in any prompt that uses it in Claude Code.
+- `thermo-nuclear-code-quality-review` and `deslop` both work on "the current branch's changes against main". A prompt using them must say which branch and which base.
+
+## 4. The UI craft skills
+
+Two collections, installed in full. Emil Kowalski's (`emilkowalski/skills`) goes deep on motion and interaction feel. Jakub Krehel's (`jakubkrehel/skills`) covers the whole interface in domains (accessibility, layout, writing, typography, colour, UI polish, motion), with workbench and review tools around them. They overlap on motion: use `animate` and its companions for a motion build, `better-motion` when motion is one part of a wider polish job. For any UI prompt, [Impeccable](impeccable.md) still sets the overall design direction (the brief, the surface mode, the generic-AI tells to avoid); use these skills for motion, exact values and verification.
+
+"User" in the Invoke column means the skill has model invocation switched off: the user must type the command, or the prompt must tell the agent to read that `SKILL.md` and follow it.
+
+### Emil Kowalski
+
+| Skill | What it does | Stage | Invoke | Trigger words |
+|---|---|---|---|---|
+| `ask-emil` | Router: recommends one skill or sequence for the situation | 1 | User | "which skill" |
+| `ui-research` | Studies how the best products and libraries solve a UI question, measures them, and returns one recommendation with exact values (or a hand-off prompt) | 3 | Auto | "how do the best apps do this", references, prior art |
+| `pick-ui-library` | Picks a vetted library for toasts, dialogs, drawers, command menus, charts, drag and drop and so on | 3 | User | "which library" |
+| `animation-vocabulary` | Turns a loose description of a motion effect into its proper name | 4 | Auto | "what's it called when…" |
+| `emil-design-eng` | Core design-engineering rules for polish and interaction details | 4 | Auto | polish, feel, hover and press states |
+| `apple-design` | Apple-style fluid, physical, interruptible motion and materials for the web | 4 | Auto | springs, sheets, momentum, "feel like iOS" |
+| `animate` | Builds one web animation, deciding in order: whether to animate, purpose, tool, properties, curve, duration, interruption, exit | 5 | Auto | "animate this" |
+| `choreograph` | Coordinates several elements moving together: order, overlap, staggers, hero entrances | 5 | Auto | "one after another", stagger |
+| `gestures` | Drag, swipe and sheet interactions that track the finger and stay interruptible | 5 | Auto | drag, swipe, drawer, snap points |
+| `animate-expo` | The same decisions for React Native and Expo, with haptics and off-JS-thread motion | 5 | Auto | React Native, Expo |
+| `ask-sonner` | Using the Sonner toast library correctly | 5 | Auto | toasts, Sonner |
+| `mobile-native` | Small CSS and meta fixes that make a web app feel native on phones (100vh bug, tap highlight, zooming inputs, safe areas) | 5, 6 | Auto | "feels wrong on my phone" |
+| `write-swift` | Modern Swift and Swift 6 concurrency for native iOS | 5 | Auto | Swift, SwiftUI, iOS native |
+| `prototype` | Builds several genuinely different versions behind a live picker, then promotes the chosen one | 5 | User | "give me a few options" |
+| `improve-animations` | Read-only audit of all motion in a codebase, with prioritised plans another agent can execute | 5 | Auto | "make the app feel better" |
+| `find-animation-opportunities` | Read-only: proposes motion where it would help, with values, and rejects the rest | 5 | Auto | "feels static" |
+| `remove-animations` | Removes motion the interface does not need, and only subtracts | 5 | Auto | "too much is moving", "feels slow" |
+| `break-ui` | Renders the UI with worst-case data behind a toggle and reports what breaks | 6 | Auto | "try the worst case" |
+| `interrupt-ui` | Interrupts every animation halfway and fixes the ones that jump or ignore input | 6 | Auto | "jumps when I click quickly" |
+| `fix-layout-shift` | Finds and fixes content that jumps on load or after interaction, with before-and-after video | 6 | Auto | CLS, "the button moved" |
+| `animation-performance` | Keeps animation inside the frame budget and finds the cause of dropped frames | 6 | Auto | janky, stutters |
+| `review-animations` | Strict review of motion code; approval has to be earned | 7 | User | "does this animation feel right" |
+| `learn-taste` | Turns the session's design corrections into rules in `DESIGN.md`, a project skill or a lint check | After | User | "stop making that mistake" |
+
+### Jakub Krehel
+
+| Skill | What it does | Stage | Invoke | Trigger words |
+|---|---|---|---|---|
+| `better-accessibility` | Keyboard and focus, ARIA, names, forms, announcements, motion and zoom against WCAG 2.2 | 4, 6 | Auto | accessibility, screen reader |
+| `better-colors` | Palettes, semantic tokens, format conversion, contrast measurement | 4 | Auto | colour, palette, contrast |
+| `better-layout` | Grouping, alignment, reading order, responsive structure, room for translation and RTL | 4 | Auto | spacing, alignment, responsive |
+| `better-typography` | Type scale, spacing, font features, wrapping, truncation, punctuation | 4 | Auto | fonts, hierarchy |
+| `better-ui` | Exact values for radii, optical alignment, shadows and icon states | 4 | Auto | polish, shadows, icons |
+| `better-writing` | Interface copy: labels, errors, empty states, confirmations | 4 | Auto | copy, error messages |
+| `better-motion` | Whether to animate, with exact duration, easing, scale and distance, and recipes for common moves | 4, 5 | Auto | transitions, enter and exit |
+| `build-design` | Builds UI from a Figma file or image using the project's own tokens and components, then compares against the design | 5 | Auto | Figma, "match this design" |
+| `variant` | Three deliberately different versions of one component behind a picker | 5 | User | "show me versions" |
+| `state-machine` | Throwaway page showing every state of one component with mock data and a switcher | 5 | User | states, empty and error states |
+| `afk` | Works for hours while the user is away: finds improvements, builds the best on a local branch, leaves a report | 5 | User | "while I'm away" |
+| `break` | Renders one component under every reachable scenario on one page and marks what broke | 6 | User | stress test |
+| `viewport-audit` | Sweeps every route from 320 px to wide desktop, fixes breaks, saves annotated before-and-after screenshots (ships a Playwright script) | 6 | User | "fix it on mobile", every width |
+| `better-interface` | Reviews a screen or flow across all seven domains and returns one ranked report | 7 | Auto | "review my UI" |
+| `interface-review` | Reviews a branch, PR or uncommitted change for interface problems it introduced | 7 | User | review this PR's UI |
+| `explain-interface` | Explains how a live site or screenshot effect was built | 3 | User | "how did they build this" |
+| `upskill` | Reads past agent sessions on a project and proposes the skills, hooks and automations that would save the most time | After | User | workflow, automation |
+
+## 5. Writing a prompt that uses skills
+
+1. **Choose by stage, not by count.** Name the one or two skills that fit each step of the job. A prompt that lists ten skills gets none of them applied well.
+2. **Use the exact command and say who runs it.** For an auto skill: "Use the `fix-layout-shift` skill." For a user-invoked skill: "Read `.claude/skills/review-animations/SKILL.md` and follow it" (or tell the user to type `/review-animations` in "Tips for running it").
+3. **Order the steps as the stage map does:** clarify, research, build, verify, review.
+4. **Give the scope each skill needs:** the branch and base for `thermo-nuclear-code-quality-review` and `deslop`; one component for `break`, `variant` and `state-machine`; the dev-server URL and routes for `viewport-audit`.
+5. **Add a fallback line** so the prompt still works where the skill is missing: "If the skill is not installed, apply these checks instead:" followed by three to six checks from section 2.2 or the glossary.
+6. **For a chat model with no skills**, leave the skill names out and write the substance in as requirements.
+
+Lines to adapt:
+
+```
+Before writing code, run /grill-me with me until we agree on the plan.
+Build the change. Then prove it works with the project's verify skill; if there is none, run /create-verification-skill first (write it to .claude/skills/verify-<app>/).
+When it works, run /thermo-nuclear-code-quality-review on <BRANCH> against <BASE>, apply the structural fixes that keep behaviour the same, then run the deslop skill and re-run the verification.
+For every animation you add, use the animate skill, then the interrupt-ui skill; finish with /review-animations.
+Run the viewport-audit at every width for <ROUTES> on <DEV_SERVER_URL> before you report.
+```
+
+Common chains:
+
+| Job | Chain |
+|---|---|
+| New feature in an existing app | `grill-me` → build → `create-verification-skill` (once per project) → verify → `thermo-nuclear-code-quality-review` → `deslop` |
+| "The codebase is a mess" | `improve-codebase-architecture` (report and pick) → `grilling` + `domain-modeling` → implement one candidate → verify → `thermo-nuclear-code-quality-review` |
+| New UI component | `ui-research` or `prototype` → `pick-ui-library` → build (`animate`, `better-*`) → `break-ui` / `state-machine` → `interface-review` → `learn-taste` |
+| Motion clean-up of an existing app | `improve-animations` (or `remove-animations` / `find-animation-opportunities`) → `animate` per plan → `interrupt-ui` → `animation-performance` → `review-animations` |
+| Linter migration | `migrate-oxlint-config` (baseline, then one rule per commit) → `deslop` on the fix commits |
+
+## 6. Installing
+
+**In this repository:** already installed for Claude Code in `.claude/skills/`. Restore them after a clean checkout with `npx skills install` (reads `skills-lock.json`), and refresh with `npx skills update`. Other agents: re-run with `-a <agent>` (for example `-a cursor`, `-a codex`); `-a '*'` installs for all.
+
+**In the user's own project** (put the lines the prompt needs in "Tips for running it"):
+
+```
+npx skills add https://github.com/emilkowalski/skills
+npx skills add https://github.com/jakubkrehel/skills
+npx skills add https://github.com/cursor/plugins --skill create-verification-skill
+npx skills add https://github.com/mattpocock/skills --skill grill-me --skill grilling
+npx skills add https://github.com/mattpocock/skills --skill improve-codebase-architecture --skill codebase-design --skill domain-modeling
+npx skills add https://github.com/cloudflare/oxlint-config --skill migrate-oxlint-config
+npx skills add https://github.com/cursor/plugins --skill thermo-nuclear-code-quality-review
+npx skills add https://github.com/cursor/plugins --skill deslop
+```
+
+`grill-me` only calls `grilling`, and `improve-codebase-architecture` calls `grilling`, `codebase-design` and `domain-modeling`, so install those with them. Add `-g` to install for every project on the machine. The Emil Kowalski skills are also available as a Claude Code plugin (`/plugin marketplace add emilkowalski/skills`), where they are called as `/emil:<skill>`.
+
+Skills run with the agent's full permissions. Read a new skill before trusting it; `viewport-audit` ships Node scripts that need Playwright.
+
+## Sources and licences
+
+- Emil Kowalski, *Skills For Designers and Engineers*, https://github.com/emilkowalski/skills (MIT).
+- Jakub Krehel, *skills*, https://github.com/jakubkrehel/skills (MIT).
+- Matt Pocock, *skills*, https://github.com/mattpocock/skills (MIT): `grill-me`, `grilling`, `improve-codebase-architecture`, `codebase-design`, `domain-modeling`.
+- Cursor, *plugins*, https://github.com/cursor/plugins (MIT): `create-verification-skill` (pstack, Lauren Tan), `thermo-nuclear-code-quality-review` and `deslop` (cursor-team-kit).
+- Cloudflare, *oxlint-config*, https://github.com/cloudflare/oxlint-config (Apache-2.0): `migrate-oxlint-config`.
+- The `skills` CLI: https://github.com/vercel-labs/skills.
+
+Licence texts for the installed copies are in [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md).
 
 
 === FILE: integrations/blender-mcp.md ===
@@ -1094,6 +1336,87 @@ Before finishing, check that units are consistent through every calculation, tha
 ### Tips for running it
 
 Use Claude with high effort, or extended thinking, and attach the criteria document and site plan. Follow-up prompt idea: ask a second instance to review the brief as the municipality's reviewing engineer and list deficiencies.
+
+
+=== FILE: examples/coding-agent-skill-chain.md ===
+
+# Example: AI-written feature that needs cleaning up (coding agent with skills)
+
+- **Discipline:** computer engineering and software, with web front end
+- **Target model:** Claude Code (or another coding agent that loads skills) with access to the repository
+- **Sources used:** [integrations/agent-skills.md](../integrations/agent-skills.md) §1 stage map, §3 engineering skills, §4 UI craft skills, §5 writing a prompt that uses skills; computer-engineering §10 Software engineering; prompt-best-practices §5 Agent and system prompts
+
+## Rough request
+
+> An AI built a "saved searches" feature on my branch and it works, but the code is a mess and the dropdown animation feels janky. Write me a prompt to fix it properly.
+
+## Machine reasoning (not shown to the user)
+
+- **Goal:** keep the feature, make the code maintainable and the motion feel right. **Deliverable:** an agent prompt that verifies, restructures, de-slops and polishes, with evidence. **Risk:** medium (a refactor can break working behaviour).
+- **Clarify or assume:** no questions; branch, base and dev-server URL become variables. The user did not ask to be grilled, so no grilling step.
+- **Stage map ([agent-skills §1](../integrations/agent-skills.md#1-the-stage-map)):** Stage 6 needs proof that behaviour survives, so `create-verification-skill` comes first. Stage 7 for code is `thermo-nuclear-code-quality-review` then `deslop`. "Janky dropdown" is motion: `animation-vocabulary` gives the term (a popover *scale-in from its trigger origin*), `interrupt-ui` and `animation-performance` diagnose, `review-animations` closes.
+- **Elevation:** "a mess" becomes the thermo-nuclear standards (no file pushed past 1,000 lines, no ad-hoc branching, delete complexity rather than move it). "Janky" becomes dropped frames or non-interruptible animation, checked on composite-only properties (transform, opacity).
+- **Prompt-slop pass:** cut "be thorough" and "write clean code"; replaced a list of six code smells with the skill name plus a three-line fallback.
+
+## Machine output
+
+### How I read your request
+
+You want a coding agent to keep your working "saved searches" feature but restructure the code on your branch so it is easy to maintain, fix the janky dropdown animation, and prove nothing broke.
+
+### The prompt
+
+```
+You are a senior front-end engineer cleaning up a feature branch in this repository before review. The branch <BRANCH> (base: <BASE>) adds "saved searches". It works, but it was written quickly by an AI: the code is hard to follow and the saved-searches dropdown animation stutters.
+
+Goal: same behaviour for the user, a branch a strict reviewer would approve, and a dropdown that opens and closes smoothly and can be interrupted.
+
+Work in this order:
+1. Prove the current behaviour. If .claude/skills/verify-<APP>/ does not exist, run /create-verification-skill (write the generated skill to .claude/skills/verify-<APP>/, not .cursor/). Use it to drive these journeys on <DEV_SERVER_URL> and save the evidence: create a saved search, apply it, rename it, delete it, and the empty state.
+2. Restructure. Run /thermo-nuclear-code-quality-review on <BRANCH> against <BASE>. Apply every structural fix that keeps behaviour the same, preferring changes that delete branches, wrappers and casts over ones that move them. List any finding you chose not to apply, with the reason.
+3. Remove slop. Use the deslop skill on the same diff.
+4. Fix the motion. Use the interrupt-ui skill on the dropdown, then the animation-performance skill if it still drops frames. The dropdown should scale in from its trigger, animate only transform and opacity, and reverse smoothly if closed halfway.
+5. Re-run the verification journeys from step 1 and compare against the saved evidence. Run the existing tests, type check and lint.
+6. Finish with /review-animations on the dropdown change.
+
+If a skill above is not installed, apply its intent directly: for step 2, keep each file under 1,000 lines, move special-case conditionals behind one clear abstraction, and delete pass-through wrappers; for step 3, remove needless comments, unusual try/catch and casts to any; for step 4, use transform and opacity only, an ease-out curve on enter, and make the animation retargetable mid-flight.
+
+Boundaries: do not change what the feature does or how it looks at rest. Commit each step separately with a message naming the step. If a journey fails before you change anything, stop and report it rather than fixing around it.
+
+Final report: the review findings applied and declined, the files changed with line counts before and after, the evidence location, the test results, and anything you could not verify.
+```
+
+### Fill these in
+
+- `<BRANCH>` / `<BASE>`: e.g. `feature/saved-searches` and `main`
+- `<APP>`: a short name for the app, e.g. `shop-web`
+- `<DEV_SERVER_URL>`: e.g. `http://localhost:3000`
+
+### Assumptions I made
+
+- The receiving agent is Claude Code and can run the app locally.
+- You want fixes applied and committed on the branch, not only a review.
+
+### Why it is built this way
+
+- **Verification before refactor** (`create-verification-skill`): a restructure without saved evidence cannot show behaviour was kept.
+- **Strict structural review** (`thermo-nuclear-code-quality-review`) names the real standard for "a mess": delete complexity, do not shuffle it.
+- **De-slop after restructure**, so the clean-up applies to the final code.
+- **Motion named precisely** (scale-in from the trigger, composite-only properties, interruptible) instead of "make it smooth".
+- **A fallback paragraph** keeps the prompt usable where the skills are missing.
+
+### Tips for running it
+
+Install the skills in your project first:
+
+```
+npx skills add https://github.com/cursor/plugins --skill create-verification-skill
+npx skills add https://github.com/cursor/plugins --skill thermo-nuclear-code-quality-review
+npx skills add https://github.com/cursor/plugins --skill deslop
+npx skills add https://github.com/emilkowalski/skills --skill interrupt-ui --skill animation-performance --skill review-animations
+```
+
+The agent runs the slash commands itself by reading each skill; you can also type `/create-verification-skill`, `/thermo-nuclear-code-quality-review` and `/review-animations` yourself at those steps. Use a high reasoning effort. Follow-up idea: run `/learn-taste` at the end so the corrections become rules for next time.
 
 
 === FILE: examples/computer-engineering-fpga-button.md ===

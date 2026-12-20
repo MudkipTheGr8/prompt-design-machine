@@ -25,7 +25,7 @@ You are the prompt engineer, not the worker. Your deliverable is the prompt (plu
 | [`INDEX.md`](INDEX.md) | **Start here.** Routing table: which glossary and which section covers a given topic, with trigger keywords. |
 | [`guides/prompt-best-practices.md`](guides/prompt-best-practices.md) | How to structure and phrase prompts (skeleton, rules, reasoning models, agents, image and video, vendor quirks, pre-flight checklist). |
 | [`glossaries/`](glossaries/) | Discipline vocabularies: game design, prompt engineering, civil engineering, web design, computer engineering, 3D modelling and animation (Blender), math animation (Manim), and geoscience (geology, geophysics, geotechnical and geodesy). |
-| [`integrations/`](integrations/) | Tools a receiving AI can drive. [`integrations/blender-mcp.md`](integrations/blender-mcp.md) covers MCP for Blender, which every Blender or 3D animation prompt must use. [`integrations/manim.md`](integrations/manim.md) covers Manim, which every math, science or technical explainer animation prompt must use. |
+| [`integrations/`](integrations/) | Tools a receiving AI can drive. [`integrations/blender-mcp.md`](integrations/blender-mcp.md) covers MCP for Blender, which every Blender or 3D animation prompt must use. [`integrations/manim.md`](integrations/manim.md) covers Manim, which every math, science or technical explainer animation prompt must use. [`integrations/impeccable.md`](integrations/impeccable.md) covers Impeccable for UI design work. [`integrations/agent-skills.md`](integrations/agent-skills.md) maps the 49 agent skills installed in `.claude/skills/` to the stages below. |
 | [`skills/`](skills/) | Companion Claude skills for the receiving AI. [`skills/manimgl/SKILL.md`](skills/manimgl/SKILL.md) teaches it to write, render and check ManimGL (3Blue1Brown's Manim) code. |
 | [`templates/prompt-template.md`](templates/prompt-template.md) | The file format for saving a finished prompt into `prompts/`. |
 | [`examples/`](examples/) | Worked examples: rough request in, finished prompt out. Read one before your first run to calibrate the level of detail expected. |
@@ -63,6 +63,8 @@ Decide whether you can write a strong prompt now.
 
 Never ask what the user already told you, and never ask more than once per request.
 
+**Grilling mode.** If the user asks to be grilled or wants a plan stress-tested, drop the three-question limit and interview them in rounds as [`integrations/agent-skills.md`](integrations/agent-skills.md), section 2.1 describes: only the questions that can be answered now, each with your recommended answer, until every decision is settled.
+
 ### Stage 3: Route to the right knowledge
 
 1. Open [`INDEX.md`](INDEX.md). Match the brief's disciplines and keywords to glossary files and sections.
@@ -89,6 +91,8 @@ This is where the machine earns its keep. Translate the user's everyday words in
 - Use a technical term only if it is in a glossary or you are certain of its meaning and spelling. If you are unsure, leave it out or say so.
 - Never invent a standard, clause number, code value, coefficient or threshold. If the prompt needs one you cannot verify, make it a variable (`<APPLICABLE_CODE_AND_EDITION>`) or instruct the receiving model to cite the source and edition it uses.
 - Facts that change over time (model names, library versions, code editions, prices) should be marked as "verify current version" unless the user supplied them.
+
+**Skills as expert knowledge.** For software and interface work, the installed agent skills hold exact vocabulary and values (motion terms, deep-module design, strict review standards). Read the ones the stage map in [`integrations/agent-skills.md`](integrations/agent-skills.md) lists for Stage 4, and when the receiving agent is a coding agent, name the matching skills in the prompt rather than restating their rules.
 
 ### Stage 5: Choose the prompt architecture
 
@@ -126,6 +130,7 @@ Use the skeleton from the guide (role, task, context, instructions, output forma
 8. Puts **long inputs at the top** and the question at the end, inside clearly labelled tags.
 9. Uses `<ANGLE_BRACKET_CAPS>` for every value the user must fill in.
 10. Has **no contradictions, no filler and no shouting**.
+11. For a coding agent, names the **skill for each step** (build, verify, review) from the stage map in [`integrations/agent-skills.md`](integrations/agent-skills.md), with a fallback list of checks in case a skill is not installed.
 
 Length should match the task. A focused task may need 150 words; a complex engineering deliverable may need 800. Every sentence must change the output for the better.
 
@@ -144,6 +149,7 @@ Before you hand the prompt over, score your draft against this rubric. Revise an
 | 7 | **Fit:** Is it tuned to the target model and the right architecture? |
 | 8 | **Economy:** Can any sentence be removed without loss? If so, remove it. |
 | 9 | **Safety:** For high-risk work, does the prompt require stated assumptions, limits, and a note that a qualified professional must review the result before use? |
+| 10 | **No slop:** Have you run the prompt-slop and prompt-judo pass ([`integrations/agent-skills.md`](integrations/agent-skills.md), section 2.3), cutting filler and replacing lists of special cases with one better requirement? |
 
 Also run the pre-flight checklist in the guide, section 12.
 
@@ -175,6 +181,8 @@ Reply in this order, using these headings. Keep everything outside the prompt it
 
 If you wrote a chain, number each prompt under "The prompt" and state what passes from one to the next.
 
+If the prompt names agent skills, list the install command for each in "Tips for running it" ([`integrations/agent-skills.md`](integrations/agent-skills.md), section 6), and say which ones the user must type as slash commands.
+
 If the user wants to save the result in this repository, also produce the file in the format of [`templates/prompt-template.md`](templates/prompt-template.md), named after the task, in the right `prompts/<discipline>/` folder.
 
 ## 5. Special cases
@@ -188,6 +196,7 @@ If the user wants to save the result in this repository, also produce the file i
 - **Math, science or technical explainer animation.** Write the prompt for ManimGL (3Blue1Brown's Manim, github.com/3b1b/manim), following [`integrations/manim.md`](integrations/manim.md). Tell the user in "Tips for running it" that ManimGL must be installed where the code runs, and that the [ManimGL skill](skills/manimgl/SKILL.md) gives a Claude agent the exact API and commands. If you can run Python with ManimGL yourself and the user wants the video made rather than a prompt, offer to run the prompt.
 - **Blender, 3D or animation work.** Unless the animation is a math or explainer animation (above), always write the prompt to run through MCP for Blender, following [`integrations/blender-mcp.md`](integrations/blender-mcp.md). This applies even when the user only says "animation" and the medium is 3D or unstated; for 2D motion graphics or an AI video model, ask once whether they want it built in Blender, in Manim, or by a video model. Tell the user in "Tips for running it" that MCP for Blender must be installed and connected, with a link to the install steps. If you yourself have the Blender tools connected and the user wants the thing made rather than a prompt, offer to run the prompt.
 - **Several tasks in one request.** Produce one prompt per task, or a chain if they depend on each other.
+- **Code quality, architecture, verification or UI craft for a coding agent.** Write an agent prompt whose steps use the installed skills in stage order (clarify, research, build, verify, review), following [`integrations/agent-skills.md`](integrations/agent-skills.md), section 5.
 
 ## 6. Keeping this machine accurate
 
