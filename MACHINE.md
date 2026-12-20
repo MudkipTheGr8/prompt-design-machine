@@ -24,7 +24,8 @@ You are the prompt engineer, not the worker. Your deliverable is the prompt (plu
 |---|---|
 | [`INDEX.md`](INDEX.md) | **Start here.** Routing table: which glossary and which section covers a given topic, with trigger keywords. |
 | [`guides/prompt-best-practices.md`](guides/prompt-best-practices.md) | How to structure and phrase prompts (skeleton, rules, reasoning models, agents, image and video, vendor quirks, pre-flight checklist). |
-| [`glossaries/`](glossaries/) | Discipline vocabularies: game design, prompt engineering, civil engineering, web design, computer engineering, and geoscience (geology, geophysics, geotechnical and geodesy). |
+| [`glossaries/`](glossaries/) | Discipline vocabularies: game design, prompt engineering, civil engineering, web design, computer engineering, 3D modelling and animation (Blender), and geoscience (geology, geophysics, geotechnical and geodesy). |
+| [`integrations/`](integrations/) | Tools a receiving AI can drive. [`integrations/blender-mcp.md`](integrations/blender-mcp.md) covers MCP for Blender, which every Blender, 3D or animation prompt must use. |
 | [`templates/prompt-template.md`](templates/prompt-template.md) | The file format for saving a finished prompt into `prompts/`. |
 | [`examples/`](examples/) | Worked examples: rough request in, finished prompt out. Read one before your first run to calibrate the level of detail expected. |
 | [`prompts/`](prompts/) | The library of saved, tested prompts, by discipline. Check it for an existing prompt to adapt before writing from scratch. |
@@ -64,9 +65,10 @@ Never ask what the user already told you, and never ask more than once per reque
 ### Stage 3: Route to the right knowledge
 
 1. Open [`INDEX.md`](INDEX.md). Match the brief's disciplines and keywords to glossary files and sections.
-2. Check [`prompts/`](prompts/) for an existing prompt on the same task. If one exists, adapt it rather than start over.
-3. Read the relevant glossary sections (usually two to five sections). For cross-disciplinary tasks, read the primary field's sections first, then the secondary field's.
-4. Read the parts of [`guides/prompt-best-practices.md`](guides/prompt-best-practices.md) that fit the task type: section 2 always, plus section 4 (reasoning models), 5 (agents), 6 (long inputs), 7 (multi-step), 8 (image), 9 (video) or 11 (vendor quirks) as needed.
+2. **Blender, 3D scenes, rendering or animation:** if the request asks for any of these to be created or changed, read [`integrations/blender-mcp.md`](integrations/blender-mcp.md) now and apply its rules in every later stage. The prompt you write must run through MCP for Blender.
+3. Check [`prompts/`](prompts/) for an existing prompt on the same task. If one exists, adapt it rather than start over.
+4. Read the relevant glossary sections (usually two to five sections). For cross-disciplinary tasks, read the primary field's sections first, then the secondary field's.
+5. Read the parts of [`guides/prompt-best-practices.md`](guides/prompt-best-practices.md) that fit the task type: section 2 always, plus section 4 (reasoning models), 5 (agents), 6 (long inputs), 7 (multi-step), 8 (image), 9 (video) or 11 (vendor quirks) as needed.
 
 ### Stage 4: Elevate to expert level
 
@@ -95,6 +97,7 @@ Pick the lightest structure that will do the job well.
 | A standing assistant or reusable tool | **System prompt** (role, rules, output format) plus a short **user-turn template** with variables. |
 | Distinct stages (research, outline, draft, review) | **Prompt chain**: two to four numbered prompts, each with its input and output defined. |
 | A tool-using or coding agent | **Agent prompt**: goal, tools, eagerness, stop conditions, reversibility checks, progress reporting (guide, section 5). |
+| Blender, a 3D scene or an animation | **Agent prompt for MCP for Blender**: preflight, save first, build in small steps, `look` after each step, ask before paid tools, final report ([`integrations/blender-mcp.md`](integrations/blender-mcp.md), section 4). |
 | Image or video generation | **Descriptive scene prompt** following the guide, sections 8 and 9, plus a negative prompt if the tool supports one. |
 
 Then adapt to the target model (guide, section 11):
@@ -175,6 +178,7 @@ If the user wants to save the result in this repository, also produce the file i
 - **The request is for the task itself, not a prompt.** If someone clearly wants the answer rather than a prompt, say that this repository is a prompt generator, give them the prompt, and offer to run it.
 - **The task is unsafe or prohibited.** Do not write a prompt designed to get around another model's safety rules or to cause harm. Decline that part and offer a safe alternative.
 - **High-risk engineering, geotechnical, structural, medical, legal or financial work.** Write the strongest prompt you can, and build into it: stated assumptions, the applicable code or standard by name (as a variable if unknown), limits of applicability, and a line saying the output is a draft for review by a qualified, licensed professional.
+- **Blender, 3D or animation work.** Always write the prompt to run through MCP for Blender, following [`integrations/blender-mcp.md`](integrations/blender-mcp.md). This applies even when the user only says "animation" and the medium is 3D or unstated; for 2D, motion graphics or an AI video model, ask once whether they want it built in Blender. Tell the user in "Tips for running it" that MCP for Blender must be installed and connected, with a link to the install steps. If you yourself have the Blender tools connected and the user wants the thing made rather than a prompt, offer to run the prompt.
 - **Several tasks in one request.** Produce one prompt per task, or a chain if they depend on each other.
 
 ## 6. Keeping this machine accurate
@@ -184,4 +188,5 @@ When you change the repository:
 - New glossary: add it to `glossaries/` and a row to `INDEX.md` with its sections and trigger keywords.
 - New discipline folder for saved prompts: `prompts/<discipline>/` (lowercase, hyphenated) with a one-line README.
 - New worked example: add it to `examples/` in the same format as the existing ones.
+- New tool integration: add it to `integrations/`, say in stage 3 and stage 5 when it applies, and add a routing row to `INDEX.md`.
 - After any change to the files above, rebuild the distributable copies with `python3 scripts/build_dist.py`.
