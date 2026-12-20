@@ -99,7 +99,7 @@ Notes:
 
 ## 4. The UI craft skills
 
-Two collections, installed in full. Emil Kowalski's (`emilkowalski/skills`) goes deep on motion and interaction feel. Jakub Krehel's (`jakubkrehel/skills`) covers the whole interface in domains (accessibility, layout, writing, typography, colour, UI polish, motion), with workbench and review tools around them. They overlap on motion: use `animate` and its companions for a motion build, `better-motion` when motion is one part of a wider polish job. If the receiving agent also has Impeccable (a separate frontend design skill), let Impeccable set the overall design direction and use these for detail and verification.
+Two collections, installed in full. Emil Kowalski's (`emilkowalski/skills`) goes deep on motion and interaction feel. Jakub Krehel's (`jakubkrehel/skills`) covers the whole interface in domains (accessibility, layout, writing, typography, colour, UI polish, motion), with workbench and review tools around them. They overlap on motion: use `animate` and its companions for a motion build, `better-motion` when motion is one part of a wider polish job. For any UI prompt, [Impeccable](impeccable.md) still sets the overall design direction (the brief, the surface mode, the generic-AI tells to avoid); use these skills for motion, exact values and verification.
 
 "User" in the Invoke column means the skill has model invocation switched off: the user must type the command, or the prompt must tell the agent to read that `SKILL.md` and follow it.
 

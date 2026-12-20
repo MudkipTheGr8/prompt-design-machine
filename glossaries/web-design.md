@@ -758,6 +758,7 @@ Tips for turning this vocabulary into strong prompts for web tasks:
 - **State the audience and user goal.** Personas, jobs to be done, and the primary call to action.
 - **Request deliverable formats.** Wireframe description, annotated spec, semantic HTML, component code, test plan, or an audit report with severity ratings.
 - **Ask for verification.** For example "run axe and Lighthouse and report failures," or "list which heuristics each issue violates."
+- **For visual and UX design work, use the design-quality guide.** [`guides/design-quality.md`](../guides/design-quality.md) has a design-brief template, the generic-AI defaults to forbid, the craft-floor checks and a scored review method; [`integrations/impeccable.md`](../integrations/impeccable.md) maps everyday requests to Impeccable commands.
 
 ---
 
