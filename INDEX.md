@@ -18,7 +18,8 @@ Use this file to find the right glossary section fast. Match the user's words (l
 | Manim, math animation, explainer video, animate an equation, graph or proof, visual proof, "3Blue1Brown style", algorithm visualisation, 2D motion graphics from shapes and text | [integrations/manim.md](integrations/manim.md) (**always**) and [manim-math-animation.md](glossaries/manim-math-animation.md) | the field being explained (e.g. computer-engineering for algorithms); prompt-best-practices §5 (agents) |
 | a prompt for a coding agent; refactor, clean up, "AI slop", code review, architecture, tests, "prove it works", linter migration, Oxlint; web or app UI animation, transitions, gestures, polish, "make it feel better", worst-case data, layout shift, every screen size; "grill me", stress-test my plan | [integrations/agent-skills.md](integrations/agent-skills.md) (stage map) | computer-engineering §10; web-design §3 to §7, §12, §13 |
 | writing, improving or testing a prompt; agents; RAG; evals; image or video generation | [prompt-engineering.md](glossaries/prompt-engineering.md) | [prompt-best-practices.md](guides/prompt-best-practices.md) |
-| investing, stocks, ETFs, economics, Wealthsimple, TFSA, trading or portfolio bots | [prompts/finance/research-investing-wealthsimple-tfsa.md](prompts/finance/research-investing-wealthsimple-tfsa.md) (research prompt; no finance glossary yet) | computer-engineering for bot code; its starting facts are dated, so re-check them |
+| investing, stocks, ETFs, bonds, economics, interest rates, inflation, portfolio, backtest | [economics-and-investing.md](glossaries/economics-and-investing.md) | [investing-bot-design.md](guides/investing-bot-design.md) for strategies and testing |
+| Wealthsimple, TFSA, a trading or portfolio bot, automated investing, broker API | [integrations/wealthsimple-tfsa.md](integrations/wealthsimple-tfsa.md) (**always**) and [investing-bot-design.md](guides/investing-bot-design.md) | economics-and-investing §4, §11; computer-engineering for the code. To refresh the research, run [this prompt](prompts/finance/research-investing-wealthsimple-tfsa.md) |
 | anything else | [prompt-best-practices.md](guides/prompt-best-practices.md) and your own knowledge | Flag that no glossary covers the field |
 
 **Always read** [guides/prompt-best-practices.md](guides/prompt-best-practices.md) section 2 (the skeleton) and section 12 (pre-flight checklist).
@@ -174,6 +175,15 @@ Any request for a math, science or technical explainer animation must also follo
 | [3. Mobjects and layout](glossaries/manim-math-animation.md#3-mobjects-and-layout) · [4. Tex, text and numbers](glossaries/manim-math-animation.md#4-tex-text-and-numbers) | Shapes, groups, placement, colours, Tex, t2c, substring indexing, live numbers |
 | [5. Animations and timing](glossaries/manim-math-animation.md#5-animations-and-timing) · [6. Graphs, plots and coordinate systems](glossaries/manim-math-animation.md#6-graphs-plots-and-coordinate-systems) | Transforms, TransformMatchingStrings, easing, ValueTracker, updaters, Axes, plots, Riemann sums, plane transformations |
 | [7. Camera and 3D](glossaries/manim-math-animation.md#7-camera-and-3d) · [8. Explainer craft and pedagogy](glossaries/manim-math-animation.md#8-explainer-craft-and-pedagogy) | self.frame zooms, reorient, 3D surfaces, storyboards, colour coding, pacing |
+
+### Economics and investing: [glossaries/economics-and-investing.md](glossaries/economics-and-investing.md)
+
+| Section | Use for |
+|---|---|
+| [1. Macroeconomics](glossaries/economics-and-investing.md#1-macroeconomics) · [2. Central banks, rates and currency](glossaries/economics-and-investing.md#2-central-banks-rates-and-currency) · [3. Indicators](glossaries/economics-and-investing.md#3-indicators-source-schedule-and-predictive-value) | GDP, CPI, policy rates, yield curve, 2027 release dates, what predicts returns |
+| [4. Market structure and orders](glossaries/economics-and-investing.md#4-market-structure-and-orders) · [5. Investments](glossaries/economics-and-investing.md#5-investments) · [6. Company analysis and valuation](glossaries/economics-and-investing.md#6-company-analysis-and-valuation) | Order types, spreads, ETFs, bonds, GICs, ratios, filings |
+| [7. Portfolio construction](glossaries/economics-and-investing.md#7-portfolio-construction) · [8. Return and risk measures](glossaries/economics-and-investing.md#8-return-and-risk-measures) · [9. Evidence on common strategies](glossaries/economics-and-investing.md#9-evidence-on-common-strategies) | Allocation, rebalancing, CAGR, drawdown, Sharpe, index versus active |
+| [10. Investor behaviour](glossaries/economics-and-investing.md#10-investor-behaviour) · [11. Backtesting and investing bots](glossaries/economics-and-investing.md#11-backtesting-and-investing-bots) · [12. Terms beginners often misuse](glossaries/economics-and-investing.md#12-terms-beginners-often-misuse) | Biases, look-ahead and survivorship bias, data feeds, guardrails |
 
 ### Prompt engineering: [glossaries/prompt-engineering.md](glossaries/prompt-engineering.md)
 

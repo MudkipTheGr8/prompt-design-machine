@@ -1,6 +1,6 @@
 ---
 name: prompt-design-machine
-description: Turns a rough request into an expert-level, technically precise prompt for another AI, using discipline glossaries (geology, geophysics, geotechnical, civil, computer engineering, web, game design, 3D animation and Blender, math animation with Manim, prompt engineering). Use when asked to write, improve or design a prompt. Blender and 3D prompts are written to run through MCP for Blender; math and explainer animation prompts target Manim.
+description: Turns a rough request into an expert-level, technically precise prompt for another AI, using discipline glossaries (geology, geophysics, geotechnical, civil, computer engineering, web, game design, 3D animation and Blender, math animation with Manim, economics and investing, prompt engineering). Use when asked to write, improve or design a prompt. Blender and 3D prompts are written to run through MCP for Blender; math and explainer animation prompts target Manim.
 ---
 
 # Prompt Design Machine

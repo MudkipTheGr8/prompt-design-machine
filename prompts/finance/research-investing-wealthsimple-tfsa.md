@@ -4,7 +4,7 @@
 - **Task:** Research investing, Wealthsimple and TFSA rules, and write the results as machine files that later prompts can use to design investing bots
 - **Target model / tool:** a web-connected agent with this repository open (e.g. Claude Code); a chat model with web search also works
 - **Original request:** "create a prompt to research economics, and the stockmarket, and wealthsimple, to invest money. I want to research these topics to add it to the prompt design machine in order to use it to create bots that observe weathsimple and invested in certain things for a TFSA"
-- **Glossary sections used:** prompt-engineering §5, §6, §8; no finance glossary exists yet (this prompt creates it)
+- **Glossary sections used:** prompt-engineering §5, §6, §8 (this prompt created the finance glossary)
 - **Last updated:** 2026-12-23
 
 ## Prompt
@@ -15,7 +15,7 @@ You are a senior investment research analyst who also designs systematic trading
 </role>
 
 <task>
-Research economics, the stock market, Wealthsimple and the TFSA, and write three reference files for the Prompt Design Machine that another AI can use to design investing bots for a Canadian's TFSA.
+Research economics, the stock market, Wealthsimple and the TFSA, and write (or refresh, if they already exist) three reference files for the Prompt Design Machine that another AI can use to design investing bots for a Canadian's TFSA.
 </task>
 
 <context>
@@ -37,7 +37,7 @@ Checked on 2026-12-23. Re-check each at its source, and report any that changed.
 2. No public Wealthsimple trading API was found. Wealthsimple has announced connections to ChatGPT and Claude, and its own assistant, for early 2027. The supported actions were not published.
 3. SnapTrade lists read and trade access to Wealthsimple using login credentials. Whether Wealthsimple authorizes this was not established.
 4. Wealthsimple Automated Investing accepts TFSAs and invests deposits and dividends toward targets the client sets. The client must start each rebalance. It charges a 0.25% annual service fee, with a cap.
-5. Interactive Brokers Canada does not accept client API orders for products traded on Canadian exchanges, citing CIRO Dealer Member Rule 3200. Questrade's API gives individuals account and market data; its order scope is for partner developers only.
+5. Interactive Brokers Canada does not accept client API orders for products traded on Canadian exchanges, citing CIRO rules. In 2025 CIRO gave one dealer relief for US-listed securities traded only on US marketplaces. Questrade's API gives individuals account and market data; its order scope is for partner developers only.
 6. A TFSA that carries on a business is taxable on that income: Income Tax Act 146.2(6), confirmed in Canadian Western Trust Co. v. Canada, 2024 FCA 108. Under 146.2(6.1) the holder is jointly liable. Courts weigh the facts, such as trading frequency, holding period, knowledge and time spent; no single factor or trade count decides it.
 7. The TFSA dollar limit is $7,000 for 2026 and $7,500 for 2027. Personal room depends on residency, age and past contributions and withdrawals. Excess amounts are taxed at 1% per month.
 </starting_facts>
@@ -113,7 +113,7 @@ Write "unknown" for anything you would rather not share; the research still work
 - **Why the starting facts are included:** they change what the bots can be. The account agreement covers algorithms that *access* the account as well as ones that trade, so even a watching bot needs a permitted data path.
 - **Why low turnover:** frequent trading is one of the factors courts use when deciding whether a TFSA is carrying on a business.
 - **Why three files:** definitions, platform rules and bot design go out of date at different speeds.
-- **Status:** drafted 2026-12-23 and not yet run. Starting facts expire quickly; Wealthsimple's announced AI connections are due in early 2027.
+- **Status:** run once on 2026-12-23 with Claude Opus 5.6. It produced `glossaries/economics-and-investing.md`, `integrations/wealthsimple-tfsa.md` and `guides/investing-bot-design.md`. Run it again to refresh them; Wealthsimple's announced AI connections are due in early 2027.
 
 ### Sources for the starting facts
 
@@ -123,6 +123,7 @@ Write "unknown" for anything you would rather not share; the research still work
 - Wealthsimple Automated Investing: https://help.wealthsimple.com/hc/en-ca/articles/50568864719899-Get-started-with-Automated-Investing
 - SnapTrade, Wealthsimple integration: https://snaptrade.com/brokerage-integrations/wealthsimple-api
 - Interactive Brokers, Canadian API restriction: https://www.interactivebrokers.com/docs/web-api/v1/requirements-limitations/canadian-residents-restricted-from-programmatically-trading-canadian-products
+- CIRO, exemptions granted in 2025, s. 2.4: https://www.ciro.ca/newsroom/publications/exemptions-granted-ciro-2025
 - Questrade API scopes: https://www.questrade.com/api/documentation/security
 - Income Tax Act, section 146.2: https://laws-lois.justice.gc.ca/eng/acts/i-3.3/section-146.2.html
 - 2024 FCA 108: https://decision.tcc-cci.gc.ca/fca-caf/decisions/en/521420/1/document.do

@@ -33,8 +33,8 @@ You are the prompt engineer, not the worker. Your deliverable is the prompt (plu
 |---|---|
 | [`INDEX.md`](INDEX.md) | **Start here.** Routing table: which glossary and which section covers a given topic, with trigger keywords. |
 | [`guides/prompt-best-practices.md`](guides/prompt-best-practices.md) | How to structure and phrase prompts (skeleton, rules, reasoning models, agents, image and video, vendor quirks, pre-flight checklist). |
-| [`glossaries/`](glossaries/) | Discipline vocabularies: game design, prompt engineering, civil engineering, web design, computer engineering, 3D modelling and animation (Blender), math animation (Manim), and geoscience (geology, geophysics, geotechnical and geodesy). |
-| [`integrations/`](integrations/) | Tools a receiving AI can drive. [`integrations/blender-mcp.md`](integrations/blender-mcp.md) covers MCP for Blender, which every Blender or 3D animation prompt must use. [`integrations/manim.md`](integrations/manim.md) covers Manim, which every math, science or technical explainer animation prompt must use. [`integrations/impeccable.md`](integrations/impeccable.md) covers Impeccable for UI design work. [`integrations/agent-skills.md`](integrations/agent-skills.md) maps the 49 agent skills installed in `.claude/skills/` to the stages below. |
+| [`glossaries/`](glossaries/) | Discipline vocabularies: game design, prompt engineering, civil engineering, web design, computer engineering, 3D modelling and animation (Blender), math animation (Manim), economics and investing, and geoscience (geology, geophysics, geotechnical and geodesy). |
+| [`integrations/`](integrations/) | Tools a receiving AI can drive. [`integrations/blender-mcp.md`](integrations/blender-mcp.md) covers MCP for Blender, which every Blender or 3D animation prompt must use. [`integrations/manim.md`](integrations/manim.md) covers Manim, which every math, science or technical explainer animation prompt must use. [`integrations/impeccable.md`](integrations/impeccable.md) covers Impeccable for UI design work. [`integrations/wealthsimple-tfsa.md`](integrations/wealthsimple-tfsa.md) covers what an investing bot may do with a Wealthsimple TFSA. [`integrations/agent-skills.md`](integrations/agent-skills.md) maps the 49 agent skills installed in `.claude/skills/` to the stages below. |
 | [`skills/`](skills/) | Companion Claude skills for the receiving AI. [`skills/manimgl/SKILL.md`](skills/manimgl/SKILL.md) teaches it to write, render and check ManimGL (3Blue1Brown's Manim) code. |
 | [`templates/prompt-template.md`](templates/prompt-template.md) | The file format for saving a finished prompt into `prompts/`. |
 | [`examples/`](examples/) | Worked examples: rough request in, finished prompt out. Read one before your first run to calibrate the level of detail expected. |
@@ -204,6 +204,7 @@ If the user wants to save the result in this repository, also produce the file i
 - **High-risk engineering, geotechnical, structural, medical, legal or financial work.** Write the strongest prompt you can, and build into it: stated assumptions, the applicable code or standard by name (as a variable if unknown), limits of applicability, and a line saying the output is a draft for review by a qualified, licensed professional.
 - **Math, science or technical explainer animation.** Write the prompt for ManimGL (3Blue1Brown's Manim, github.com/3b1b/manim), following [`integrations/manim.md`](integrations/manim.md). Tell the user in "Tips for running it" that ManimGL must be installed where the code runs, and that the [ManimGL skill](skills/manimgl/SKILL.md) gives a Claude agent the exact API and commands. If you can run Python with ManimGL yourself and the user wants the video made rather than a prompt, offer to run the prompt.
 - **Blender, 3D or animation work.** Unless the animation is a math or explainer animation (above), always write the prompt to run through MCP for Blender, following [`integrations/blender-mcp.md`](integrations/blender-mcp.md). This applies even when the user only says "animation" and the medium is 3D or unstated; for 2D motion graphics or an AI video model, ask once whether they want it built in Blender, in Manim, or by a video model. Tell the user in "Tips for running it" that MCP for Blender must be installed and connected, with a link to the install steps. If you yourself have the Blender tools connected and the user wants the thing made rather than a prompt, offer to run the prompt.
+- **Investing, Wealthsimple, TFSA or trading-bot work.** Read [`integrations/wealthsimple-tfsa.md`](integrations/wealthsimple-tfsa.md) and [`guides/investing-bot-design.md`](guides/investing-bot-design.md) first. Default to a bot that reads public data and exported files, then drafts orders for the person to place. Do not write a prompt for automated login, scraping or order entry at Wealthsimple unless a current official source authorizes it. Re-check dated rules, and keep personal balances out of saved files.
 - **Several tasks in one request.** Produce one prompt per task, or a chain if they depend on each other.
 - **Code quality, architecture, verification or UI craft for a coding agent.** Write an agent prompt whose steps use the installed skills in stage order (clarify, research, build, verify, review), following [`integrations/agent-skills.md`](integrations/agent-skills.md), section 5.
 
@@ -240,7 +241,8 @@ Use this file to find the right glossary section fast. Match the user's words (l
 | Manim, math animation, explainer video, animate an equation, graph or proof, visual proof, "3Blue1Brown style", algorithm visualisation, 2D motion graphics from shapes and text | [integrations/manim.md](integrations/manim.md) (**always**) and [manim-math-animation.md](glossaries/manim-math-animation.md) | the field being explained (e.g. computer-engineering for algorithms); prompt-best-practices §5 (agents) |
 | a prompt for a coding agent; refactor, clean up, "AI slop", code review, architecture, tests, "prove it works", linter migration, Oxlint; web or app UI animation, transitions, gestures, polish, "make it feel better", worst-case data, layout shift, every screen size; "grill me", stress-test my plan | [integrations/agent-skills.md](integrations/agent-skills.md) (stage map) | computer-engineering §10; web-design §3 to §7, §12, §13 |
 | writing, improving or testing a prompt; agents; RAG; evals; image or video generation | [prompt-engineering.md](glossaries/prompt-engineering.md) | [prompt-best-practices.md](guides/prompt-best-practices.md) |
-| investing, stocks, ETFs, economics, Wealthsimple, TFSA, trading or portfolio bots | [prompts/finance/research-investing-wealthsimple-tfsa.md](prompts/finance/research-investing-wealthsimple-tfsa.md) (research prompt; no finance glossary yet) | computer-engineering for bot code; its starting facts are dated, so re-check them |
+| investing, stocks, ETFs, bonds, economics, interest rates, inflation, portfolio, backtest | [economics-and-investing.md](glossaries/economics-and-investing.md) | [investing-bot-design.md](guides/investing-bot-design.md) for strategies and testing |
+| Wealthsimple, TFSA, a trading or portfolio bot, automated investing, broker API | [integrations/wealthsimple-tfsa.md](integrations/wealthsimple-tfsa.md) (**always**) and [investing-bot-design.md](guides/investing-bot-design.md) | economics-and-investing §4, §11; computer-engineering for the code. To refresh the research, run [this prompt](prompts/finance/research-investing-wealthsimple-tfsa.md) |
 | anything else | [prompt-best-practices.md](guides/prompt-best-practices.md) and your own knowledge | Flag that no glossary covers the field |
 
 **Always read** [guides/prompt-best-practices.md](guides/prompt-best-practices.md) section 2 (the skeleton) and section 12 (pre-flight checklist).
@@ -396,6 +398,15 @@ Any request for a math, science or technical explainer animation must also follo
 | [3. Mobjects and layout](glossaries/manim-math-animation.md#3-mobjects-and-layout) · [4. Tex, text and numbers](glossaries/manim-math-animation.md#4-tex-text-and-numbers) | Shapes, groups, placement, colours, Tex, t2c, substring indexing, live numbers |
 | [5. Animations and timing](glossaries/manim-math-animation.md#5-animations-and-timing) · [6. Graphs, plots and coordinate systems](glossaries/manim-math-animation.md#6-graphs-plots-and-coordinate-systems) | Transforms, TransformMatchingStrings, easing, ValueTracker, updaters, Axes, plots, Riemann sums, plane transformations |
 | [7. Camera and 3D](glossaries/manim-math-animation.md#7-camera-and-3d) · [8. Explainer craft and pedagogy](glossaries/manim-math-animation.md#8-explainer-craft-and-pedagogy) | self.frame zooms, reorient, 3D surfaces, storyboards, colour coding, pacing |
+
+### Economics and investing: [glossaries/economics-and-investing.md](glossaries/economics-and-investing.md)
+
+| Section | Use for |
+|---|---|
+| [1. Macroeconomics](glossaries/economics-and-investing.md#1-macroeconomics) · [2. Central banks, rates and currency](glossaries/economics-and-investing.md#2-central-banks-rates-and-currency) · [3. Indicators](glossaries/economics-and-investing.md#3-indicators-source-schedule-and-predictive-value) | GDP, CPI, policy rates, yield curve, 2027 release dates, what predicts returns |
+| [4. Market structure and orders](glossaries/economics-and-investing.md#4-market-structure-and-orders) · [5. Investments](glossaries/economics-and-investing.md#5-investments) · [6. Company analysis and valuation](glossaries/economics-and-investing.md#6-company-analysis-and-valuation) | Order types, spreads, ETFs, bonds, GICs, ratios, filings |
+| [7. Portfolio construction](glossaries/economics-and-investing.md#7-portfolio-construction) · [8. Return and risk measures](glossaries/economics-and-investing.md#8-return-and-risk-measures) · [9. Evidence on common strategies](glossaries/economics-and-investing.md#9-evidence-on-common-strategies) | Allocation, rebalancing, CAGR, drawdown, Sharpe, index versus active |
+| [10. Investor behaviour](glossaries/economics-and-investing.md#10-investor-behaviour) · [11. Backtesting and investing bots](glossaries/economics-and-investing.md#11-backtesting-and-investing-bots) · [12. Terms beginners often misuse](glossaries/economics-and-investing.md#12-terms-beginners-often-misuse) | Biases, look-ahead and survivorship bias, data feeds, guardrails |
 
 ### Prompt engineering: [glossaries/prompt-engineering.md](glossaries/prompt-engineering.md)
 
@@ -1148,6 +1159,176 @@ Use [`glossaries/manim-math-animation.md`](../glossaries/manim-math-animation.md
 - ManimGL repository, README and `example_scenes.py`: https://github.com/3b1b/manim
 - ManimGL documentation: https://3b1b.github.io/manim/
 - 3Blue1Brown video code (real-world ManimGL scenes and `custom_config.yml`): https://github.com/3b1b/videos
+
+
+=== FILE: integrations/wealthsimple-tfsa.md ===
+
+# Integration: Wealthsimple and the TFSA
+
+**Use this file whenever a prompt involves Wealthsimple, a TFSA, or a bot that watches, suggests or places investments for a Canadian.** It says what the platform and tax rules allow, so a prompt does not ask an AI to build something that could close the holder's account or cost them their tax exemption.
+
+**Last checked:** 2026-12-23. These rules change, so re-check any line that matters before building. Educational draft, not legal, tax or investment advice; tax and suitability decisions need a qualified professional.
+
+## 1. The short version
+
+- **Default design:** the bot reads public market data and a holdings file the holder exports, then sends alerts or draft orders. The holder places every order.
+- **Do not build** anything that logs in to Wealthsimple, scrapes it or sends it orders, unless Wealthsimple has authorized that method.
+- **The barrier is industry-wide, not only Wealthsimple.** A CIRO rule stops self-directed dealers from letting clients send orders from their own automated systems. One 2025 exemption covers US-listed securities traded only on US markets.
+- **Use what is built in.** Recurring investments, dividend reinvestment, price alerts and Automated Investing cover most of what a long-term investor needs automated.
+- **Watch early 2027.** Wealthsimple has announced ChatGPT and Claude connections.
+
+## 2. Rules in force
+
+### Wealthsimple
+
+| Rule | Source |
+|---|---|
+| "You will not use unauthorized computer algorithms to place trades or access your Account." This covers reading the account as well as trading. | Client Account Agreement, November 2026, s. 1.c [1] |
+| You agree not to disclose your passwords to any person. | Same, s. 6.q [1] |
+| No copying, scraping, crawling or data-mining of the website or app, by any method. No getting around rate limits or other protections. | Terms of Use, s. 7 (undated) [2] |
+| An authorized trader must be a close family member. | Help Centre [3] |
+
+The agreement does not define "unauthorized", and the parts we could read do not mention APIs, bots or AI agents by name. The last part of the agreement, in the options section, could not be read.
+
+### Dealer rules (CIRO)
+
+- Rule 3241(1)(ii)(a) bars clients of an order-execution-only service from using their own automated order system to generate orders sent to the dealer, or from sending orders on a predetermined basis [4].
+- In 2025 CIRO granted one dealer relief from that rule, "limited strictly to U.S.-listed securities traded only on U.S. marketplaces" [4].
+- Interactive Brokers Canada applies the rule to all client API orders for products on Canadian exchanges, including through third-party platforms [5].
+- CIRO's March 2026 guidance says dealers may offer rebalancing tools and factual alerts when the client sets the targets and the dealer keeps no discretion [6].
+
+### TFSA
+
+| Rule | Detail | Source |
+|---|---|---|
+| Annual limit | $7,000 for 2026, $7,500 for 2027 | CRA [7] |
+| Who builds room | Residents from age 18. Unused room carries forward | CRA [8] |
+| Withdrawals | Added back as room the next calendar year, not the same year | CRA [9] |
+| Over-contribution | 1% per month on the excess while it stays in the account | CRA [10] |
+| Losses | A fall in value does not restore room, and the loss cannot be claimed | Fidelity Canada [11] |
+| Carrying on a business | The TFSA pays tax on that income, and the holder is jointly liable | Income Tax Act 146.2(6), (6.1) [12]; 2024 FCA 108 [13] |
+| Non-qualified or prohibited investment | Tax of 50% of fair market value, refundable in some cases. Income from non-qualified holdings is also taxable | TaxTips [14]; CRA [15] |
+| Foreign dividends | Tax withheld abroad cannot be recovered. The US rate is typically 15% | TaxTips [14]; Advisor.ca, 2014 [16] |
+
+**What "carrying on a business" means.** It is a question of fact, with no safe number of trades. Factors raised in the leading case include how often you trade, how long you hold, your market knowledge, time spent, use of debt, and whether holdings are speculative rather than dividend-paying. That case involved an investment advisor trading mostly speculative penny stocks held briefly [17]. A bot that trades often pushes several of these factors the wrong way.
+
+**CRA's room figure can be out of date.** Institutions report the previous year's activity after January 1, so the online number may lag until about late March [18]. The holder should keep a personal log.
+
+## 3. What Wealthsimple already offers a self-directed TFSA
+
+| Feature | Details found | Source |
+|---|---|---|
+| Commissions | $0 on stocks and ETFs | Pricing [19] |
+| Currency conversion | 1.5% on US-listed trades from a CAD account. In a USD account: 1.5% under $10,000, falling in steps to 0% at $100,000 or more | Pricing [19] |
+| USD account | Available for a TFSA. $10/month on Core; included with Premium and Generation | Pricing [19], Help [20] |
+| Order types | Market, limit, stop-market, stop-limit, bracket. No trailing stop. Limit orders last up to 90 days | Learn [21] |
+| Fractional shares | Market orders only, during market hours | Learn [21] |
+| Recurring investments | Stocks and ETFs; daily, weekly, bi-weekly or monthly; $1 to $50,000. Sent around midday. Skipped if cash is short | Help [22] |
+| Dividend reinvestment | Same holding, fractional, no choice of timing | Help [23] |
+| Automated Investing | Client picks holdings and targets; deposits and dividends go to underweight holdings. The client starts each rebalance. 0.25% a year, capped at $250 per account per year | Help [24] |
+| Price alerts | Price, percentage move, daily volatility, set time, 52-week high or low. Mobile notifications; may be delayed | Help [25] |
+| Options | Long calls and puts, covered calls and secured puts in a TFSA | Help [26] |
+| Exports | Custom activity statement and holdings report as CSV, requested on the web | Help [27] |
+
+**The holdings report CSV is the clean input for a bot.** The holder downloads it and gives the file to the bot, and the bot never touches the account.
+
+**Currency cost matters more than commissions.** A US-listed ETF bought and later sold in a CAD account pays 1.5% each way, about 3% for the round trip. A Canadian-listed ETF holding the same US stocks avoids that fee.
+
+## 4. What a bot may do
+
+"Allowed" means a source gives permission or the action never touches the account. "Unclear" means no source settles it, so treat it as not available.
+
+| Bot action | Status | Evidence | Safe alternative |
+|---|---|---|---|
+| Read public economic data | **Allowed** | Bank of Canada's API is open with no key [28] | None needed |
+| Read market prices from a data provider | **Allowed**, within its licence | Provider terms; see the [glossary](../glossaries/economics-and-investing.md#11-backtesting-and-investing-bots) | Use end-of-day data |
+| Read holdings the client typed or exported | **Allowed** | Wealthsimple provides the CSV exports [27]; the bot has no account access | None needed |
+| Send alerts to the holder | **Allowed** | Uses the two data paths above | Wealthsimple price alerts |
+| Draft an order for the holder to place | **Allowed** for the holder's own use | No automated order reaches the dealer. Giving such advice to others can require registration | None needed |
+| Log in to read the account | **Not allowed** without authorization | Agreement s. 1.c and 6.q [1] | Holdings CSV |
+| Scrape the site or app | **Not allowed** | Terms s. 7 [2] | Holdings CSV |
+| Place orders at Wealthsimple by script or unofficial API | **Not allowed** | Agreement s. 1.c [1]; CIRO Rule 3241 [4] | Draft orders; recurring investments |
+| Use an aggregator (SnapTrade and similar) | **Unclear** | SnapTrade lists read and trade access using login credentials [29]. No Wealthsimple authorization was found | Holdings CSV, or ask Wealthsimple |
+| Use recurring investments or Automated Investing | **Allowed** | Official features [22][24] | None needed |
+| Use the announced ChatGPT and Claude connections | **Not available yet** | Announced for early 2027; supported actions not published [30] | Re-check at launch |
+| Place orders by API for Canadian-listed securities at another dealer | **Not allowed** at the dealers checked | Interactive Brokers bars it [5]; Questrade limits its order permission to partner developers [31] | Draft orders |
+| Place orders by API for US-listed securities at another dealer | **Unclear** for a TFSA | CIRO relief exists for one dealer [4]. Interactive Brokers' TFSA accepts US-listed stocks [32], but TFSA use of its API was not confirmed | Ask the dealer in writing |
+| Read account data through Questrade's API | **Allowed** for a Questrade client | Personal access covers account and market data [31] | Only useful with an account there |
+
+**Open banking.** The Consumer-Driven Banking Act received Royal Assent on 2026-03-26 and prohibits screen scraping. Regulations are still being drafted, and whether investment accounts such as a self-directed TFSA will be covered was not confirmed [33].
+
+## 5. TFSA guardrails a bot checks before suggesting a trade
+
+1. **Room:** a new contribution fits the room the holder has confirmed. Never infer room from the account balance.
+2. **No same-year re-contribution** of a withdrawal unless unused room covers it.
+3. **Qualified investment:** the security is listed on a designated stock exchange and offered for a TFSA. If unsure, stop and say so.
+4. **Frequency:** count trades in the last 12 months and the average holding period, and show both. Refuse intraday round trips. Set a low limit with the holder. It is a caution, not a legal safe harbour.
+5. **Cost:** show spread, FX fee and fund fee in dollars. Reject the trade if the cost outweighs the reason for it.
+6. **Withholding tax:** note it for foreign dividend payers.
+7. **Loss reminder:** a loss in a TFSA permanently uses up room.
+8. **No borrowing** to fund trades.
+9. **Fresh data:** holdings and prices are dated and recent, or the bot declines to suggest anything.
+10. **Holder decides:** every draft shows its reason, the case against it, and "do nothing" as an option.
+
+## 6. Open questions
+
+**To Wealthsimple support:**
+
+> I have a self-directed TFSA. Section 1.c of the Client Account Agreement says I will not use "unauthorized computer algorithms to place trades or access your Account." (1) May I connect my account, read-only, through a service such as SnapTrade? (2) When the ChatGPT and Claude connections launch, will they work with a self-directed TFSA, and will they be read-only or able to place orders I approve? (3) Is there any authorized way for my own software to read my holdings?
+
+**To a tax professional:**
+
+> I hold broad ETFs in a TFSA and use software that suggests occasional trades, which I place myself. About how many trades a year and what holding periods would you be comfortable with, given 2024 FCA 108? What records should I keep?
+
+**Not confirmed in this research:** the date of Wealthsimple's Terms of Use; whether any aggregator is authorized; the CRA's own published wording on losses; and the CIRO rule's current text, which we read through CIRO's exemption summary rather than the rulebook.
+
+## 7. Lines to paste into a prompt
+
+```
+Platform rules: the account is a self-directed Wealthsimple TFSA. Do not log in to it, scrape it, ask for its password, or send orders to it. Read holdings only from the CSV file I provide. Output alerts and draft orders; I place every order myself.
+Tax rules: treat frequent trading as a tax risk, never suggest a contribution beyond the room I state, and suggest only qualified investments.
+If a rule may have changed since <DATE_CHECKED>, tell me what to verify before continuing.
+```
+
+---
+
+## Sources
+
+All checked 2026-12-23.
+
+1. Wealthsimple Client Account Agreement, November 2026: https://compliance-documents.cdn.wealthsimple.com/20261125152416_WSII_Client_Account_Agreement_Nov_2026_-_EN.pdf
+2. Wealthsimple Terms of Use: https://www.wealthsimple.com/en-ca/legal/terms
+3. Wealthsimple, authorized traders: https://help.wealthsimple.com/hc/en-ca/articles/53404391348123-Add-an-authorized-trader-to-your-account
+4. CIRO, *Exemptions granted by CIRO in 2025*, s. 2.4: https://www.ciro.ca/newsroom/publications/exemptions-granted-ciro-2025 (earlier wording of the rule: https://www.osc.ca/sites/default/files/2020-12/iiroc_20190606_notice-of-approval-iiroc_0.pdf)
+5. Interactive Brokers, Canadian API restriction: https://www.interactivebrokers.com/docs/web-api/v1/requirements-limitations/canadian-residents-restricted-from-programmatically-trading-canadian-products
+6. CIRO, order-execution-only guidance GN-3200-26-001, 2026-03-12: https://www.ciro.ca/newsroom/publications/guidance-order-execution-only-account-services-and-activities-0
+7. CRA, limits table: https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html
+8. CRA, before you contribute: https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/contributing/before.html
+9. CRA, withdrawing: https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/withdraw.html
+10. CRA, over-contributing: https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/contributing/overcontribute.html
+11. Fidelity Canada, TFSA losses: https://fidelity.ca/en/insights/articles/tfsa-loss-contribution-room
+12. Income Tax Act, s. 146.2: https://laws-lois.justice.gc.ca/eng/acts/i-3.3/section-146.2.html
+13. Canadian Western Trust Co. v. Canada, 2024 FCA 108: https://decision.tcc-cci.gc.ca/fca-caf/decisions/en/521420/1/document.do
+14. TaxTips.ca, taxes payable on a TFSA: https://www.taxtips.ca/tfsa/taxes-payable-re-tfsa.htm
+15. CRA, TFSA tax implications for issuers: https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/tax-free-savings-account-tfsa-issuers/taxes.html
+16. Advisor.ca, foreign withholding taxes, 2014-06-02: https://www.advisor.ca/my-practice/continuing-education/foreign-withholding-taxes-how-to-estimate-the-hidden-tax-drag-on-u-s-and-international-equity-index-funds-and-etfs/
+17. Canadian Western Trust Co. v. The King, 2023 TCC 17: https://decision.tcc-cci.gc.ca/tcc-cci/decisions/en/521057/1/document.do
+18. TaxTips.ca, contribution rules: https://www.taxtips.ca/tfsa/tfsa-contribution-rules-and-limits.htm
+19. Wealthsimple pricing: https://www.wealthsimple.com/en-ca/pricing
+20. Wealthsimple, USD accounts: https://help.wealthsimple.com/hc/en-ca/articles/4418893583515-Using-self-directed-USD-accounts
+21. Wealthsimple, order types: https://www.wealthsimple.com/en-ca/learn/wealthsimple-order-types
+22. Wealthsimple, recurring investments: https://help.wealthsimple.com/hc/en-ca/articles/9544942923547-Set-up-a-recurring-investment
+23. Wealthsimple, dividend reinvestment: https://help.wealthsimple.com/hc/en-ca/articles/15755618952347-Learn-about-dividend-reinvestments-on-Wealthsimple
+24. Wealthsimple, Automated Investing: https://help.wealthsimple.com/hc/en-ca/articles/50568864719899-Get-started-with-Automated-Investing
+25. Wealthsimple, price alerts: https://help.wealthsimple.com/hc/en-ca/articles/4411261382683-Add-a-price-alert
+26. Wealthsimple, options: https://help.wealthsimple.com/hc/en-ca/articles/9606205720987-Enable-options-trading-in-your-investing-account
+27. Wealthsimple, custom statements: https://help.wealthsimple.com/hc/en-ca/articles/35654428540571-Request-a-custom-statement
+28. Bank of Canada, Valet API guide: https://www.bankofcanada.ca/valet-api-how-to/
+29. SnapTrade, Wealthsimple integration: https://snaptrade.com/brokerage-integrations/wealthsimple-api
+30. Wealthsimple, November 2026 announcements: https://www.wealthsimple.com/en-ca/presents/something-good
+31. Questrade, API security: https://www.questrade.com/api/documentation/security
+32. Interactive Brokers, TFSA products: https://www.interactivebrokers.com/support/faq/content/products-trading-permissions-may-have-38467322
+33. DLA Piper, Consumer-Driven Banking Act, April 2026: https://www.dlapiper.com/en-us/insights/publications/2026/04/the-new-consumer-driven-banking-act-explained
 
 
 === FILE: examples/blender-campfire-loop.md ===
@@ -3924,6 +4105,348 @@ Authoritative references for checking or extending these terms. Definitions abov
 - [Linux kernel documentation](https://docs.kernel.org/) and [POSIX (The Open Group Base Specifications)](https://pubs.opengroup.org/onlinepubs/9799919799/).
 
 
+=== FILE: glossaries/economics-and-investing.md ===
+
+# Economics and Investing Glossary
+
+A working dictionary for prompts about economics, markets, portfolios and investing software, written for a Canadian self-directed investor. Definitions are in our own words. Terms without a citation are standard textbook usage; dated facts and study results link to the sources at the end.
+
+**How to use it in prompts:** swap everyday words for these terms ("safe" becomes a stated maximum drawdown and time horizon; "beats the market" becomes excess return over a named total-return benchmark, after costs; "watch the economy" becomes named releases with their source and schedule). For what a bot may do with a Wealthsimple TFSA, read [`integrations/wealthsimple-tfsa.md`](../integrations/wealthsimple-tfsa.md). For bot designs, read [`guides/investing-bot-design.md`](../guides/investing-bot-design.md).
+
+**Last checked:** 2026-12-23. Educational reference, not investment advice.
+
+## Contents
+
+1. [Macroeconomics](#1-macroeconomics)
+2. [Central banks, rates and currency](#2-central-banks-rates-and-currency)
+3. [Indicators: source, schedule and predictive value](#3-indicators-source-schedule-and-predictive-value)
+4. [Market structure and orders](#4-market-structure-and-orders)
+5. [Investments](#5-investments)
+6. [Company analysis and valuation](#6-company-analysis-and-valuation)
+7. [Portfolio construction](#7-portfolio-construction)
+8. [Return and risk measures](#8-return-and-risk-measures)
+9. [Evidence on common strategies](#9-evidence-on-common-strategies)
+10. [Investor behaviour](#10-investor-behaviour)
+11. [Backtesting and investing bots](#11-backtesting-and-investing-bots)
+12. [Terms beginners often misuse](#12-terms-beginners-often-misuse)
+
+---
+
+## 1. Macroeconomics
+
+- **Gross domestic product (GDP)** – Value of final goods and services produced in a country over a period.
+- **Real vs nominal** – Real figures remove inflation; nominal figures do not. Long-horizon goals should be stated in real terms.
+- **Business cycle** – Recurring but irregular swings between expansion and contraction.
+- **Recession** – A broad, sustained fall in activity. "Two negative quarters of GDP" is a rule of thumb, not the full definition.
+- **Output gap** – Difference between actual output and what the economy can sustain without added inflation pressure.
+- **Inflation** – A general rise in prices, so each dollar buys less.
+- **Disinflation** – Inflation slowing while prices still rise.
+- **Deflation** – Prices falling across the economy.
+- **Stagflation** – High inflation together with weak growth.
+- **Consumer Price Index (CPI)** – Price of a fixed basket of household purchases; Canada's headline inflation measure.
+- **Core inflation** – Inflation measures that filter out volatile items to show the underlying trend.
+- **Base effect** – A year-over-year change distorted by an unusual figure twelve months earlier.
+- **Unemployment rate** – Share of the labour force without work and looking for it. People who stopped looking are not counted.
+- **Participation rate** – Share of the working-age population working or looking for work.
+- **Productivity** – Output per hour worked; the main long-run source of rising living standards.
+- **Fiscal policy** – Government spending and taxation, as opposed to central-bank policy.
+- **Terms of trade** – Export prices relative to import prices; important for a commodity exporter like Canada.
+- **Leading, coincident and lagging indicators** – Series that tend to turn before, with or after the economy.
+- **Data revision** – Later correction to a published figure. A backtest must use the figure known on the day.
+- **Seasonal adjustment** – Removing regular calendar patterns so months can be compared.
+
+## 2. Central banks, rates and currency
+
+- **Policy interest rate** – The short-term rate a central bank targets. In Canada it is the target for the overnight rate.
+- **Bank of Canada (BoC)** – Canada's central bank. It raised its target to 2.75% on 2026-12-09 [1].
+- **Federal Reserve (Fed)** – The US central bank, whose decisions affect global asset prices.
+- **Federal Open Market Committee (FOMC)** – The Fed body that sets US policy rates.
+- **Inflation targeting** – Setting policy to keep inflation near a stated goal.
+- **Monetary Policy Report** – The BoC's quarterly forecast and risk review.
+- **Basis point (bp)** – One hundredth of a percentage point; 25 bp is 0.25%.
+- **Hawkish and dovish** – Leaning toward tighter or looser policy.
+- **Quantitative easing and tightening** – Central-bank bond buying, or letting those holdings shrink.
+- **Forward guidance** – Statements meant to shape expectations about future rates.
+- **Yield curve** – Bond yields plotted by maturity.
+- **Inverted yield curve** – Short-term yields above long-term yields.
+- **Term premium** – Extra yield for holding a long bond instead of rolling short ones.
+- **Credit spread** – Extra yield on a corporate bond over a government bond of similar maturity.
+- **Real interest rate** – Nominal rate minus expected inflation.
+- **Risk-free rate** – Return on an asset treated as having no default risk, usually short government bills.
+- **Exchange rate (CAD/USD)** – Always state the direction: "1 USD = x CAD" avoids confusion.
+- **Currency risk** – Change in a foreign holding's Canadian-dollar value caused by the exchange rate.
+- **Currency hedging** – Contracts that offset currency moves, at a cost.
+- **Priced in** – Already reflected in market prices. Markets react to surprises, not to expected news.
+
+**How policy reaches a portfolio:** higher rates lower the present value of future cash flows, which weighs on bond prices and can weigh on stock valuations, while raising the yield on cash and new bonds. The direction for stocks is not dependable, because rates often rise when earnings are growing. A wider gap between Canadian and US rates can move the Canadian dollar and so the CAD value of US holdings.
+
+## 3. Indicators: source, schedule and predictive value
+
+Dates are the published 2027 schedules. Re-check them each year.
+
+| Indicator | Official source | 2027 schedule | What it is good for |
+|---|---|---|---|
+| BoC policy rate | Bank of Canada | Jan 27, Mar 3, Apr 28, Jun 2, Jul 21, Sep 8, Oct 27, Dec 8, 09:45 ET [2] | Describes cash yields and borrowing costs now |
+| Monetary Policy Report | Bank of Canada | Jan 27, Apr 28, Jul 21, Oct 27 [2] | Context and official forecasts |
+| Fed policy rate | Federal Reserve | Meetings end Jan 27, Mar 17, Apr 28, Jun 9, Jul 28, Sep 15, Oct 27, Nov 17 (tentative) [3] | Describes US rates; often priced in |
+| Canadian CPI | Statistics Canada | Monthly: Jan 18, Feb 16, Mar 15, Apr 19, May 17, Jun 21, Jul 19, Aug 16, Sep 20, Oct 18, Nov 15, Dec 20 [4] | Describes past inflation |
+| Labour Force Survey | Statistics Canada | Monthly: Jan 8, Feb 5, Mar 12, Apr 9, May 7, Jun 4, Jul 9, Aug 6, Sep 10, Oct 8, Nov 5, Dec 3 [4] | Describes employment; noisy month to month |
+| GDP | Statistics Canada | Monthly by industry; quarterly Mar 1, May 28, Aug 31, Nov 30 [4] | Describes the past; revised later |
+| US yield curve (10-year minus 3-month) | US Treasury and Federal Reserve data | Daily | Some evidence for recessions, with false positives [5] |
+| USD/CAD rate | Bank of Canada Valet API | Daily | Converts holdings; not a dependable forecast |
+
+**Do indicators predict stock returns?** Mostly not well enough to trade on. A 2024 study re-tested 29 newer predictors plus 17 older ones. More than a third of the new ones lost statistical significance even in-sample, and about half of those that kept it forecast poorly out-of-sample. A small number did reasonably well [6]. The yield curve is a recession signal, not a stock-timing signal: a St. Louis Fed speaker noted in September 2023 that a negative spread had come before each US recession since the 1950s, but also gave false positives in the late 1960s and late 1990s [5].
+
+**Prompt line to use:** "Report economic indicators as context. Do not turn a single release into a buy or sell signal."
+
+## 4. Market structure and orders
+
+- **Primary market** – Where new securities are first sold. **Secondary market** – where investors trade them with each other.
+- **Exchange** – Regulated venue that matches orders, such as TSX, TSX Venture, Cboe Canada, NYSE and Nasdaq.
+- **Listing** – A company or fund's admission to trade on an exchange. The same company may list in two countries and currencies.
+- **Ticker** – Trading symbol. Always pair it with the exchange, because symbols repeat across markets.
+- **Bid, ask and spread** – Highest price buyers offer, lowest sellers accept, and the gap between them. The spread is a trading cost.
+- **Liquidity** – How much can be traded quickly without moving the price.
+- **Market depth** – Quantity waiting at each price.
+- **Slippage** – Difference between the expected and the actual fill price.
+- **Market order** – Trade now at the best available price; the price is not guaranteed.
+- **Limit order** – Trade only at a stated price or better; the fill is not guaranteed.
+- **Stop order** – Becomes active when a trigger price is reached. A stop-market can fill far from the trigger in a fast market.
+- **Stop-limit order** – Becomes a limit order at the trigger, so it may not fill at all.
+- **Bracket order** – An entry with a linked profit target and stop.
+- **Time in force** – How long an order stays open, such as day or good-until-cancelled.
+- **Partial fill** – Only part of the order trades.
+- **Fractional share** – Less than one share, usually handled by the broker as a market order.
+- **Regular trading hours** – 9:30 to 16:00 Eastern for TSX and US exchanges.
+- **Settlement** – When cash and securities actually change hands. Canada and the US moved to one business day after the trade (T+1) in May 2024 [7].
+- **Ex-dividend date** – First day a buyer no longer receives the next dividend.
+- **Trading halt** – Temporary stop in trading, for news or extreme moves.
+- **Short selling** – Selling borrowed shares to profit from a fall.
+- **Margin** – Borrowing against an account to invest. Losses can exceed what was put in.
+- **Order-execution-only (OEO) account** – Self-directed account where the dealer carries out orders and does not assess suitability.
+- **CIRO** – Canadian Investment Regulatory Organization, which oversees investment dealers and market trading.
+- **CSA** – Canadian Securities Administrators, the group of provincial and territorial securities regulators.
+- **CIPF** – Canadian Investor Protection Fund, which covers missing property if a member dealer becomes insolvent. It does not cover market losses.
+
+## 5. Investments
+
+- **Stock (equity)** – Part ownership of a company, with a claim on what is left after debts.
+- **Common and preferred shares** – Common shares usually vote and take the residual; preferred shares have priority for dividends.
+- **Dividend** – Cash paid to shareholders. The share price tends to drop by about the dividend on the ex-date.
+- **Dividend reinvestment (DRIP)** – Using dividends to buy more of the same holding.
+- **Exchange-traded fund (ETF)** – A fund whose units trade on an exchange.
+- **Index fund** – A fund that aims to match an index rather than beat it.
+- **Broad-market ETF** – Holds most of a market, weighted by company size.
+- **All-in-one (asset-allocation) ETF** – One ETF holding several others at set weights, rebalanced by the manager.
+- **Sector ETF** – Concentrates in one industry, such as energy or technology.
+- **Factor ETF** – Tilts toward a trait such as value, size, quality, momentum or low volatility.
+- **Thematic ETF** – Follows a story or trend; often concentrated and more expensive.
+- **Leveraged and inverse ETFs** – Aim for a multiple or the opposite of a daily return. Over longer periods results drift from that multiple.
+- **Covered-call ETF** – Sells options on its holdings for income and gives up part of the upside.
+- **Bond** – A loan to a government or company that pays interest and returns principal at maturity.
+- **Bond ETF** – A basket of bonds with no single maturity date, so its price does not pull back to a fixed value.
+- **Duration** – Sensitivity to interest rates. A duration of 7 means roughly a 7% price fall for a one-point rise in yields.
+- **Cash ETF** – Holds bank deposits or very short-term instruments and pays a floating yield. Not all are deposit-insured.
+- **GIC** – Guaranteed investment certificate: a term deposit with a fixed or formula-based return.
+- **CDIC** – Canada Deposit Insurance Corporation, which insures eligible deposits at member institutions, not stocks or ETFs.
+- **REIT** – Real estate investment trust, which owns income property.
+- **CDR** – Canadian Depositary Receipt: a Canadian-dollar security representing a foreign share, usually with built-in currency hedging.
+- **ADR** – US-dollar receipt representing a non-US share.
+- **Option** – The right to buy (call) or sell (put) at a set price before a date. A buyer can lose the whole premium.
+- **Commodity exposure** – Direct (gold), through futures, or through producers' shares. The three behave differently.
+- **Junior mining stock** – Early-stage exploration company with little or no revenue, funded by issuing shares; high failure and dilution risk.
+
+| Investment | Role | Main cost | Main risk |
+|---|---|---|---|
+| Broad-market or all-in-one equity ETF | Long-term growth core | Management fee, spread, withholding tax | Large market falls |
+| Sector or factor ETF | Deliberate tilt | Higher fee | Long stretches behind the market |
+| Individual stock | Specific conviction | Spread, FX, research time | Permanent loss in one company |
+| Bond ETF | Steadier returns, rebalancing source | Management fee | Rising yields, credit losses |
+| Cash ETF | Parking money, near-term spending | Small fee | Yield falls with policy rates; inflation |
+| GIC | Known return on a known date | Lost flexibility | Early exit limits; inflation |
+
+## 6. Company analysis and valuation
+
+- **Market capitalization** – Share price times shares outstanding.
+- **Enterprise value (EV)** – Market cap plus debt minus cash; compares companies with different debt loads.
+- **Income statement, balance sheet, cash-flow statement** – What was earned, what is owned and owed, and what cash moved.
+- **Free cash flow** – Operating cash flow minus capital spending.
+- **Earnings per share (EPS)** – Net income divided by shares; check whether diluted.
+- **Price-to-earnings (P/E)** – Price divided by EPS. State trailing or forward.
+- **Price-to-book (P/B)** – Price relative to accounting net assets.
+- **EV/EBITDA** – Enterprise value relative to earnings before interest, tax, depreciation and amortization.
+- **Dividend yield** – Annual dividend divided by price. A very high yield can signal an expected cut.
+- **Payout ratio** – Share of earnings or cash flow paid out as dividends.
+- **Return on equity (ROE)** – Net income relative to shareholders' equity; debt can inflate it.
+- **Gross and operating margin** – Profit per revenue dollar before and after running costs.
+- **Discounted cash flow (DCF)** – Present value of forecast cash flows; very sensitive to growth and discount-rate inputs.
+- **Discount rate** – Return required for waiting and bearing risk.
+- **Economic moat** – A lasting advantage that protects profits.
+- **Dilution** – Existing holders' share shrinking as new shares are issued.
+- **Guidance** – Management's own forecast.
+- **SEDAR+ and EDGAR** – Official filing databases for Canadian and US issuers. Prefer them to news summaries.
+- **MD&A** – Management's discussion and analysis, the narrative part of a filing.
+- **NI 43-101** – Canadian standard for disclosing mineral-project information; see the [geology glossary](geoscience/geology.md).
+- **Technical analysis** – Using past price and volume patterns to form expectations.
+- **Moving average** – Mean price over a trailing window, used in trend rules.
+
+## 7. Portfolio construction
+
+- **Asset allocation** – Split between asset classes; the main driver of how much a diversified portfolio swings.
+- **Diversification** – Holding assets that do not all fall for the same reason. It reduces company-specific risk, not market risk.
+- **Systematic risk** – Risk shared by the whole market. **Idiosyncratic risk** – risk specific to one company.
+- **Correlation** – How closely two returns move together, from -1 to 1. It often rises in a crisis.
+- **Home bias** – Holding more of your own country than its share of world markets.
+- **Concentration risk** – Too much riding on one company, sector or country.
+- **Time horizon** – When the money will be needed. A longer horizon gives more time to recover from falls.
+- **Risk tolerance vs risk capacity** – Willingness to bear losses versus financial ability to bear them. The lower one should set the limit.
+- **Target allocation** – Chosen weights, written down in advance.
+- **Drift** – Gap between current and target weights.
+- **Rebalancing** – Trading, or directing new money, to return to target.
+- **Rebalancing band** – Drift that triggers action, such as five percentage points.
+- **Cash-flow rebalancing** – Buying the underweight holding with new contributions, which avoids selling.
+- **Lump sum** – Investing available money at once.
+- **Dollar-cost averaging (DCA)** – Splitting available money into scheduled purchases.
+- **Periodic investing** – Investing each paycheque as it arrives. Often called DCA, but no cash is being held back.
+- **Core and satellite** – A diversified core plus a small, capped portion for specific ideas.
+- **Buy and hold** – Keeping a diversified portfolio through market moves.
+- **Glide path** – Planned shift toward lower-risk assets as the goal approaches.
+- **Sequence-of-returns risk** – Damage from poor returns just before or after withdrawals begin.
+- **Investment policy statement (IPS)** – One page stating goal, horizon, targets, limits and rules for change. The best input for a bot.
+
+## 8. Return and risk measures
+
+- **Price return vs total return** – Without and with reinvested dividends. Compare total return with total return.
+- **CAGR** – Compound annual growth rate: (end / start)^(1 / years) − 1, valid only when no money is added or withdrawn.
+- **Time-weighted return** – Removes the effect of deposits; use it to compare a strategy with a benchmark.
+- **Money-weighted return (IRR)** – Includes deposit timing; use it for the investor's own experience.
+- **Excess return** – Return above a benchmark or the risk-free rate; say which.
+- **Alpha** – Return not explained by the risk factors in a stated model.
+- **Beta** – Sensitivity to the market's moves.
+- **Volatility** – Annualized standard deviation of returns. Monthly figures scale by √12, daily by √252, as an approximation.
+- **Drawdown** – Fall from a previous peak. **Maximum drawdown** – the largest such fall.
+- **Time to recovery** – Time to regain the earlier peak. A 50% loss needs a 100% gain.
+- **Sharpe ratio** – Excess return over the risk-free rate divided by volatility.
+- **Sortino ratio** – Like Sharpe, but counts only downside volatility.
+- **Tracking difference** – Fund return minus index return. **Tracking error** – volatility of that difference.
+- **Value at risk (VaR)** – Loss not expected to be exceeded at a stated confidence over a stated period. It says nothing about how bad the rest can be.
+- **Benchmark** – The realistic alternative, matched for assets, currency and dividends.
+- **MER** – Management expense ratio: management fee plus fund operating costs and tax, as a yearly percentage. It excludes trading costs.
+- **TER** – Trading expense ratio: a fund's own trading costs.
+- **Turnover** – Share of the portfolio replaced in a year.
+- **Fee drag** – Growth lost to costs. At equal gross returns, a cost of 1% a year for 30 years cuts the ending value by about 26% (0.99^30 ≈ 0.74).
+
+**Worked reference point:** the MSCI World Index (USD, net dividends) returned 12.42% a year over the ten years to 2026-11-30 and 7.24% a year since 2000-12-29. Its largest fall in that record was 57.82%, from 2007-10-31 to 2009-03-09 [8]. An index has no fees or trading costs, and Canadian-dollar results differ. The gap between those two return figures shows why a single recent period is a poor forecast.
+
+## 9. Evidence on common strategies
+
+| Question | Evidence | Limits |
+|---|---|---|
+| Do active funds beat their index? | Over ten years to 2025-12-31, 98.8% of Canadian equity funds and 97.1% of US equity funds sold in Canada trailed their benchmarks, as reported from S&P's scorecard [9] | S&P sells index licences. Fund returns are in CAD after fees; indexes carry no costs [10] |
+| Lump sum or DCA? | Lump sum finished ahead of a three-month DCA about 68% of the time for global stocks (USD, 1976 to 2022) and 67.2% for Canadian stocks (CAD, 1985 to 2022), over one year [11] | Uninvested cash earned nothing in this test. DCA can still help someone who would otherwise not invest |
+| How often to rebalance? | Vanguard's after-cost simulations favoured annual over monthly, quarterly or two-yearly [12] | Model-based; assumes no need for tight tracking |
+| Does trading more help? | Among 66,465 US households (1991 to 1996), the most active traders earned 11.4% a year while the market returned 17.9% [13] | Older data with higher commissions; spreads and FX still apply |
+| Do published stock-picking factors last? | Across 97 predictors, returns were 26% lower out of sample and 58% lower after publication [14] | Averages; some factors held up better |
+| Does moving-average timing work? | Out-of-sample tests with realistic trading costs found published results "highly overstated" [15] | Trend rules have at times reduced drawdowns; later gains are uncertain |
+
+## 10. Investor behaviour
+
+- **Loss aversion** – Feeling losses more strongly than equal gains.
+- **Recency bias** – Expecting the recent past to continue.
+- **Overconfidence** – Overrating one's own knowledge; linked to excess trading.
+- **Disposition effect** – Selling winners early and holding losers.
+- **Confirmation bias** – Seeking only supporting evidence. Counter it by asking for the case against.
+- **Herding and FOMO** – Buying because others are.
+- **Anchoring** – Fixing on an irrelevant price, such as what you paid.
+- **Performance chasing** – Moving into last year's winners.
+- **Market timing** – Moving in and out based on short-term forecasts.
+- **Pre-commitment** – Deciding rules while calm, such as "no sale without a 48-hour wait".
+- **Pump and dump** – Promoting a thinly traded stock to sell into the demand.
+- **Registration check** – Looking up a firm or person in the CSA's national registration search before sending money. Fake "AI trading" platforms are a recurring subject of regulator alerts.
+
+## 11. Backtesting and investing bots
+
+- **Systematic strategy** – Rules precise enough that two people would place the same trades.
+- **Signal** – A computed value that suggests action. **Execution** – turning it into orders.
+- **Backtest** – Simulating rules on past data.
+- **In-sample and out-of-sample** – Data used to design a rule, and data kept aside to test it.
+- **Walk-forward test** – Repeatedly fitting on one window and testing on the next.
+- **Look-ahead bias** – Using information not available at the time, such as revised GDP or a close price for a trade before the close.
+- **Point-in-time data** – Data as it was known on each date.
+- **Survivorship bias** – Testing only companies or funds that still exist, which inflates results.
+- **Overfitting** – Tuning rules to noise. Trying even a modest number of variations can produce an impressive but meaningless backtest [16].
+- **Data snooping (multiple testing)** – Testing many ideas and reporting the winner. Always log how many were tried.
+- **Transaction-cost model** – Assumed spread, slippage, FX and commission applied to every simulated trade.
+- **Corporate action** – Split, merger, dividend or symbol change that data must account for.
+- **Adjusted close** – Price series adjusted for splits and usually dividends. Do not use it as the price actually traded.
+- **End-of-day (EOD), delayed and real-time data** – Prices after the close, after a lag, or live. Long-term bots need only EOD.
+- **Data licence** – Terms on storing, displaying and sharing data. Personal-use plans usually ban redistribution.
+- **Paper trading** – Running live rules with no real money.
+- **Human in the loop** – A person approves each action.
+- **Order ticket (draft)** – Symbol, exchange, side, quantity, order type, limit price and reason, prepared for a person to place.
+- **Idempotency** – Running the same job twice has the same effect as once, so no duplicate orders or alerts.
+- **Reconciliation** – Checking recorded holdings against the broker's record.
+- **Stale-data check** – Refusing to act when prices or holdings are too old.
+- **Position limit** – Maximum weight in one holding.
+- **Kill switch** – One action that stops all bot activity.
+- **Audit log** – Record of inputs, rule version, output and the person's decision.
+- **Aggregator** – Service that connects to financial accounts for the user. The connection method matters: official authorization or shared credentials.
+- **Screen scraping** – Reading an account by logging in as the user and extracting pages.
+- **OAuth scope** – Specific permission given to an app, such as read-only, without sharing a password.
+
+**Data feeds an individual can use** (check terms before building):
+
+| Feed | Covers | Terms found |
+|---|---|---|
+| Bank of Canada Valet API | Exchange rates, interest rates and other series; JSON, CSV or XML | Free, no key or registration; cache daily data [17] |
+| Statistics Canada | CPI, jobs, GDP | Official source and release calendar [4] |
+| Alpha Vantage | Market data | "Personal, non-commercial use" covering investment analysis, research, testing and monitoring [18]. TSX coverage and call limits: not confirmed |
+| EODHD | Market data | Non-professional users may store and analyze for their own investing; no sharing, display or redistribution [19]. TSX coverage and price: not confirmed |
+| Twelve Data | TSX and TSX Venture securities through a Cboe Canada add-on | Self-certify as non-professional; per-user exchange fees may apply [20] |
+
+## 12. Terms beginners often misuse
+
+- **"Volatile" is not "falling".** Volatility measures swings in both directions.
+- **"Diversified" is not "many tickers".** Five Canadian bank stocks are one bet; two broad ETFs may overlap almost entirely.
+- **"A TFSA" is not an investment.** It is an account type that can hold cash, GICs, ETFs or stocks.
+- **"Free trading" is not costless.** Spreads, FX fees and fund fees remain.
+- **"A cheap stock" is not a low share price.** Cheapness is price relative to value.
+- **"High yield" is not "high return".** Total return includes price change.
+- **"Average return" is not CAGR.** Up 50% then down 50% averages zero but loses 25%.
+- **"Percent" is not "percentage point".** From 4% to 5% is one percentage point, or 25 percent.
+- **"USD-listed" is not "exposed to USD".** Currency exposure comes from the underlying assets, not the trading currency.
+- **"Realized" is not "real" loss.** An unrealized loss is still a loss of wealth today.
+- **"Backtested" is not "proven".** It means the rule fit the past.
+- **"Automated" is not "autonomous".** Scheduled purchases you chose differ from software deciding trades.
+
+---
+
+## Sources
+
+All checked 2026-12-23.
+
+1. Bank of Canada, rate decision, 2026-12-09: https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/
+2. Bank of Canada, 2027 schedule: https://www.bankofcanada.ca/2026/07/bank-canada-publishes-2027-schedule-policy-interest-rate-announcements-other-major-publications/
+3. Federal Reserve, FOMC calendars: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+4. Statistics Canada, 2027 major release dates: https://www150.statcan.gc.ca/n1/release-diffusion/2027-eng.pdf
+5. Federal Reserve Bank of St. Louis, *Does Past Success Guarantee Future Results? The Yield Curve*, 2023-09-05: https://www.stlouisfed.org/timely-topics/does-past-success-guarantee-future-results-yield-curve
+6. Goyal, Welch and Zafirov, *Review of Financial Studies*, 2024 (abstract): https://ideas.repec.org/a/oup/rfinst/v37y2024i11p3490-3557..html
+7. Alberta Securities Commission, move to T+1, 2024-05-27: https://www.asc.ca/en/news-and-publications/news-releases/2024/05/may-27-canadian-securities-regulators-announce-move-to-t1-settlement-cycle
+8. MSCI World Index factsheet (USD, net), 2026-11-30: https://www.msci.com/documents/10199/255599/msci-world-index-usd-net.pdf
+9. Wealth Professional, report on SPIVA Canada year-end 2025 (the S&P original could not be opened): https://www.wealthprofessional.ca/investments/etfs/active-managers-struggle-again-as-spiva-canada-data-shows-benchmarks-still-winning/391795
+10. S&P Dow Jones Indices, SPIVA Canada mid-year 2025 (method; ten-year Canadian equity figure to 2025-06-30 was 97.65%): https://www.spglobal.com/spdji/en/documents/spiva/spiva-canada-mid-year-2025.pdf
+11. Vanguard, *Cost averaging: Invest now or temporarily hold your cash?*: https://corporate.vanguard.com/content/dam/corp/research/pdf/cost_averaging_invest_now_or_temporarily_hold_your_cash.pdf
+12. Vanguard Canada, *When and how to rebalance*: https://www.vanguard.ca/en/investor/insights/when_and_how_to_rebalance
+13. Barber and Odean, *Journal of Finance*, 2000 (abstract): https://ideas.repec.org/a/bla/jfinan/v55y2000i2p773-806.html
+14. McLean and Pontiff, *Journal of Finance*, 2016 (CFA Institute summary): https://rpc.cfainstitute.org/research/cfa-digest/2016/06/does-academic-research-destroy-stock-return-predictability-digest-summary
+15. Zakamulin, *Journal of Asset Management*, 2014 (abstract): https://ideas.repec.org/a/pal/assmgt/v15y2014i4d10.1057_jam.2014.25.html
+16. Bailey, Borwein, López de Prado and Zhu, *Notices of the AMS*, 2014: https://scholarworks.wmich.edu/math_pubs/40/
+17. Bank of Canada, Valet API guide: https://www.bankofcanada.ca/valet-api-how-to/
+18. Alpha Vantage terms: https://alphavantage.co/terms_of_service
+19. EODHD terms: https://eodhd.com/financial-apis/terms-conditions
+20. Twelve Data, Canadian equities: https://support.twelvedata.com/en/articles/15303158-canadian-equities-market-data
+
+
 === FILE: glossaries/game-design.md ===
 
 # Video Game Design & Development Glossary
@@ -6536,7 +7059,7 @@ Save finished prompts for economics, markets, investing and Canadian registered 
 - **Task:** Research investing, Wealthsimple and TFSA rules, and write the results as machine files that later prompts can use to design investing bots
 - **Target model / tool:** a web-connected agent with this repository open (e.g. Claude Code); a chat model with web search also works
 - **Original request:** "create a prompt to research economics, and the stockmarket, and wealthsimple, to invest money. I want to research these topics to add it to the prompt design machine in order to use it to create bots that observe weathsimple and invested in certain things for a TFSA"
-- **Glossary sections used:** prompt-engineering §5, §6, §8; no finance glossary exists yet (this prompt creates it)
+- **Glossary sections used:** prompt-engineering §5, §6, §8 (this prompt created the finance glossary)
 - **Last updated:** 2026-12-23
 
 ## Prompt
@@ -6547,7 +7070,7 @@ You are a senior investment research analyst who also designs systematic trading
 </role>
 
 <task>
-Research economics, the stock market, Wealthsimple and the TFSA, and write three reference files for the Prompt Design Machine that another AI can use to design investing bots for a Canadian's TFSA.
+Research economics, the stock market, Wealthsimple and the TFSA, and write (or refresh, if they already exist) three reference files for the Prompt Design Machine that another AI can use to design investing bots for a Canadian's TFSA.
 </task>
 
 <context>
@@ -6569,7 +7092,7 @@ Checked on 2026-12-23. Re-check each at its source, and report any that changed.
 2. No public Wealthsimple trading API was found. Wealthsimple has announced connections to ChatGPT and Claude, and its own assistant, for early 2027. The supported actions were not published.
 3. SnapTrade lists read and trade access to Wealthsimple using login credentials. Whether Wealthsimple authorizes this was not established.
 4. Wealthsimple Automated Investing accepts TFSAs and invests deposits and dividends toward targets the client sets. The client must start each rebalance. It charges a 0.25% annual service fee, with a cap.
-5. Interactive Brokers Canada does not accept client API orders for products traded on Canadian exchanges, citing CIRO Dealer Member Rule 3200. Questrade's API gives individuals account and market data; its order scope is for partner developers only.
+5. Interactive Brokers Canada does not accept client API orders for products traded on Canadian exchanges, citing CIRO rules. In 2025 CIRO gave one dealer relief for US-listed securities traded only on US marketplaces. Questrade's API gives individuals account and market data; its order scope is for partner developers only.
 6. A TFSA that carries on a business is taxable on that income: Income Tax Act 146.2(6), confirmed in Canadian Western Trust Co. v. Canada, 2024 FCA 108. Under 146.2(6.1) the holder is jointly liable. Courts weigh the facts, such as trading frequency, holding period, knowledge and time spent; no single factor or trade count decides it.
 7. The TFSA dollar limit is $7,000 for 2026 and $7,500 for 2027. Personal room depends on residency, age and past contributions and withdrawals. Excess amounts are taxed at 1% per month.
 </starting_facts>
@@ -6645,7 +7168,7 @@ Write "unknown" for anything you would rather not share; the research still work
 - **Why the starting facts are included:** they change what the bots can be. The account agreement covers algorithms that *access* the account as well as ones that trade, so even a watching bot needs a permitted data path.
 - **Why low turnover:** frequent trading is one of the factors courts use when deciding whether a TFSA is carrying on a business.
 - **Why three files:** definitions, platform rules and bot design go out of date at different speeds.
-- **Status:** drafted 2026-12-23 and not yet run. Starting facts expire quickly; Wealthsimple's announced AI connections are due in early 2027.
+- **Status:** run once on 2026-12-23 with Claude Opus 5.6. It produced `glossaries/economics-and-investing.md`, `integrations/wealthsimple-tfsa.md` and `guides/investing-bot-design.md`. Run it again to refresh them; Wealthsimple's announced AI connections are due in early 2027.
 
 ### Sources for the starting facts
 
@@ -6655,6 +7178,7 @@ Write "unknown" for anything you would rather not share; the research still work
 - Wealthsimple Automated Investing: https://help.wealthsimple.com/hc/en-ca/articles/50568864719899-Get-started-with-Automated-Investing
 - SnapTrade, Wealthsimple integration: https://snaptrade.com/brokerage-integrations/wealthsimple-api
 - Interactive Brokers, Canadian API restriction: https://www.interactivebrokers.com/docs/web-api/v1/requirements-limitations/canadian-residents-restricted-from-programmatically-trading-canadian-products
+- CIRO, exemptions granted in 2025, s. 2.4: https://www.ciro.ca/newsroom/publications/exemptions-granted-ciro-2025
 - Questrade API scopes: https://www.questrade.com/api/documentation/security
 - Income Tax Act, section 146.2: https://laws-lois.justice.gc.ca/eng/acts/i-3.3/section-146.2.html
 - 2024 FCA 108: https://decision.tcc-cci.gc.ca/fca-caf/decisions/en/521420/1/document.do
@@ -6805,6 +7329,180 @@ When the deliverable is a critique or audit, ask for this method so results are 
 - Jakob Nielsen, "10 Usability Heuristics for User Interface Design", Nielsen Norman Group: https://www.nngroup.com/articles/ten-usability-heuristics/
 - W3C, Web Content Accessibility Guidelines (WCAG) 2.2, success criteria 1.4.3 and 1.4.11: https://www.w3.org/TR/WCAG22/
 - Nelson Cowan, "The magical number 4 in short-term memory", Behavioral and Brain Sciences 24(1), 2001.
+
+
+=== FILE: guides/investing-bot-design.md ===
+
+# Designing an Investing Bot for a TFSA
+
+How to specify a bot that helps a long-term Canadian investor run a self-directed TFSA. Read [`integrations/wealthsimple-tfsa.md`](../integrations/wealthsimple-tfsa.md) first: it decides which actions are allowed. Terms are defined in [`glossaries/economics-and-investing.md`](../glossaries/economics-and-investing.md).
+
+**Last checked:** 2026-12-23. Educational draft, not investment, tax or legal advice. Suitability and tax decisions need a qualified professional.
+
+## 1. Principles
+
+1. **The bot informs; the holder acts.** It never logs in to Wealthsimple or sends an order.
+2. **Doing nothing is the normal output.** For a long horizon, most weeks should produce no suggestion.
+3. **Rules calculate, the AI explains.** Ordinary code computes weights, drift, costs and limits. A language model may summarize and answer questions, but never does the arithmetic or changes a limit.
+4. **Every rule must beat a simple baseline.** The baseline is one broad all-equity ETF bought on a schedule. A more complex design has to justify itself after costs.
+5. **Private data stays private.** Holdings, contribution room and logs live on the holder's own computer and out of any public repository.
+
+## 2. Three bots, simplest first
+
+### Bot A: market and economic monitor
+
+| Part | Specification |
+|---|---|
+| Purpose | A short, calm weekly digest that puts news in context |
+| Inputs | Bank of Canada Valet API, Statistics Canada releases, licensed end-of-day prices for a short watchlist |
+| Permitted data path | Public or licensed data only; no account data |
+| Schedule | Weekly, plus the published dates of rate decisions and CPI |
+| Rules | Report the latest value, the previous value, the release date and the source. Label each item "context", never "signal" |
+| Outputs | One-page digest and a list of upcoming releases |
+| Failure modes | Revised data shown as original; a feed that stops updating; a dramatic summary that prompts a trade |
+| Tests | Known historical release reproduces the right figures; a stale feed raises a warning; output contains no buy or sell wording |
+
+### Bot B: portfolio drift monitor
+
+| Part | Specification |
+|---|---|
+| Purpose | Tell the holder when the portfolio has moved away from the plan |
+| Inputs | Wealthsimple holdings report CSV downloaded by the holder; target weights; end-of-day prices |
+| Permitted data path | Holder exports the file and places it in a local folder |
+| Schedule | Monthly, or when a new file appears |
+| Rules | Compute weights in CAD. Flag a holding only when drift passes its band. Suggest new contributions first and selling last. Full review once a year |
+| Outputs | Table: Holding, Target, Actual, Drift, Status. One sentence on what, if anything, to do |
+| Failure modes | Changed CSV columns; missing or duplicate symbols; wrong listing or currency; old file; split not reflected |
+| Tests | Weights sum to 100%; hand-checked sample portfolio; malformed and outdated files are refused with a clear message |
+
+### Bot C: order-draft assistant
+
+| Part | Specification |
+|---|---|
+| Purpose | Turn a new contribution or a yearly rebalance into draft orders to review |
+| Inputs | Bot B's output; cash amount and room stated by the holder; cost settings |
+| Permitted data path | Same as Bot B; drafts are shown on screen or in a file and typed into Wealthsimple by the holder |
+| Schedule | On request |
+| Rules | Run every guardrail in the [TFSA checklist](../integrations/wealthsimple-tfsa.md#5-tfsa-guardrails-a-bot-checks-before-suggesting-a-trade). Buy the most underweight holding first. Use limit prices for whole shares. Stop at the yearly trade limit |
+| Outputs | Draft ticket: Symbol, Exchange, Side, Quantity, Order type, Limit price, Estimated cost, Reason, Case against, Data date |
+| Failure modes | Contribution above room; duplicate drafts; price moved since the draft; holder approves without reading |
+| Tests | Each guardrail has a case that must be refused; running twice gives one draft; drafts expire at the end of the day |
+
+Build A or B first. **Bot B is the most useful starting point for a long-term investor**, because it answers a real question with data the holder is allowed to use.
+
+**Shared safety features:** read-only by design, a position limit, a yearly trade limit, a stale-data check, an audit log of inputs, rule version and decision, and one switch that stops all scheduled jobs.
+
+**Check the built-in tools first.** A recurring investment into one ETF needs no bot. Automated Investing handles deposits to target weights for 0.25% a year, capped at $250. On a $10,000 account that is $25 a year, so a custom bot is worth it for learning and control more than for savings.
+
+## 3. Strategies suited to a TFSA
+
+These are options with evidence, not recommendations. The baseline is strategy 1.
+
+### Strategy 1: one global all-equity ETF, bought on a schedule (baseline)
+
+- **Rule:** invest each contribution in one broad all-in-one equity ETF and reinvest dividends. Sell only when the money is needed.
+- **Evidence:** most active funds trailed their benchmarks over ten years, and frequent traders lagged the market. See the [evidence table](../glossaries/economics-and-investing.md#9-evidence-on-common-strategies).
+- **Example of cost and return:** the iShares fund XEQT reported a 0.19% MER and 14.46% a year from 2019-08-07 to 2026-09-30, in CAD after fund fees [1]. That was a short, strong period and should not be used as a forecast.
+- **Other costs:** spread, plus foreign withholding tax inside the fund.
+- **Worst case:** global stocks fell 57.82% between October 2007 and March 2009 (MSCI World, USD, net dividends, no costs) [2]. The fund itself is too new to have lived through that.
+- **Fails when:** the holder sells during a deep fall, or needs the money within a few years.
+- **TFSA fit:** very low turnover, one Canadian-listed security, no FX fee on the trade.
+
+### Strategy 2: fixed target mix, rebalanced once a year
+
+- **Rule:** hold two to four broad ETFs at written weights, such as stocks and bonds. Direct contributions to the most underweight. Rebalance once a year if drift passes the band.
+- **Evidence:** Vanguard's simulations favoured annual rebalancing over more or less frequent schedules [3]. The main benefit is keeping risk near the plan.
+- **Costs:** fund fees, plus a spread on each trade.
+- **Worst case:** depends on the mix. As a rough illustration, 80% stocks and 20% bonds would have fallen about 46% if stocks fell 57.82% and bonds stayed flat. Actual figure: not confirmed; compute it in the backtest.
+- **Fails when:** stocks and bonds fall together, or the holder keeps changing the targets.
+- **Compared with the baseline:** smaller swings, usually with lower expected growth when bonds are included. An all-in-one ETF with a fixed mix does the same job with less work.
+- **TFSA fit:** a few trades a year.
+
+### Strategy 3: core plus a small, capped satellite
+
+- **Rule:** keep at least 90% in strategy 1 or 2. Use up to 10% for sector ETFs or individual stocks, with a written reason, a maximum weight per holding, and a minimum holding period.
+- **Evidence:** weak as a way to earn more. Published factors faded after publication and active trading hurt results. The cap limits the damage and leaves room to learn.
+- **Costs:** higher fund fees, wider spreads on small stocks, and a 1.5% FX fee each way for US listings bought from a CAD account.
+- **Worst case:** the satellite can go to zero. At a 10% weight, that is a 10% loss on top of any market fall.
+- **Fails when:** the cap is raised after a good run, or winners are never trimmed.
+- **Compared with the baseline:** expect to trail it on average after costs. Measure this honestly each year.
+- **TFSA fit:** acceptable only with low turnover. Losses use up room permanently.
+
+**Not suggested for a TFSA bot:** day trading, short-term options, leveraged ETFs held for the long run, and moving-average timing. The first raises business-income risk, and the evidence for the last is weaker than its backtests suggest.
+
+## 4. From backtest to real money
+
+Do not skip a step. Write the pass condition before running it.
+
+| Step | What to do | Pass condition |
+|---|---|---|
+| 1. Written policy | One page: goal, horizon, targets, bands, limits, and the fall the holder expects to sit through | The holder can explain it without the bot |
+| 2. Unit tests | Test arithmetic, file parsing and every guardrail | All pass, including every "must refuse" case |
+| 3. Backtest | Total-return data in CAD, with spread, FX and fees. Include 2008 and 2022. Log every variation tried | Results reported next to the baseline; no look-ahead or survivorship problem found in review |
+| 4. Out-of-sample | Run once on data kept aside | Drawdown and turnover stay within the written limits. If not, stop; do not retune on the same data |
+| 5. Paper trading | Live data, no money, at least 3 months and one contribution or rebalance cycle | No missed or duplicate alerts; every draft matches a hand calculation |
+| 6. Small real amount | Holder places the drafts with an amount they can afford to lose, for at least 6 months | Actual costs close to the estimate; no guardrail bypassed |
+| 7. Normal use | Yearly review against the baseline | Still following the policy. If it adds work without a clear benefit, return to strategy 1 |
+
+The step lengths are practical starting points, not a published standard. A few months of paper trading tests the software. It cannot show that a strategy works.
+
+**Compare fairly:** same dates, same currency, same contributions, dividends included, costs included. Report CAGR or time-weighted return, volatility, maximum drawdown, time to recovery, turnover and number of trades.
+
+## 5. Prompt template for commissioning one bot
+
+```
+<role>
+You are a senior software engineer who builds small, well-tested personal finance tools, and you know the common errors in backtests and portfolio arithmetic.
+</role>
+
+<task>
+Build <BOT_A_MONITOR | BOT_B_DRIFT | BOT_C_ORDER_DRAFTS> as a <LANGUAGE> program that runs on my own computer.
+</task>
+
+<context>
+It supports a long-term investor with a self-directed TFSA at Wealthsimple. I place every order myself. The specification for this bot is in guides/investing-bot-design.md, section 2, and the platform and tax rules are in integrations/wealthsimple-tfsa.md. Read both before planning. If you cannot open them, ask me to paste them.
+</context>
+
+<inputs>
+- Holdings file: <PATH_TO_HOLDINGS_CSV> (inspect the real columns before writing the parser)
+- Target weights and bands: <TARGETS>
+- Contribution room I have confirmed: <ROOM>
+- Limits: at most <MAX_POSITION_PERCENT> per holding and <MAX_TRADES_PER_YEAR> trades a year
+- Price source and licence: <DATA_PROVIDER>
+</inputs>
+
+<requirements>
+1. Do not log in to Wealthsimple, scrape it, ask for its password, or send orders to it. Do not add code that could.
+2. Do all calculations in tested code using decimal arithmetic for money. Use a language model only to explain results.
+3. Refuse to produce a suggestion when data is stale, a symbol is ambiguous, or a guardrail fails, and say why.
+4. Convert to CAD using a dated exchange rate, and show the date.
+5. Keep secrets and personal data in files excluded from version control.
+6. Log inputs, rule version, output and my decision. Provide one command that stops all scheduled jobs.
+7. Make repeated runs safe: no duplicate alerts or drafts.
+</requirements>
+
+<process>
+Show me a short plan and the test list first. Then build in small steps, running the tests after each. Use sample data until I say otherwise.
+</process>
+
+<output_format>
+Working code, tests, a sample report, and a README of one page covering setup, schedule, stopping, and known limits.
+</output_format>
+
+<final_check>
+Confirm that weights sum to 100%, every "must refuse" case is tested, a run with an outdated file is refused, and a search of the code finds no login, scraping or order-sending function. Report anything you could not verify.
+</final_check>
+```
+
+---
+
+## Sources
+
+Checked 2026-12-23. Platform and tax sources are listed in [`integrations/wealthsimple-tfsa.md`](../integrations/wealthsimple-tfsa.md#sources); strategy studies are listed in the [glossary](../glossaries/economics-and-investing.md#sources).
+
+1. BlackRock Canada, XEQT fact sheet, data to 2026-09-30: https://www.blackrock.com/gls-download/literature/fact-sheet/xeqt-ishares-core-equity-etf-portfolio-fund-fact-sheet-en-ca.pdf
+2. MSCI World Index factsheet (USD, net), 2026-11-30: https://www.msci.com/documents/10199/255599/msci-world-index-usd-net.pdf
+3. Vanguard Canada, *When and how to rebalance*: https://www.vanguard.ca/en/investor/insights/when_and_how_to_rebalance
 
 
 === FILE: skills/manimgl/SKILL.md ===
