@@ -2,7 +2,7 @@
 
 A repository you hand to an AI so it can turn a rough, everyday request into an expert-level prompt. The prompt it writes uses each field's exact terminology, standards and methods, so the AI that finally receives it works like a senior specialist.
 
-It covers geology, geophysics, geotechnical and geodesy, civil engineering, computer engineering and software, web design, game design, 3D modelling and animation in Blender, math animation in Manim, and prompt engineering itself, and falls back to general best practice for any other field.
+It covers geology, geophysics, geotechnical and geodesy, civil engineering, computer engineering and software, web design, game design, 3D modelling and animation in Blender, math animation in Manim, economics and investing, and prompt engineering itself, and falls back to general best practice for any other field.
 
 ## How it works
 
@@ -42,7 +42,7 @@ When a request is for a math, science or technical explainer animation (equation
 
 Full steps and the rules the prompts follow: [`integrations/manim.md`](integrations/manim.md).
 
-The bundle is about 600 KB (roughly 150,000 tokens). Models with large context windows can read it whole; others will search it, which works because `INDEX.md` tells them where to look.
+The bundle is about 670 KB (roughly 170,000 tokens). Models with large context windows can read it whole; others will search it, which works because `INDEX.md` tells them where to look.
 
 ## Layout
 
